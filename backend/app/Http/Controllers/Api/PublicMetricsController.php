@@ -65,25 +65,29 @@ class PublicMetricsController extends Controller
                 ];
             }
 
+            // Group in SQL: hydrating every submission row just to bucket it
+            // in PHP does not scale with the archive.
+            $unitCounts = UnitSubmission::query()
+                ->selectRaw('target_unit, COUNT(*) as aggregate')
+                ->groupBy('target_unit')
+                ->pluck('aggregate', 'target_unit');
+
             $unitMap = [];
-            UnitSubmission::query()
-                ->select('target_unit')
-                ->get()
-                ->each(function ($row) use (&$unitMap) {
-                    $unit = $row->target_unit ?? 'other';
-                    if (str_starts_with($unit, 'center:')) {
-                        $label = 'Research Centers';
-                    } elseif ($unit === 'research-unit') {
-                        $label = 'Research Unit';
-                    } elseif ($unit === 'publication-printing') {
-                        $label = 'Publication & Printing';
-                    } elseif ($unit === 'tech-transfer') {
-                        $label = 'Tech Transfer';
-                    } else {
-                        $label = 'Other Units';
-                    }
-                    $unitMap[$label] = ($unitMap[$label] ?? 0) + 1;
-                });
+            foreach ($unitCounts as $unit => $count) {
+                $unit = $unit ?: 'other';
+                if (str_starts_with($unit, 'center:')) {
+                    $label = 'Research Centers';
+                } elseif ($unit === 'research-unit') {
+                    $label = 'Research Unit';
+                } elseif ($unit === 'publication-printing') {
+                    $label = 'Publication & Printing';
+                } elseif ($unit === 'tech-transfer') {
+                    $label = 'Tech Transfer';
+                } else {
+                    $label = 'Other Units';
+                }
+                $unitMap[$label] = ($unitMap[$label] ?? 0) + (int) $count;
+            }
 
             $unitRows = collect($unitMap)
                 ->map(fn ($count, $label) => ['label' => $label, 'count' => $count])
@@ -122,9 +126,13 @@ class PublicMetricsController extends Controller
                 ->all();
 
             $ecosystemCategories = EcosystemItem::query()
-                ->get(['category'])
-                ->groupBy(fn ($item) => ucfirst($item->category ?: 'Partner'))
-                ->map(fn ($items, $label) => ['label' => $label, 'count' => $items->count()])
+                ->selectRaw('category, COUNT(*) as aggregate')
+                ->groupBy('category')
+                ->get()
+                ->map(fn ($row) => [
+                    'label' => ucfirst($row->category ?: 'Partner'),
+                    'count' => (int) $row->aggregate,
+                ])
                 ->sortByDesc('count')
                 ->take(5)
                 ->values()
@@ -149,6 +157,7 @@ class PublicMetricsController extends Controller
 
             UnitSubmission::query()
                 ->select('created_at')
+                ->where('created_at', '>=', Carbon::now()->startOfQuarter()->subMonths(15))
                 ->get()
                 ->each(function ($row) use (&$quarters) {
                     if (! $row->created_at) {
@@ -163,13 +172,20 @@ class PublicMetricsController extends Controller
 
             $activityTrend = array_values($quarters);
 
-            // Per-center inquiry breakdown
+            // Per-center inquiry breakdown — one grouped query instead of one
+            // count per center.
+            $centerCounts = UnitSubmission::query()
+                ->selectRaw('target_unit, COUNT(*) as aggregate')
+                ->where('target_unit', 'like', 'center:%')
+                ->groupBy('target_unit')
+                ->pluck('aggregate', 'target_unit');
+
             $centerBreakdown = [];
             foreach (self::CENTER_SLUGS as $slug => $title) {
                 $centerBreakdown[] = [
                     'slug' => $slug,
                     'title' => $title,
-                    'count' => UnitSubmission::query()->where('target_unit', "center:{$slug}")->count(),
+                    'count' => (int) ($centerCounts["center:{$slug}"] ?? 0),
                 ];
             }
 

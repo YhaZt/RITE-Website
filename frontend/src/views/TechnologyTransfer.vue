@@ -2,17 +2,28 @@
   <main class="tt-page">
     <!-- Header Banner -->
     <section class="tt-hero">
-      <div class="glow-orb orb-1"></div>
-      <div class="glow-orb orb-2"></div>
-      <div class="hero-content">
-        <span class="hero-tag">RITE Innovation Division</span>
-        <h1 class="hero-title">Technology Transfer &amp;<br />Patent Unit</h1>
-        <p class="hero-desc">
-          The Technology Transfer and Patent Unit (TTPU) serves as the institutional bridge between research innovation and commercialization, enabling community impact.
-        </p>
-        <button @click="showModal = true" class="btn-hero-action">
-          <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none" style="margin-right:8px; vertical-align:middle;"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg> Submit Patent &amp; Tech Transfer Application
-        </button>
+      <div class="hero-grid">
+        <div class="hero-content">
+          <span class="hero-tag">RITE Innovation Division</span>
+          <h1 class="hero-title">Technology Transfer &amp; Patent Unit</h1>
+          <p class="hero-desc">
+            The Technology Transfer and Patent Unit (TTPU) serves as the institutional bridge between research innovation and commercialization, enabling community impact.
+          </p>
+          <button @click="showModal = true" class="btn-hero-action">
+            <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+            Submit Patent &amp; Tech Transfer Application
+          </button>
+        </div>
+        <aside class="hero-panel" aria-label="How the TTPU can help">
+          <h2 class="hero-panel-title">We can help with</h2>
+          <ul class="hero-panel-list">
+            <li>Patent &amp; IP filing guidance</li>
+            <li>Technology licensing</li>
+            <li>Spin-off valuation</li>
+            <li>Material transfer agreements</li>
+            <li>Commercialization support</li>
+          </ul>
+        </aside>
       </div>
     </section>
 
@@ -89,7 +100,7 @@
       <div class="section-header">
         <span class="section-tag">Core Actions</span>
         <h2>Office Functions &amp; Services</h2>
-        <div class="section-line"></div>
+        <p class="section-header-sub">Four mandates that move a research output from disclosure to protected, utilized, and transferred technology.</p>
       </div>
 
       <div class="functions-grid">
@@ -254,100 +265,132 @@ const handleSubmission = async () => {
 
 <style scoped>
 .tt-page {
-  padding: 3rem 1.5rem;
-  max-width: 1200px;
+
+  padding: 1rem 1rem 1rem;
   margin: 0 auto;
   font-family: 'Plus Jakarta Sans', sans-serif;
 }
 
 /* Hero Section */
 .tt-hero {
-  position: relative;
-  background: linear-gradient(135deg, #053018 0%, #0d5e32 50%, #10b981 100%);
+  background: linear-gradient(135deg, #053018 0%, #0d5e32 60%, #0f7a40 100%);
   color: white;
-  padding: 4.5rem 3.5rem;
-  border-radius: 28px;
+  padding: 3rem 3rem;
   margin-bottom: 2.5rem;
-  overflow: hidden;
-  box-shadow: 0 20px 45px -15px rgba(5, 48, 24, 0.18);
+  box-shadow: 0 18px 40px -20px rgba(5, 48, 24, 0.45);
 }
 
-.glow-orb {
-  position: absolute;
-  border-radius: 50%;
-  filter: blur(40px);
-  pointer-events: none;
-}
-
-.orb-1 {
-  top: -40px;
-  right: -30px;
-  width: 220px;
-  height: 220px;
-  background: rgba(16, 185, 129, 0.18);
-}
-
-.orb-2 {
-  bottom: -60px;
-  left: 20%;
-  width: 260px;
-  height: 260px;
-  background: rgba(245, 158, 11, 0.08);
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.4fr 0.85fr;
+  gap: 2.5rem;
+  align-items: center;
 }
 
 .hero-content {
-  position: relative;
-  z-index: 2;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 1rem;
+  gap: 1.1rem;
 }
 
 .btn-hero-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
   background: #ffffff;
   color: #053018;
   border: none;
-  padding: 0.9rem 2.2rem;
-  border-radius: 999px;
+  padding: 0.85rem 1.8rem;
+  border-radius: 12px;
   font-family: 'Outfit', sans-serif;
   font-weight: 800;
-  font-size: 1rem;
+  font-size: 0.98rem;
   cursor: pointer;
-  transition: all 0.25s ease;
-  margin-top: 0.5rem;
-  box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  margin-top: 0.4rem;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.18);
 }
 
 .btn-hero-action:hover {
-  transform: translateY(-3px);
-  background: #f8fafc;
-  box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 26px rgba(0,0,0,0.24);
 }
 
 .hero-tag {
   font-family: 'Outfit', sans-serif;
-  font-size: 0.8rem;
-  font-weight: 700;
+  font-size: 0.75rem;
+  font-weight: 800;
   text-transform: uppercase;
-  letter-spacing: 2px;
-  color: #10b981;
+  letter-spacing: 1.5px;
+  color: #a7f3d0;
+  background: rgba(255,255,255,0.12);
+  padding: 0.4rem 1rem;
+  border-radius: 999px;
 }
 
 .hero-title {
   font-family: 'Outfit', sans-serif;
-  font-size: clamp(2rem, 5vw, 2.75rem);
-  font-weight: 800;
-  line-height: 1.15;
+  font-size: clamp(2.1rem, 4.5vw, 3rem);
+  font-weight: 900;
+  line-height: 1.12;
+  max-inline-size: 16ch;
+  text-wrap: balance;
   color: #ffffff;
   margin: 0;
 }
 
 .hero-desc {
-  font-size: clamp(0.95rem, 2.2vw, 1.05rem);
-  line-height: 1.7;
-  opacity: 0.9;
+  font-size: 1.02rem;
+  line-height: 1.65;
+  color: #e6f4ec;
   margin: 0;
+  max-width: 54ch;
+}
+
+.hero-panel {
+  background: rgba(255,255,255,0.07);
+  border: 1px solid rgba(255,255,255,0.14);
+  border-radius: 16px;
+  padding: 1.6rem 1.75rem;
+}
+
+.hero-panel-title {
+  font-family: 'Outfit', sans-serif;
+  font-size: 0.78rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 1.4px;
+  color: #a7f3d0 !important;
+  margin: 0 0 1rem 0;
+}
+
+.hero-panel-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.hero-panel-list li {
+  position: relative;
+  padding-left: 1.5rem;
+  font-size: 0.95rem;
+  color: #f1f5f9;
+  line-height: 1.4;
+}
+
+.hero-panel-list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.45em;
+  width: 7px;
+  height: 7px;
+  border-radius: 2px;
+  background: #34d399;
 }
 
 /* Intro Section */
@@ -609,37 +652,56 @@ const handleSubmission = async () => {
 .functions-section {
   display: flex;
   flex-direction: column;
-  gap: 3rem;
+  gap: 1.75rem;
 }
 
 .section-header {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  text-align: center;
-  gap: 0.4rem;
+  align-items: flex-start;
+  text-align: left;
+  gap: 0.5rem;
+  padding-bottom: 1.25rem;
+  border-bottom: 1px solid #e2e8f0;
 }
 
-.section-line {
-  width: 48px;
-  height: 4px;
-  background: #094A25;
-  border-radius: 2px;
-  margin-top: 0.25rem;
+.section-tag {
+  font-family: 'Outfit', sans-serif;
+  font-size: 0.75rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: #0f7a40;
+}
+
+.section-header h2 {
+  font-family: 'Outfit', sans-serif;
+  font-size: 1.7rem;
+  font-weight: 800;
+  color: #053018;
+  margin: 0;
+}
+
+.section-header-sub {
+  font-size: 1rem;
+  line-height: 1.6;
+  color: #475569;
+  margin: 0;
+  max-width: 70ch;
 }
 
 .functions-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 2rem;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem;
 }
 
 .function-card {
   background: var(--card-bg);
   color: var(--text-color);
-  border-radius: 24px;
-  padding: 2.5rem 2rem;
-  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+  border-radius: 16px;
+  padding: 2.25rem 2rem;
+  box-shadow: 0 10px 24px -12px rgba(5, 48, 24, 0.5);
   transition: transform 0.25s ease;
 }
 
@@ -741,10 +803,18 @@ const handleSubmission = async () => {
   }
 }
 
+@media (max-width: 900px) {
+  .hero-grid { grid-template-columns: 1fr; gap: 1.75rem; }
+  .hero-panel { order: 2; }
+  .functions-grid { grid-template-columns: 1fr; }
+}
+
 @media (max-width: 768px) {
+  .tt-page { padding: 2rem 1.1rem 3rem; }
   .tt-hero {
-    padding: 3rem 1.75rem;
+    padding: 2.25rem 1.5rem;
   }
+  .btn-hero-action { width: 100%; justify-content: center; }
   .form-row-2 {
     grid-template-columns: 1fr;
   }

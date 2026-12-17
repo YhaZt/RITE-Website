@@ -76,6 +76,52 @@
       </AdminCrudTable>
 
       <AdminCrudTable
+        v-if="activeTab === 'announcements'"
+        title="Announcements"
+        add-label="Add Announcement"
+        :page="pageState.announcements"
+        :total-pages="totalPagesAnnouncements"
+        :loading="announcementsLoading"
+        :empty="!announcementsLoading && announcementList.length === 0"
+        empty-message="No announcements yet."
+        @add="openAnnouncementModal()"
+        @update:page="pageState.announcements = $event"
+      >
+        <template #columns>
+          <tr>
+            <th>Type</th>
+            <th>Title</th>
+            <th>Window</th>
+            <th>Active</th>
+            <th>Status</th>
+            <th>Actions</th>
+          </tr>
+        </template>
+        <tr v-for="item in paginatedAnnouncements" :key="item.id">
+          <td>
+            <span class="tag-badge" :class="announcementTypeClass(item.type)">
+              {{ announcementTypeLabel(item.type) }}
+            </span>
+          </td>
+          <td class="font-bold">{{ item.title }}</td>
+          <td>{{ announcementWindow(item) }}</td>
+          <td>
+            <span class="tag-badge" :class="item.is_active ? 'green' : ''">
+              {{ item.is_active ? 'Active' : 'Inactive' }}
+            </span>
+          </td>
+          <td>
+            <span v-if="isAnnouncementExpired(item)" class="tag-badge red">Expired</span>
+            <span v-else>—</span>
+          </td>
+          <td class="actions">
+            <button class="btn-sm edit" @click="openAnnouncementModal(item)">Edit</button>
+            <button class="btn-sm delete" @click="deleteAnnouncement(item.id)">Delete</button>
+          </td>
+        </tr>
+      </AdminCrudTable>
+
+      <AdminCrudTable
         v-if="activeTab === 'carousel'"
         :title="`Hero Banner Carousel Slides (${carouselList.length})`"
         add-label="+ Add Hero Slide"
@@ -274,7 +320,7 @@
     <AdminEntityModal
       :show="showModal"
       :title="modalTitle"
-      :entity-type="activeTab"
+      :entity-type="modalEntityType"
       :form="form"
       :ecosystem-preset-urls="ecosystemPresetUrls"
       @close="closeModal"
@@ -296,6 +342,7 @@ import { ref, computed, onMounted, onUnmounted } from 'vue';
 import { useRouter } from 'vue-router';
 import { useAuth } from '@/composables/useAuth';
 import { newsService } from '@/services/newsService';
+import { announcementService } from '@/services/announcementService';
 import { carouselService } from '@/services/carouselService';
 import { centerService } from '@/services/centerService';
 import { contactService } from '@/services/contactService';
@@ -346,6 +393,8 @@ const sidebarOpen = ref(false);
 const activeTab = ref('overview');
 const dataLoading = ref(true);
 const newsList = ref([]);
+const announcementList = ref([]);
+const announcementsLoading = ref(false);
 const carouselList = ref([]);
 const centerList = ref([]);
 const contactList = ref([]);
@@ -555,6 +604,48 @@ const openSubmissionsFilter = (filterKey) => {
 
 const onSidebarNavigate = (tab) => {
   activeTab.value = tab;
+  if (tab === 'announcements') loadAnnouncements();
+};
+
+const modalEntityType = computed(() =>
+  activeTab.value === 'announcements' ? 'announcement' : activeTab.value
+);
+
+const ANNOUNCEMENT_TYPE_META = {
+  general: { label: 'General', badge: '' },
+  event: { label: 'Event', badge: 'blue' },
+  urgent: { label: 'Urgent', badge: 'red' },
+};
+
+const announcementTypeLabel = (type) =>
+  ANNOUNCEMENT_TYPE_META[type]?.label || ANNOUNCEMENT_TYPE_META.general.label;
+
+const announcementTypeClass = (type) =>
+  ANNOUNCEMENT_TYPE_META[type]?.badge ?? ANNOUNCEMENT_TYPE_META.general.badge;
+
+const announcementWindow = (item) => {
+  const start = item?.start_date ? String(item.start_date).slice(0, 10) : null;
+  const end = item?.end_date ? String(item.end_date).slice(0, 10) : null;
+  if (!start && !end) return '—';
+  return `${start || '—'} – ${end || '—'}`;
+};
+
+const isAnnouncementExpired = (item) => {
+  if (!item?.end_date) return false;
+  const end = String(item.end_date).slice(0, 10);
+  const today = new Date().toISOString().slice(0, 10);
+  return end < today;
+};
+
+const loadAnnouncements = async () => {
+  announcementsLoading.value = true;
+  try {
+    announcementList.value = await announcementService.getAll();
+  } catch (_e) {
+    alert('Failed to load announcements.');
+  } finally {
+    announcementsLoading.value = false;
+  }
 };
 
 const onSubmissionFilterChange = (value) => {
@@ -570,11 +661,14 @@ const onStatusFieldUpdate = ({ field, value }) => {
 };
 
 // Pagination State (10 items per page)
-const pageState = ref({ news: 1, carousel: 1, centers: 1, ecosystem: 1, org: 1, contact: 1, submissions: 1 });
+const pageState = ref({ news: 1, announcements: 1, carousel: 1, centers: 1, ecosystem: 1, org: 1, contact: 1, submissions: 1 });
 const perPage = 10;
 
 const paginatedNews = computed(() => newsList.value.slice((pageState.value.news - 1) * perPage, pageState.value.news * perPage));
 const totalPagesNews = computed(() => Math.ceil(newsList.value.length / perPage) || 1);
+
+const paginatedAnnouncements = computed(() => announcementList.value.slice((pageState.value.announcements - 1) * perPage, pageState.value.announcements * perPage));
+const totalPagesAnnouncements = computed(() => Math.ceil(announcementList.value.length / perPage) || 1);
 
 const paginatedCarousel = computed(() => carouselList.value.slice((pageState.value.carousel - 1) * perPage, pageState.value.carousel * perPage));
 const totalPagesCarousel = computed(() => Math.ceil(carouselList.value.length / perPage) || 1);
@@ -622,6 +716,7 @@ const getTabTitle = () => {
   const titles = {
     overview: 'Console Dashboard Overview',
     news: 'Manage News & Announcements (WYSIWYG)',
+    announcements: 'Manage Announcements',
     carousel: 'Manage Hero Carousel Slides',
     centers: 'Manage 9 Highly Specialized Research Centers',
     ecosystem: 'Manage RITE Ecosystem Directory',
@@ -739,6 +834,34 @@ const openNewsModal = (item = null) => {
   showModal.value = true;
 };
 
+const openAnnouncementModal = (item = null) => {
+  editingId.value = item ? item.id : null;
+  modalTitle.value = item ? 'Edit Announcement' : 'Add Announcement';
+  if (item) {
+    form.value = {
+      ...item,
+      type: item.type || 'general',
+      icon: item.icon || '',
+      image: item.image || '',
+      is_active: !!item.is_active,
+      start_date: item.start_date ? String(item.start_date).slice(0, 10) : '',
+      end_date: item.end_date ? String(item.end_date).slice(0, 10) : '',
+    };
+  } else {
+    form.value = {
+      title: '',
+      content: '',
+      type: 'general',
+      icon: '',
+      image: '',
+      is_active: false,
+      start_date: '',
+      end_date: '',
+    };
+  }
+  showModal.value = true;
+};
+
 const openCarouselModal = (slide = null) => {
   editingId.value = slide ? slide.id : null;
   modalTitle.value = slide ? 'Edit Hero Slide' : 'Add Hero Slide';
@@ -775,6 +898,24 @@ const closeModal = () => {
 
 const saveForm = async () => {
   try {
+    if (activeTab.value === 'announcements') {
+      const payload = {
+        title: form.value.title,
+        content: form.value.content,
+        type: form.value.type || 'general',
+        icon: form.value.icon || null,
+        image: form.value.image || null,
+        is_active: !!form.value.is_active,
+        start_date: form.value.start_date || null,
+        end_date: form.value.end_date || null,
+      };
+      if (editingId.value) await announcementService.update(editingId.value, payload);
+      else await announcementService.create(payload);
+      closeModal();
+      await loadAnnouncements();
+      alert('Announcement saved successfully.');
+      return;
+    }
     if (activeTab.value === 'news') {
       const payload = {
         title: form.value.title,
@@ -821,6 +962,16 @@ const saveForm = async () => {
 };
 
 const deleteNews = async (id) => { if (confirm("Delete news item?")) { await newsService.delete(id); loadAll(); } };
+const deleteAnnouncement = async (id) => {
+  if (!confirm('Delete this announcement?')) return;
+  try {
+    await announcementService.delete(id);
+    await loadAnnouncements();
+    alert('Announcement deleted successfully.');
+  } catch (_e) {
+    alert('Failed to delete announcement.');
+  }
+};
 const deleteCarousel = async (id) => { if (confirm("Delete slide?")) { await carouselService.delete(id); loadAll(); } };
 const deleteCenter = async (id) => { if (confirm("Delete center?")) { await centerService.delete(id); loadAll(); } };
 const deleteEcosystem = async (id) => { if (confirm("Delete ecosystem partner?")) { await ecosystemService.delete(id); loadAll(); } };
@@ -852,16 +1003,36 @@ const deleteContact = async (id) => { if (confirm("Archive this inquiry?")) { aw
 
 /* Main Layout */
 .admin-main { flex: 1; padding: 2.5rem; overflow-y: auto; background: #edf5f2; }
-.main-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem; }
-.header-title h1 { font-family: 'Outfit', sans-serif; margin: 0 0 0.25rem 0; color: #0f172a; font-size: 1.8rem; }
+.main-header { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; margin-bottom: 2rem; }
+.header-title { flex: 1 1 auto; min-width: 0; }
+.header-title h1 { font-family: 'Outfit', sans-serif; margin: 0 0 0.25rem 0; color: #0f172a; font-size: 1.8rem; line-height: 1.2; }
 .header-title p { margin: 0; color: #64748b; font-size: 0.9rem; }
-.btn-preview { background: #ffffff; color: #094A25; border: 1px solid #cbd5e1; padding: 0.6rem 1.2rem; border-radius: 8px; font-weight: 700; text-decoration: none; }
+.header-actions { flex-shrink: 0; }
+.btn-preview { display: inline-block; white-space: nowrap; background: #ffffff; color: #094A25; border: 1px solid #cbd5e1; padding: 0.6rem 1.2rem; border-radius: 8px; font-weight: 700; text-decoration: none; transition: background-color 0.18s ease; }
+.btn-preview:hover { background: #f1f5f9; }
+.btn-preview:focus-visible { outline: 2px solid #0b7f47; outline-offset: 2px; }
 
 @media (max-width: 900px) {
-  .sidebar-toggle { display: inline-flex; }
+  .sidebar-toggle { display: inline-flex; order: -1; }
+
+  .main-header {
+    align-items: flex-start;
+    gap: 0.75rem;
+    margin-bottom: 1.5rem;
+  }
+  /* Toggle on its own line, title + action share the next line cleanly. */
+  .sidebar-toggle { flex: 0 0 auto; }
+  .header-title { flex: 1 1 100%; order: 1; }
+  .header-title h1 { font-size: 1.35rem; }
+  .header-actions { order: 0; }
 
   .admin-main {
     padding: 1.5rem;
   }
+}
+
+@media (max-width: 480px) {
+  .admin-main { padding: 1rem; }
+  .header-title h1 { font-size: 1.2rem; }
 }
 </style>

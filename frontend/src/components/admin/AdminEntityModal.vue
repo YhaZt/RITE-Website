@@ -1,6 +1,6 @@
 <template>
   <div v-if="show" class="modal-overlay" @click.self="$emit('close')">
-    <div class="modal-content" :class="{ 'modal-content--wide': entityType === 'news' }">
+    <div class="modal-content" :class="{ 'modal-content--wide': entityType === 'news' || entityType === 'announcement' }">
       <div class="modal-header">
         <h3>{{ title }}</h3>
         <button class="modal-close" type="button" aria-label="Close dialog" @click="$emit('close')">✕</button>
@@ -96,6 +96,114 @@
           </div>
         </div>
 
+        <!-- ANNOUNCEMENT FORM -->
+        <div v-if="entityType === 'announcement'">
+          <div class="form-group">
+            <label for="ann-title">Announcement Title</label>
+            <input
+              id="ann-title"
+              :value="form.title"
+              required
+              type="text"
+              :aria-invalid="hasError('title')"
+              :aria-describedby="hasError('title') ? 'ann-title-error' : undefined"
+              @input="updateField('title', $event.target.value)"
+            />
+            <p v-if="hasError('title')" id="ann-title-error" class="field-error" role="alert">{{ firstError('title') }}</p>
+          </div>
+
+          <div class="form-group">
+            <label id="ann-content-label">Content</label>
+            <Editor
+              :model-value="form.content"
+              :init="announcementEditorInit"
+              tinymce-script-src="https://cdn.jsdelivr.net/npm/tinymce@7/tinymce.min.js"
+              license-key="gpl"
+              aria-labelledby="ann-content-label"
+              @update:model-value="updateField('content', $event)"
+            />
+            <p v-if="hasError('content')" class="field-error" role="alert">{{ firstError('content') }}</p>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="ann-type">Type</label>
+              <select
+                id="ann-type"
+                :value="form.type || 'general'"
+                style="width:100%; padding:0.65rem; border:1px solid #cbd5e1; border-radius:8px;"
+                :aria-invalid="hasError('type')"
+                :aria-describedby="hasError('type') ? 'ann-type-error' : undefined"
+                @change="updateField('type', $event.target.value)"
+              >
+                <option value="general">General</option>
+                <option value="event">Event</option>
+                <option value="urgent">Urgent</option>
+              </select>
+              <p v-if="hasError('type')" id="ann-type-error" class="field-error" role="alert">{{ firstError('type') }}</p>
+            </div>
+            <div class="form-group">
+              <label for="ann-icon">Icon (Material icon name)</label>
+              <input
+                id="ann-icon"
+                :value="form.icon"
+                type="text"
+                placeholder="campaign, warning, event..."
+                :aria-invalid="hasError('icon')"
+                :aria-describedby="hasError('icon') ? 'ann-icon-error' : undefined"
+                @input="updateField('icon', $event.target.value)"
+              />
+              <p v-if="hasError('icon')" id="ann-icon-error" class="field-error" role="alert">{{ firstError('icon') }}</p>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Announcement Image</label>
+            <ImageUploadField :model-value="form.image" @update:model-value="updateField('image', $event)" />
+            <p v-if="hasError('image')" class="field-error" role="alert">{{ firstError('image') }}</p>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="ann-start-date">Start Date</label>
+              <input
+                id="ann-start-date"
+                :value="form.start_date"
+                type="date"
+                :aria-invalid="hasError('start_date')"
+                :aria-describedby="hasError('start_date') ? 'ann-start-date-error' : undefined"
+                @input="updateField('start_date', $event.target.value)"
+              />
+              <p v-if="hasError('start_date')" id="ann-start-date-error" class="field-error" role="alert">{{ firstError('start_date') }}</p>
+            </div>
+            <div class="form-group">
+              <label for="ann-end-date">End Date</label>
+              <input
+                id="ann-end-date"
+                :value="form.end_date"
+                type="date"
+                :aria-invalid="hasError('end_date')"
+                :aria-describedby="hasError('end_date') ? 'ann-end-date-error' : undefined"
+                @input="updateField('end_date', $event.target.value)"
+              />
+              <p v-if="hasError('end_date')" id="ann-end-date-error" class="field-error" role="alert">{{ firstError('end_date') }}</p>
+            </div>
+          </div>
+
+          <div class="form-group form-group--checkbox">
+            <label class="checkbox-label" for="ann-is-active">
+              <input
+                id="ann-is-active"
+                type="checkbox"
+                :checked="!!form.is_active"
+                @change="updateField('is_active', $event.target.checked)"
+              />
+              <span>Active (visible on the public homepage when within its date window)</span>
+            </label>
+            <p v-if="hasError('is_active')" class="field-error" role="alert">{{ firstError('is_active') }}</p>
+          </div>
+        </div>
+
         <!-- ORG MEMBER FORM -->
         <div v-if="entityType === 'org'">
           <div class="form-group">
@@ -139,22 +247,57 @@
 
 <script setup>
 import { defineAsyncComponent } from 'vue';
+import Editor from '@tinymce/tinymce-vue';
 import ImageUploadField from '@/components/ImageUploadField.vue';
+import { mediaService } from '@/services/mediaService';
 
 const ArticleEditor = defineAsyncComponent(() => import('@/components/ArticleEditor.vue'));
 
-defineProps({
+const props = defineProps({
   show: { type: Boolean, default: false },
   title: { type: String, default: '' },
   entityType: { type: String, required: true },
   form: { type: Object, required: true },
   ecosystemPresetUrls: { type: Array, default: () => [] },
+  // Field-level validation errors keyed by field name, e.g. { title: ['The title field is required.'] }
+  errors: { type: Object, default: () => ({}) },
 });
 
 const emit = defineEmits(['close', 'save', 'update:field']);
 
 const updateField = (field, value) => {
   emit('update:field', { field, value });
+};
+
+const hasError = (field) => {
+  const fieldErrors = props.errors?.[field];
+  return Array.isArray(fieldErrors) ? fieldErrors.length > 0 : Boolean(fieldErrors);
+};
+
+const firstError = (field) => {
+  const fieldErrors = props.errors?.[field];
+  if (Array.isArray(fieldErrors)) return fieldErrors[0];
+  return fieldErrors || '';
+};
+
+// Rich HTML editor config for the announcement content field, mirroring the news editor.
+const announcementEditorInit = {
+  height: 320,
+  menubar: false,
+  statusbar: false,
+  elementpath: false,
+  plugins: 'lists link image code fullscreen table',
+  toolbar:
+    'undo redo | blocks | bold italic underline | bullist numlist | link image | blockquote hr | removeformat | fullscreen',
+  toolbar_mode: 'wrap',
+  branding: false,
+  promotion: false,
+  skin_url: 'https://cdn.jsdelivr.net/npm/tinymce@7/skins/ui/oxide',
+  content_css: 'https://cdn.jsdelivr.net/npm/tinymce@7/skins/content/default/content.min.css',
+  images_upload_handler: async (blobInfo) => {
+    const { url } = await mediaService.uploadImage(blobInfo.blob());
+    return url;
+  },
 };
 </script>
 
@@ -233,6 +376,35 @@ const updateField = (field, value) => {
   border-radius: 8px;
   font-family: inherit;
   box-sizing: border-box;
+}
+.field-error {
+  margin: 0.35rem 0 0;
+  color: #b91c1c;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+.form-group input[aria-invalid='true'],
+.form-group select[aria-invalid='true'],
+.form-group textarea[aria-invalid='true'] {
+  border-color: #b91c1c;
+}
+.form-group--checkbox {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+.checkbox-label {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  font-weight: 600;
+  color: #334155;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+.checkbox-label input[type='checkbox'] {
+  width: auto;
+  margin-top: 0.15rem;
 }
 .modal-footer {
   display: flex;

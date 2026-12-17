@@ -1,119 +1,280 @@
 <template>
-  <main class="page-container">
-    <!-- Public overview first -->
-    <section class="overview-section">
-      <div class="overview-inner">
-        <PublicDashboard
-          :layout="homepageLayout"
-          :metrics="publicMetrics"
-          :updated-at="publicMetricsUpdatedAt"
-        />
-      </div>
-    </section>
+  <main class="home">
+    <!-- ==================================================================
+         Hero — editorial split: statement on the left, live panel right
+         ================================================================== -->
+    <section class="hero" aria-labelledby="home-title">
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <p class="hero-eyebrow">
+            <span class="hero-eyebrow-dot" aria-hidden="true"></span>
+            Mindoro State University
+            <span class="hero-eyebrow-sep" aria-hidden="true">/</span>
+            RITE
+          </p>
 
-    <!-- Core Services Features Grid -->
-    <section class="features-section">
-      <div class="section-header">
-        <span class="section-tag">Capabilities</span>
-        <h2>Key Areas of Impact</h2>
-        <div class="section-line"></div>
-      </div>
+          <h1 id="home-title" class="hero-title">
+            Research that becomes
+            <em class="hero-em">impact</em>
+            for Mindoro and MIMAROPA.
+          </h1>
 
-      <div class="features-grid">
-        <div v-for="card in homeFeatureCards" :key="card.id" class="feature-card">
-          <div class="card-icon-container">
-            <span class="card-number">0{{ card.id }}</span>
+          <p class="hero-lead">
+            RITE advances evidence-based research, community-driven extension,
+            and technology transfer across the region — turning inquiry into
+            measurable change for the communities we serve.
+          </p>
+
+          <div class="hero-actions">
+            <router-link to="/research" class="hero-btn hero-btn--solid">
+              Explore our research
+              <span class="hero-btn-arrow" aria-hidden="true">→</span>
+            </router-link>
+            <router-link to="/centers" class="hero-btn hero-btn--line">
+              View research centers
+            </router-link>
           </div>
-          <h3 class="card-title">{{ card.title }}</h3>
-          <p class="card-description">{{ card.description }}</p>
+
+          <dl class="hero-stats" aria-label="Institutional highlights">
+            <div class="hero-stat">
+              <dt>Research centers</dt>
+              <dd>{{ String(centerCount).padStart(2, "0") }}</dd>
+            </div>
+            <div class="hero-stat">
+              <dt>Ecosystem partners</dt>
+              <dd>120<span class="hero-stat-suffix">+</span></dd>
+            </div>
+            <div class="hero-stat">
+              <dt>Focus areas</dt>
+              <dd>04</dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="hero-panel">
+          <PublicDashboard
+            :layout="homepageLayout"
+            :metrics="publicMetrics"
+            :updated-at="publicMetricsUpdatedAt"
+            :show-centers-panel="false"
+          />
+        </div>
+      </div>
+
+      <!-- Focus-area ticker -->
+      <div class="focus-strip" aria-label="Focus areas">
+        <div class="focus-track">
+          <template v-for="(area, idx) in homePageOverviews" :key="`focus-${idx}`">
+            <router-link :to="area.path" class="focus-item">
+              <span class="focus-index">{{ String(idx + 1).padStart(2, "0") }}</span>
+              <span class="focus-name">{{ area.title }}</span>
+            </router-link>
+          </template>
+          <template v-for="(area, idx) in homePageOverviews" :key="`focus-dup-${idx}`">
+            <span class="focus-item" aria-hidden="true">
+              <span class="focus-index">{{ String(idx + 1).padStart(2, "0") }}</span>
+              <span class="focus-name">{{ area.title }}</span>
+            </span>
+          </template>
         </div>
       </div>
     </section>
 
-    <!-- Spotlight Dashboard System (Interactive Tabs) -->
-    <section class="spotlight-section">
-      <div class="section-header text-center">
-        <span class="section-tag">Spotlight</span>
-        <h2>Interactive Showcase</h2>
-        <p class="section-subtitle">Select a tab below to explore RITE's dynamic initiatives and programs</p>
-        <div class="section-line mx-auto"></div>
-      </div>
+    <!-- ==================================================================
+         Announcement
+         ================================================================== -->
+    <section class="announcement-section" aria-label="Announcement">
+      <AnnouncementCard
+        :announcement="activeAnnouncement"
+        :loading="announcementLoading"
+        :error="announcementError"
+      />
+    </section>
 
-      <div class="spotlight-dashboard">
-        <!-- Vertical Tabs Side -->
-        <nav class="spotlight-tabs" aria-label="Spotlight tabs">
-          <button
-            v-for="(item, idx) in homePageOverviews"
-            :key="idx"
-            class="tab-btn"
-            :class="{ 'active-tab': spotlightIdx === idx }"
-            @click="selectSpotlight(idx)"
+    <!-- ==================================================================
+         Key areas of impact — asymmetric bento
+         ================================================================== -->
+    <section class="section" aria-labelledby="impact-title">
+      <div class="container">
+        <header class="section-head">
+          <div class="section-head-main">
+            <p class="rite-eyebrow">Capabilities</p>
+            <h2 id="impact-title" class="section-title">Key areas of impact</h2>
+          </div>
+          <p class="section-note">
+            Four mandates, one agenda — moving research from the archive into
+            farms, classrooms, enterprises and policy.
+          </p>
+        </header>
+
+        <div class="impact-grid">
+          <article
+            v-for="(card, idx) in homeFeatureCards"
+            :key="card.id"
+            class="impact-card"
+            :class="`impact-card--${idx}`"
           >
-            <span class="tab-accent" :style="{ backgroundColor: item.color }"></span>
-            <span class="tab-label">{{ item.title }}</span>
-          </button>
-        </nav>
-
-        <!-- Details Card Side -->
-        <div class="spotlight-content-card">
-          <transition name="fade-slide" mode="out-in">
-            <div :key="spotlightIdx" class="spotlight-detail-panel">
-              <div class="panel-header">
-                <span class="panel-badge" :style="{ background: spotlight.gradient }">{{ spotlight.title }}</span>
-              </div>
-              <p class="panel-description">{{ spotlight.description }}</p>
-              
-              <!-- Tags list -->
-              <div class="tags-container">
-                <span v-for="tag in spotlight.tags" :key="tag" class="tag-pill">
-                  {{ tag }}
-                </span>
-              </div>
-
-              <!-- Learn More Button -->
-              <router-link :to="spotlight.path" class="panel-action-link" :style="{ color: spotlight.color }">
-                Explore Focus Area <span class="arrow-symbol">→</span>
-              </router-link>
-            </div>
-          </transition>
+            <span class="impact-index">{{ String(card.id).padStart(2, "0") }}</span>
+            <h3 class="impact-title">{{ card.title }}</h3>
+            <p class="impact-desc">{{ card.description }}</p>
+            <span class="impact-rule" aria-hidden="true"></span>
+          </article>
         </div>
       </div>
     </section>
 
-    <!-- News Grid Section -->
-    <section class="news-section">
-      <div class="section-header-row">
-        <div class="section-header-left">
-          <span class="section-tag">News &amp; Events</span>
-          <h2>Latest Updates</h2>
-          <div class="section-line"></div>
-        </div>
-        <router-link to="/news" class="link-more-facebook">
-          View all news <span class="arrow-symbol">→</span>
-        </router-link>
-      </div>
+    <!-- ==================================================================
+         Spotlight — numbered rail + detail panel
+         ================================================================== -->
+    <section class="section section--muted" aria-labelledby="spotlight-title">
+      <div class="container">
+        <header class="section-head">
+          <div class="section-head-main">
+            <p class="rite-eyebrow">Spotlight</p>
+            <h2 id="spotlight-title" class="section-title">Inside the ecosystem</h2>
+          </div>
+          <button
+            type="button"
+            class="spot-toggle"
+            :aria-pressed="spotlightPaused ? 'true' : 'false'"
+            @click="spotlightPaused = !spotlightPaused"
+          >
+            <span class="spot-toggle-icon" aria-hidden="true">{{ spotlightPaused ? "▶" : "❙❙" }}</span>
+            {{ spotlightPaused ? "Play" : "Pause" }}
+            <span class="sr-only">automatic spotlight rotation</span>
+          </button>
+        </header>
 
-      <div class="news-grid">
-        <article v-for="item in homeNewsItems.slice(0, 6)" :key="item.id" class="news-card">
-          <router-link :to="`/news/${item.id}`" class="news-card-link">
-            <div class="news-image-wrapper">
-              <img
-                v-if="item.image"
-                :src="resolveImageUrl(item.image)"
-                :alt="item.title"
-                loading="lazy"
-                class="news-img"
-                @error="($e) => ($e.target.style.display = 'none')"
-              />
-              <span class="news-category-badge">{{ item.category }}</span>
-            </div>
-            <div class="news-content">
-              <span class="news-date">{{ item.date }}</span>
-              <h3 class="news-title">{{ item.title }}</h3>
-              <p class="news-desc">{{ newsTeaser(item.description) }}</p>
-            </div>
+        <div
+          class="spotlight"
+          @mouseenter="spotlightHover = true"
+          @mouseleave="spotlightHover = false"
+          @focusin="spotlightHover = true"
+          @focusout="spotlightHover = false"
+        >
+          <nav class="spot-rail" aria-label="Spotlight areas">
+            <button
+              v-for="(item, idx) in homePageOverviews"
+              :key="idx"
+              type="button"
+              class="spot-btn"
+              :class="{ 'is-active': spotlightIdx === idx }"
+              :aria-pressed="spotlightIdx === idx ? 'true' : 'false'"
+              @click="selectSpotlight(idx)"
+            >
+              <span class="spot-num">{{ String(idx + 1).padStart(2, "0") }}</span>
+              <span class="spot-name">{{ item.title }}</span>
+              <span class="spot-bar" aria-hidden="true"></span>
+            </button>
+          </nav>
+
+          <div class="spot-body">
+            <transition name="spot-fade" mode="out-in">
+              <article :key="spotlightIdx" class="spot-panel">
+                <p class="spot-kicker">
+                  {{ String(spotlightIdx + 1).padStart(2, "0") }}
+                  <span aria-hidden="true">/</span>
+                  {{ String(homePageOverviews.length).padStart(2, "0") }}
+                </p>
+                <h3 class="spot-title">{{ spotlight.title }}</h3>
+                <p class="spot-desc">{{ spotlight.description }}</p>
+
+                <ul class="spot-tags" aria-label="Related topics">
+                  <li v-for="tag in spotlight.tags" :key="tag" class="spot-tag">{{ tag }}</li>
+                </ul>
+
+                <router-link :to="spotlight.path" class="spot-link">
+                  Explore focus area
+                  <span aria-hidden="true">→</span>
+                </router-link>
+              </article>
+            </transition>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         News
+         ================================================================== -->
+    <section class="section" aria-labelledby="news-title">
+      <div class="container">
+        <header class="section-head">
+          <div class="section-head-main">
+            <p class="rite-eyebrow">News &amp; Events</p>
+            <h2 id="news-title" class="section-title">Latest updates</h2>
+          </div>
+          <router-link to="/news" class="section-link">
+            View all news
+            <span aria-hidden="true">→</span>
           </router-link>
-        </article>
+        </header>
+
+        <div v-if="homeNewsItems.length" class="news-grid">
+          <article
+            v-for="(item, idx) in homeNewsItems.slice(0, 6)"
+            :key="item.id"
+            class="news-card"
+            :class="{ 'news-card--lead': idx === 0 }"
+          >
+            <router-link :to="`/news/${item.id}`" class="news-link">
+              <div class="news-media">
+                <img
+                  v-if="item.image && !failedImages.has(item.id)"
+                  :src="resolveImageUrl(item.image)"
+                  :alt="item.title"
+                  loading="lazy"
+                  class="news-img"
+                  @error="onImageError(item.id)"
+                />
+                <div v-else class="news-img-fallback" aria-hidden="true">
+                  <span class="news-img-mark">RITE</span>
+                </div>
+                <span class="news-badge">{{ item.category }}</span>
+              </div>
+
+              <div class="news-body">
+                <p class="news-date">{{ item.date }}</p>
+                <h3 class="news-title" :class="{ 'news-title--lead': idx === 0 }">{{ item.title }}</h3>
+                <p class="news-desc">{{ newsTeaser(item.description) }}</p>
+                <span class="news-more" aria-hidden="true">Read →</span>
+              </div>
+            </router-link>
+          </article>
+        </div>
+
+        <div v-else class="news-empty">
+          <p class="news-empty-kicker">Newsroom</p>
+          <p class="news-empty-title">No updates published yet</p>
+          <p class="news-empty-text">
+            Research stories, events and announcements will appear here as the
+            office publishes them.
+          </p>
+          <router-link to="/contact" class="news-empty-link">Get in touch →</router-link>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         Closing call to action
+         ================================================================== -->
+    <section class="cta-band" aria-labelledby="cta-title">
+      <div class="container cta-inner">
+        <div class="cta-copy">
+          <p class="cta-kicker">Collaborate with RITE</p>
+          <h2 id="cta-title" class="cta-title">
+            Have a research question, a technology, or a community in mind?
+          </h2>
+        </div>
+        <div class="cta-actions">
+          <router-link to="/contact" class="cta-btn cta-btn--solid">
+            Start a conversation
+            <span aria-hidden="true">→</span>
+          </router-link>
+          <router-link to="/extension" class="cta-btn cta-btn--line">
+            See extension work
+          </router-link>
+        </div>
       </div>
     </section>
   </main>
@@ -121,18 +282,53 @@
 
 <script setup>
 import { ref, computed, onMounted, onUnmounted } from "vue";
+
 import { homeFeatureCards, homePageOverviews } from "@/data/siteData";
 import { newsService } from "@/services/newsService";
 import { publicMetricsService } from "@/services/publicMetricsService";
 import { homepageLayoutService } from "@/services/homepageLayoutService";
+import { announcementService } from "@/services/announcementService";
 import { resolveStorageUrl } from "@/services/mediaService";
 import { defaultLayout } from "@/publicHomepage/widgetRegistry";
+
 import PublicDashboard from "@/components/publicHomepage/PublicDashboard.vue";
+import AnnouncementCard from "@/components/AnnouncementCard.vue";
 
 const homeNewsItems = ref([]);
+const failedImages = ref(new Set());
+
+const onImageError = (id) => {
+  const next = new Set(failedImages.value);
+  next.add(id);
+  failedImages.value = next;
+};
+
 const publicMetrics = ref(null);
 const publicMetricsUpdatedAt = ref(null);
 const homepageLayout = ref(defaultLayout());
+
+const DEFAULT_CENTERS = [
+  { slug: "mindoro-development", title: "Mindoro Development", count: 0 },
+  { slug: "digital-innovation", title: "Digital Innovation & Cybersecurity", count: 0 },
+  { slug: "environmental-studies", title: "Environmental Studies", count: 0 },
+  { slug: "fisheries-research", title: "Fisheries R&D", count: 0 },
+  { slug: "mimaropa-food", title: "MIMAROPA Food Innovation", count: 0 },
+  { slug: "island-education", title: "Island Education", count: 0 },
+  { slug: "peace-criminology", title: "Peace, Criminology & Law", count: 0 },
+  { slug: "smart-agriculture", title: "Smart Agriculture & Biosystems", count: 0 },
+  { slug: "textile-fiber", title: "Natural Textile Fiber", count: 0 },
+];
+
+const centerBreakdown = computed(() => {
+  const rows = publicMetrics.value?.breakdowns?.centers_inquiry;
+  return Array.isArray(rows) && rows.length ? rows : DEFAULT_CENTERS;
+});
+
+const centerCount = computed(() => centerBreakdown.value.length || 9);
+
+const activeAnnouncement = ref(null);
+const announcementLoading = ref(true);
+const announcementError = ref(false);
 
 let publicMetricsInterval = null;
 
@@ -145,11 +341,18 @@ const newsTeaser = (html) => {
 
 const resolveImageUrl = (url) => resolveStorageUrl(url);
 
-// Spotlight Tab System
+/* Spotlight -------------------------------------------------------------- */
 const spotlightIdx = ref(0);
+const spotlightPaused = ref(false);
+const spotlightHover = ref(false);
+const prefersReducedMotion =
+  typeof window !== "undefined" && window.matchMedia
+    ? window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    : false;
+
 let spotlightInterval = null;
 
-const spotlight = computed(() => homePageOverviews[spotlightIdx.value]);
+const spotlight = computed(() => homePageOverviews[spotlightIdx.value] || homePageOverviews[0]);
 
 const selectSpotlight = (idx) => {
   spotlightIdx.value = idx;
@@ -159,11 +362,26 @@ const selectSpotlight = (idx) => {
 const resetSpotlightInterval = () => {
   if (spotlightInterval) clearInterval(spotlightInterval);
   spotlightInterval = setInterval(() => {
+    if (spotlightPaused.value || spotlightHover.value || prefersReducedMotion) return;
     spotlightIdx.value = (spotlightIdx.value + 1) % homePageOverviews.length;
   }, 9000);
 };
 
 onMounted(async () => {
+  try {
+    announcementLoading.value = true;
+    announcementError.value = false;
+    const announcementData = await announcementService.getActive();
+    activeAnnouncement.value = announcementData ?? null;
+    announcementError.value = false;
+  } catch (e) {
+    console.warn("Announcement load failed", e);
+    announcementError.value = true;
+    activeAnnouncement.value = null;
+  } finally {
+    announcementLoading.value = false;
+  }
+
   try {
     const newsData = await newsService.getAll();
     homeNewsItems.value = Array.isArray(newsData) ? newsData : [];
@@ -172,7 +390,6 @@ onMounted(async () => {
     homeNewsItems.value = [];
   }
 
-  // Start Spotlight Auto Slider
   resetSpotlightInterval();
 
   const loadPublicDashboard = async () => {
@@ -183,14 +400,15 @@ onMounted(async () => {
         ? new Date(metricsData.generated_at)
         : new Date();
     } catch (e) {
-      console.warn('Public metrics failed', e);
+      console.warn("Public metrics failed", e);
       if (!publicMetricsUpdatedAt.value) publicMetricsUpdatedAt.value = new Date();
     }
+
     try {
       const layoutData = await homepageLayoutService.getPublic();
       if (layoutData) homepageLayout.value = layoutData;
     } catch (e) {
-      console.warn('Homepage layout failed — using defaults', e);
+      console.warn("Homepage layout failed — using defaults", e);
     }
   };
 
@@ -205,1277 +423,1153 @@ onUnmounted(() => {
 </script>
 
 <style scoped>
-.page-container {
-  padding: 0;
-  overflow-x: hidden;
-  background-color: #f8fafc;
-  font-family: 'Plus Jakarta Sans', sans-serif;
+/* --------------------------------------------------------------------------
+   Page frame
+   -------------------------------------------------------------------------- */
+.home {
+  width: 100%;
+  background: var(--color-bg);
+  font-family: var(--font-body);
 }
 
-/* Split Hero Styles */
-.overview-section {
-  padding: 1.5rem 1.25rem 2rem;
-  background: linear-gradient(135deg, #f0fdf4 0%, #e6f7ed 100%);
-  border-bottom: 1px solid rgba(9, 74, 37, 0.05);
-}
-
-.overview-inner {
-  max-width: 1200px;
+.container {
+  width: 100%;
+  max-width: var(--content-max);
   margin: 0 auto;
+  padding-inline: var(--page-pad-x);
 }
 
-.hero-inner {
-  max-width: 1200px;
-  margin: 0 auto;
-  display: flex;
-  flex-direction: column;
-  gap: 2rem;
+.section {
+  padding-block: var(--section-pad-y);
+  padding-inline: 0;
+}
+
+.section--muted {
+  background: var(--color-surface-muted);
+  border-block: 1px solid var(--rule);
+}
+
+/* --------------------------------------------------------------------------
+   Hero
+   -------------------------------------------------------------------------- */
+.hero {
+  position: relative;
+  overflow: hidden;
+  color: #ffffff;
+  background:
+    radial-gradient(90% 120% at 88% -20%, rgba(52, 211, 153, 0.22) 0%, transparent 58%),
+    radial-gradient(70% 90% at 0% 100%, rgba(215, 245, 127, 0.08) 0%, transparent 60%),
+    linear-gradient(160deg, #04240f 0%, #06331c 52%, #094a25 100%);
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.055) 1px, transparent 1px);
+  background-size: 96px 96px;
+  mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.7), transparent 85%);
+  pointer-events: none;
 }
 
 .hero-grid {
+  position: relative;
+  width: 100%;
+  max-width: var(--content-wide);
+  margin: 0 auto;
+  padding: clamp(2.25rem, 5vw, 4.5rem) var(--page-pad-x) clamp(2rem, 4vw, 3.5rem);
   display: grid;
-  grid-template-columns: 1.05fr 0.95fr;
-  gap: 3rem;
-  align-items: center;
+  grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr);
+  gap: clamp(1.75rem, 4vw, 3.5rem);
+  align-items: start;
 }
 
-.hero-left {
+.hero-copy {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 1.5rem;
+  min-width: 0;
+  padding-top: clamp(0rem, 1.5vw, 1rem);
 }
 
-.hero-badge {
-  font-family: 'Outfit', sans-serif;
-  background: rgba(16, 185, 129, 0.1);
-  color: #064e3b;
-  padding: 0.4rem 1rem;
-  border-radius: 999px;
-  font-size: 0.85rem;
+.hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin: 0 0 1.35rem;
+  font-family: var(--font-heading);
+  font-size: 0.68rem;
   font-weight: 700;
-  letter-spacing: 0.5px;
-  border: 1px solid rgba(16, 185, 129, 0.2);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.68);
+}
+
+.hero-eyebrow-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent-lime);
+  box-shadow: 0 0 0 4px rgba(215, 245, 127, 0.16);
+  flex: none;
+}
+
+.hero-eyebrow-sep {
+  color: rgba(255, 255, 255, 0.3);
 }
 
 .hero-title {
-  font-family: 'Outfit', sans-serif;
-  font-size: clamp(2.2rem, 5vw, 3.4rem);
-  line-height: 1.15;
-  font-weight: 800;
-  color: #053018;
   margin: 0;
+  max-width: 17ch;
+  font-family: var(--font-heading);
+  font-size: clamp(2.35rem, 5.2vw, 4.15rem);
+  font-weight: 800;
+  line-height: 0.99;
+  letter-spacing: -0.04em;
+  color: #ffffff;
+  text-wrap: balance;
 }
 
-.hero-description {
-  font-size: clamp(1rem, 2vw, 1.125rem);
+.hero-em {
+  font-family: var(--font-editorial);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  color: var(--accent-lime);
+  padding-right: 0.04em;
+}
+
+.hero-lead {
+  margin: 1.5rem 0 0;
+  max-width: 52ch;
+  font-size: clamp(0.98rem, 1.25vw, 1.1rem);
   line-height: 1.7;
-  color: #475569;
-  margin: 0;
-  max-width: 580px;
+  color: rgba(232, 244, 236, 0.82);
 }
 
 .hero-actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 1rem;
-  margin-top: 0.5rem;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 1.85rem;
 }
 
-.btn {
-  font-family: 'Outfit', sans-serif;
-  display: inline-block;
-  padding: 0.85rem 1.75rem;
-  border-radius: 999px;
-  font-weight: 700;
-  text-decoration: none;
-  font-size: 0.95rem;
-  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
-  cursor: pointer;
-  border: none;
-}
-
-.btn-primary {
-  background: #094A25;
-  color: #ffffff;
-  box-shadow: 0 4px 14px rgba(9, 74, 37, 0.25);
-}
-
-.btn-primary:hover {
-  background: #063018;
-  transform: translateY(-2px);
-  box-shadow: 0 6px 20px rgba(9, 74, 37, 0.35);
-}
-
-.btn-secondary {
-  background: #ffffff;
-  color: #094A25;
-  border: 2px solid rgba(9, 74, 37, 0.2);
-}
-
-.btn-secondary:hover {
-  background: rgba(9, 74, 37, 0.05);
-  border-color: #094A25;
-  transform: translateY(-2px);
-}
-
-.hero-right {
-  position: relative;
-}
-
-.hero-right--visual {
-  display: flex;
+.hero-btn {
+  display: inline-flex;
   align-items: center;
   justify-content: center;
-}
-
-.hero-visual-card {
-  width: 100%;
-  min-height: 220px;
-  border-radius: 20px;
-  background: linear-gradient(145deg, #094A25 0%, #0d9488 100%);
-  color: #fff;
-  padding: 2rem;
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-  gap: 0.5rem;
-  box-shadow: 0 20px 40px -18px rgba(9, 74, 37, 0.45);
-}
-
-.hero-visual-kicker {
-  margin: 0;
-  font-size: 0.85rem;
-  font-weight: 700;
-  opacity: 0.85;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-}
-
-.hero-visual-text {
-  margin: 0;
-  font-family: 'Outfit', sans-serif;
-  font-size: 1.5rem;
-  font-weight: 800;
-  line-height: 1.25;
-}
-
-.hero-widget-layout {
-  display: grid;
-  grid-template-columns: 1.15fr 0.85fr;
-  gap: 0.65rem;
-  align-items: start;
-}
-
-.hero-big-stack {
-  display: flex;
-  flex-direction: column;
-  gap: 0.65rem;
-}
-
-.hero-big-card {
-  background: #f0faf5;
-  border: 1px solid rgba(9, 74, 37, 0.08);
-  border-radius: 16px;
-  padding: 1rem 1.1rem;
-  min-height: 88px;
-}
-
-.hero-big-card-head {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 0.65rem;
-}
-
-.hero-big-card-head h4 {
-  margin: 0;
-  font-size: 0.95rem;
-  font-weight: 800;
-  color: #1b3b32;
-}
-
-.hero-big-card-head span {
-  font-size: 0.72rem;
-  color: #8a99a8;
-  font-weight: 600;
-}
-
-.hero-big-card-body {
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  gap: 0.55rem;
   min-height: 48px;
+  padding: 0.8rem 1.5rem;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-heading);
+  font-size: 0.88rem;
+  font-weight: 700;
+  line-height: 1;
+  text-decoration: none;
+  border: 1px solid transparent;
+  transition: background-color var(--transition-base), color var(--transition-base),
+    border-color var(--transition-base), transform var(--transition-base);
 }
 
-.hero-big-card-empty {
-  margin: 0;
-  font-size: 0.85rem;
-  color: #8a99a8;
-  text-align: center;
+.hero-btn--solid {
+  background: #ffffff;
+  color: var(--rite-green-900);
 }
 
-.hero-big-card-unit {
-  margin: 0 0.5rem 0 0;
-  font-size: 0.8rem;
-  color: #64748b;
+.hero-btn--solid:hover {
+  background: var(--accent-lime);
+  transform: translateY(-1px);
 }
 
-.hero-big-card-count {
-  font-size: 1.5rem;
-  color: #094a25;
+.hero-btn-arrow {
+  transition: transform var(--transition-base);
 }
 
-.hero-small-stack {
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
+.hero-btn--solid:hover .hero-btn-arrow {
+  transform: translateX(3px);
 }
 
-.hero-small-card {
-  display: flex;
-  align-items: center;
-  gap: 0.6rem;
-  background: #fff;
-  border: 1px solid rgba(148, 163, 184, 0.25);
-  border-radius: 12px;
-  padding: 0.65rem 0.75rem;
-  min-height: 56px;
+.hero-btn--line {
+  background: transparent;
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.32);
 }
 
-.hero-small-card-logo {
-  width: 36px;
-  height: 36px;
-  object-fit: contain;
-  border-radius: 6px;
-  flex-shrink: 0;
-  background: #f8fafc;
+.hero-btn--line:hover {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.6);
 }
 
-.hero-small-card-content {
-  flex: 1;
-  min-width: 0;
+.hero-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, auto));
+  gap: 0;
+  width: 100%;
+  max-width: 460px;
+  margin: 2.25rem 0 0;
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
 }
 
-.hero-small-card-label {
-  display: block;
+.hero-stat {
+  padding-right: 1.5rem;
+}
+
+.hero-stat + .hero-stat {
+  padding-left: 1.5rem;
+  border-left: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.hero-stat dt {
+  margin-bottom: 0.35rem;
+  font-family: var(--font-heading);
   font-size: 0.62rem;
   font-weight: 700;
-  letter-spacing: 0.05em;
-  color: #64748b;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.hero-small-card-value {
-  display: block;
-  font-size: 1.35rem;
-  font-weight: 800;
-  color: #094a25;
-  font-family: "Outfit", sans-serif;
-  line-height: 1.1;
-}
-
-.hero-widgets {
-  display: flex;
-  flex-direction: column;
-  gap: 0.75rem;
-}
-
-.hero-widget-card {
-  background: #fff;
-  border: 1px solid rgba(9, 74, 37, 0.10);
-  border-radius: 16px;
-  padding: 1rem 1.1rem;
-  box-shadow: 0 8px 24px -12px rgba(9, 74, 37, 0.15);
-}
-
-.hero-widget-head {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 0.75rem;
-}
-
-.hero-widget-head h4 {
-  margin: 0;
-  font-size: 0.9rem;
-  font-weight: 800;
-  color: #053018;
-}
-
-.hero-widget-head span {
-  font-size: 0.7rem;
-  color: #94a3b8;
-  font-weight: 600;
-}
-
-.hero-widget-bars {
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-}
-
-.hero-widget-bar-row {
-  display: grid;
-  grid-template-columns: 1fr 2fr auto;
-  gap: 0.5rem;
-  align-items: center;
-  font-size: 0.72rem;
-}
-
-.hero-widget-bar-label {
-  color: #64748b;
-  font-weight: 600;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.hero-widget-bar-track {
-  height: 6px;
-  background: #e2e8f0;
-  border-radius: 999px;
-  overflow: hidden;
-}
-
-.hero-widget-bar-fill {
-  height: 100%;
-  background: linear-gradient(90deg, #059669, #094A25);
-  border-radius: 999px;
-}
-
-.hero-widget-bar-val {
-  font-weight: 800;
-  color: #094A25;
-  min-width: 1.2rem;
-  text-align: right;
-}
-
-.hero-widget-empty {
-  margin: 0;
-  font-size: 0.8rem;
-  color: #94a3b8;
-  text-align: center;
-  padding: 0.5rem 0;
-}
-
-.hero-widget-stat {
-  text-align: center;
-  padding: 1.25rem 1rem;
-}
-
-.hero-widget-stat-label {
-  display: block;
-  font-size: 0.68rem;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  color: #64748b;
-  margin-bottom: 0.35rem;
-}
-
-.hero-widget-stat-value {
-  font-size: 2rem;
-  font-weight: 800;
-  color: #094A25;
-  font-family: "Outfit", sans-serif;
-}
-
-.hero-image-showcase {
-  position: relative;
-  width: 100%;
-  aspect-ratio: 4 / 3;
-  max-height: 420px;
-}
-
-/* RITE Pulse — full-width analytics strip */
-.rite-pulse-panel {
-  background: #ffffff;
-  border: 1px solid rgba(9, 74, 37, 0.10);
-  border-radius: 20px;
-  padding: 1.15rem 1.25rem 1.25rem;
-  box-shadow: 0 16px 40px -20px rgba(9, 74, 37, 0.18);
-}
-
-.rite-pulse-head {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  gap: 1rem;
-  margin-bottom: 0.9rem;
-  flex-wrap: wrap;
-}
-
-.rite-pulse-head h3 {
-  margin: 0;
-  font-family: "Outfit", sans-serif;
-  font-size: 1.1rem;
-  font-weight: 800;
-  color: #053018;
-}
-
-.rite-pulse-head p {
-  margin: 0.2rem 0 0;
-  font-size: 0.8rem;
-  color: #64748b;
-}
-
-.rite-pulse-meta {
-  display: flex;
-  align-items: center;
-  gap: 0.45rem;
-}
-
-.live-dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: #22c55e;
-  box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.25);
-  animation: pulse-live 2s ease-in-out infinite;
-}
-
-@keyframes pulse-live {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0.5; }
-}
-
-.rite-pulse-updated {
-  font-size: 0.72rem;
-  font-weight: 700;
-  color: #0f766e;
-  background: rgba(16, 185, 129, 0.10);
-  border: 1px solid rgba(16, 185, 129, 0.18);
-  padding: 0.3rem 0.6rem;
-  border-radius: 999px;
-}
-
-.rite-pulse-stats {
-  display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 0.6rem;
-  margin-bottom: 0.9rem;
-}
-
-.pulse-stat {
-  background: #f8fafc;
-  border: 1px solid rgba(148, 163, 184, 0.22);
-  border-radius: 12px;
-  padding: 0.6rem 0.7rem;
-  display: flex;
-  flex-direction: column;
-  gap: 0.2rem;
-  min-width: 0;
-}
-
-.pulse-stat-label {
-  font-size: 0.65rem;
-  font-weight: 800;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: #64748b;
-  line-height: 1.2;
+  color: rgba(232, 244, 236, 0.6);
 }
 
-.pulse-stat-value {
-  font-family: "Outfit", sans-serif;
-  font-size: 1.25rem;
-  font-weight: 900;
-  color: #094A25;
-  line-height: 1;
-}
-
-.rite-pulse-charts {
-  display: grid;
-  grid-template-columns: 1.4fr 1fr 1fr;
-  gap: 0.75rem;
-}
-
-.pulse-chart-card {
-  background: linear-gradient(135deg, rgba(240, 253, 244, 0.85) 0%, rgba(230, 247, 237, 0.85) 100%);
-  border: 1px solid rgba(9, 74, 37, 0.08);
-  border-radius: 14px;
-  padding: 0.75rem 0.85rem 0.7rem;
-  min-width: 0;
-}
-
-.pulse-chart-head {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 0.5rem;
-  margin-bottom: 0.5rem;
-}
-
-.pulse-chart-head h4 {
+.hero-stat dd {
   margin: 0;
-  font-size: 0.78rem;
+  font-family: var(--font-heading);
+  font-size: clamp(1.6rem, 2.4vw, 2.15rem);
   font-weight: 800;
-  color: #053018;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: #ffffff;
 }
 
-.pulse-chart-head span {
-  font-size: 0.68rem;
-  color: #94a3b8;
-  font-weight: 600;
+.hero-stat-suffix {
+  font-size: 0.6em;
+  vertical-align: super;
+  color: var(--accent-lime);
+  margin-left: 1px;
 }
 
-.pulse-svg {
-  width: 100%;
-  height: 72px;
-  display: block;
-}
-
-.pulse-chart-foot {
-  display: flex;
-  justify-content: space-between;
-  gap: 0.5rem;
-  margin-top: 0.35rem;
-  font-size: 0.72rem;
-  color: #64748b;
-  font-weight: 600;
-}
-
-.pulse-bars {
-  display: flex;
-  align-items: flex-end;
-  justify-content: flex-start;
-  gap: 0.35rem;
-  height: 100px;
-  padding-top: 0.25rem;
-  overflow-x: auto;
-  overflow-y: hidden;
-}
-
-.pulse-bar-col {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  height: 100%;
+/* Live panel */
+.hero-panel {
   min-width: 0;
-}
-
-.pulse-bar-track {
-  flex: 1;
   width: 100%;
+}
+
+/* Focus ticker */
+.focus-strip {
+  position: relative;
+  overflow: hidden;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(0, 0, 0, 0.16);
+}
+
+.focus-track {
   display: flex;
-  align-items: flex-end;
-  justify-content: center;
+  width: max-content;
+  animation: focus-marquee 46s linear infinite;
 }
 
-.pulse-bar-fill {
-  width: 70%;
-  max-width: 28px;
-  background: linear-gradient(180deg, #3d6b52 0%, #094A25 100%);
-  border-radius: 5px 5px 2px 2px;
-  min-height: 6px;
-  transition: height 0.3s ease;
+.focus-strip:hover .focus-track,
+.focus-strip:focus-within .focus-track {
+  animation-play-state: paused;
 }
 
-.pulse-bar-val {
-  font-size: 0.68rem;
-  font-weight: 800;
-  color: #094A25;
-  margin-top: 0.25rem;
-}
-
-.pulse-bar-label {
-  font-size: 0.58rem;
-  font-weight: 700;
-  color: #64748b;
-  text-align: center;
-  line-height: 1.1;
-  margin-top: 0.15rem;
-  word-break: break-word;
-}
-
-.pulse-empty {
-  margin: auto;
-  font-size: 0.75rem;
-  color: #94a3b8;
-  text-align: center;
-}
-
-.pulse-donut-layout {
-  display: flex;
+.focus-item {
+  display: inline-flex;
   align-items: center;
   gap: 0.65rem;
+  padding: 0.95rem clamp(1rem, 2vw, 1.75rem);
+  border-right: 1px solid rgba(255, 255, 255, 0.12);
+  font-family: var(--font-heading);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.68);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color var(--transition-fast), background-color var(--transition-fast);
 }
 
-.pulse-donut {
-  width: 72px;
-  height: 72px;
-  border-radius: 50%;
-  flex-shrink: 0;
+a.focus-item:hover {
+  color: var(--accent-lime);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.focus-index {
+  font-size: 0.62rem;
+  color: rgba(215, 245, 127, 0.55);
+  letter-spacing: 0.06em;
+}
+
+@keyframes focus-marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .focus-track {
+    animation: none;
+    flex-wrap: nowrap;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Announcement
+   -------------------------------------------------------------------------- */
+.announcement-section {
+  background: var(--color-bg);
+  padding-top: 1rem;
+}
+
+/* --------------------------------------------------------------------------
+   Section headers
+   -------------------------------------------------------------------------- */
+.section-head {
   display: flex;
-  align-items: center;
-  justify-content: center;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.5rem 2.5rem;
+  flex-wrap: wrap;
+  padding-bottom: 1.35rem;
+  border-bottom: 1px solid var(--rule);
+  margin-bottom: clamp(1.75rem, 3vw, 2.75rem);
 }
 
-.pulse-donut-hole {
-  width: 46px;
-  height: 46px;
-  border-radius: 50%;
-  background: #fff;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  box-shadow: inset 0 0 0 1px #e2e8f0;
-}
-
-.pulse-donut-hole strong {
-  font-family: "Outfit", sans-serif;
-  font-size: 0.95rem;
-  color: #094A25;
-  line-height: 1;
-}
-
-.pulse-donut-hole span {
-  font-size: 0.55rem;
-  color: #94a3b8;
-}
-
-.pulse-legend {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  gap: 0.3rem;
+.section-head-main {
   min-width: 0;
 }
 
-.pulse-legend li {
-  display: grid;
-  grid-template-columns: 8px 1fr auto;
-  align-items: center;
-  gap: 0.35rem;
-  font-size: 0.68rem;
-  color: #475569;
-}
-
-.pulse-legend-dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-}
-
-.pulse-legend strong {
-  color: #053018;
-  font-size: 0.72rem;
-}
-
-.showcase-card {
-  position: relative;
-  width: 100%;
-  height: 100%;
-  background: #ebebeb;
-  border-radius: 24px;
-  overflow: hidden;
-  box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.15);
-  border: 1px solid rgba(255, 255, 255, 0.5);
-}
-
-.showcase-slide {
-  position: absolute;
-  inset: 0;
-  background-size: cover;
-  background-position: center;
-  display: flex;
-  align-items: flex-end;
-  padding: 2.5rem 2rem;
-  color: white;
-}
-
-.slide-overlay {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(to top, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.1) 60%, transparent 100%);
-  z-index: 1;
-}
-
-.slide-content {
-  position: relative;
-  z-index: 2;
-  display: flex;
-  flex-direction: column;
-  gap: 0.4rem;
-  max-width: 440px;
-}
-
-.slide-category {
-  font-family: 'Outfit', sans-serif;
-  font-size: 0.75rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 1px;
-  color: #10b981;
-}
-
-.slide-content h3 {
-  color: #ffffff;
-  font-size: 1.5rem;
-  font-weight: 800;
-  margin: 0;
-}
-
-.slide-content p {
-  font-size: 0.9rem;
-  line-height: 1.5;
-  opacity: 0.9;
-  margin: 0;
-}
-
-.showcase-controls {
-  position: absolute;
-  top: 1.5rem;
-  right: 1.5rem;
-  z-index: 3;
-  display: flex;
-  gap: 0.5rem;
-}
-
-.control-btn {
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.18);
-  backdrop-filter: blur(8px);
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  color: white;
-  font-size: 1.25rem;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  transition: all 0.2s ease;
-  line-height: 1;
-}
-
-.control-btn:hover {
-  background: #ffffff;
-  color: #094A25;
-}
-
-.floating-badge-box {
-  position: absolute;
-  left: 1.5rem;
-  bottom: 1.5rem;
-  background: rgba(255, 255, 255, 0.9);
-  backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.5);
-  border-radius: 16px;
-  padding: 0.75rem 1.2rem;
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  box-shadow: 0 10px 25px -5px rgba(0,0,0,0.15);
-  z-index: 5;
-  max-width: 85%;
-}
-
-.floating-icon {
-  font-size: 1.75rem;
-}
-
-.floating-badge-box h4 {
-  margin: 0;
-  font-size: 0.9rem;
-  font-weight: 700;
-  color: #094A25;
-}
-
-.floating-badge-box p {
-  margin: 0;
-  font-size: 0.75rem;
-  color: #64748b;
-  font-weight: 500;
-}
-
-/* Features Section */
-.features-section {
-  padding: 6rem 1.5rem;
-  max-width: 1200px;
-  margin: 0 auto;
-}
-
-.section-header {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  margin-bottom: 3.5rem;
-  gap: 0.4rem;
-}
-
-.section-tag {
-  font-family: 'Outfit', sans-serif;
-  font-size: 0.8rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 1.5px;
-  color: #10b981;
-}
-
-.section-header h2 {
-  font-size: 2.25rem;
-  font-weight: 800;
-  color: #053018;
-  margin: 0;
-}
-
-.section-line {
-  width: 48px;
-  height: 4px;
-  background: #094A25;
-  border-radius: 2px;
-  margin-top: 0.25rem;
-}
-
-.features-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-  gap: 2rem;
-}
-
-.feature-card {
-  background: #ffffff;
-  border-radius: 20px;
-  padding: 2.5rem 2rem;
-  border: 1px solid rgba(9, 74, 37, 0.05);
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.02);
-  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
-}
-
-.feature-card:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 15px 30px rgba(9, 74, 37, 0.06);
-  border-color: rgba(9, 74, 37, 0.1);
-}
-
-.card-icon-container {
-  width: 52px;
-  height: 52px;
-  background: rgba(16, 185, 129, 0.08);
-  border-radius: 14px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.card-number {
-  font-family: 'Outfit', sans-serif;
-  color: #10b981;
-  font-weight: 800;
-  font-size: 1.25rem;
-}
-
-.card-title {
-  font-size: 1.2rem;
-  font-weight: 700;
-  color: #053018;
-  margin: 0;
-}
-
-.card-description {
-  font-size: 0.92rem;
-  line-height: 1.6;
-  color: #475569;
-  margin: 0;
-}
-
-/* Spotlight Dashboard Section */
-.spotlight-section {
-  padding: 6rem 1.5rem;
-  background: #ffffff;
-  border-top: 1px solid rgba(0,0,0,0.02);
-  border-bottom: 1px solid rgba(0,0,0,0.02);
-}
-
-.text-center {
-  align-items: center;
-  text-align: center;
-}
-
-.mx-auto {
-  margin-left: auto;
-  margin-right: auto;
-}
-
-.section-subtitle {
-  font-size: 1rem;
-  color: #64748b;
+.section-title {
   margin: 0.5rem 0 0;
-  max-width: 600px;
+  font-family: var(--font-heading);
+  font-size: var(--text-2xl);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  color: var(--rite-green-900);
 }
 
-.spotlight-dashboard {
-  max-width: 1200px;
-  margin: 4rem auto 0 auto;
+.section-note {
+  margin: 0;
+  max-width: 40ch;
+  font-size: 0.9rem;
+  line-height: 1.65;
+  color: var(--color-text-muted);
+}
+
+.section-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 44px;
+  font-family: var(--font-heading);
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--rite-green-700);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition: border-color var(--transition-fast), color var(--transition-fast);
+}
+
+.section-link:hover {
+  color: var(--rite-green-900);
+  border-bottom-color: var(--rite-green-700);
+}
+
+/* --------------------------------------------------------------------------
+   Impact bento
+   -------------------------------------------------------------------------- */
+.impact-grid {
   display: grid;
-  grid-template-columns: 0.8fr 1.2fr;
-  gap: 3.5rem;
-  align-items: flex-start;
+  grid-template-columns: 1.15fr 1fr 1fr;
+  grid-auto-rows: minmax(0, auto);
+  gap: 1px;
+  background: var(--rule);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
 }
 
-.spotlight-tabs {
+.impact-card {
+  position: relative;
   display: flex;
   flex-direction: column;
-  gap: 0.5rem;
+  gap: 0.6rem;
+  padding: clamp(1.4rem, 2.6vw, 2.15rem);
+  background: #ffffff;
+  min-width: 0;
+  transition: background-color var(--transition-base);
 }
 
-.tab-btn {
-  font-family: 'Outfit', sans-serif;
+.impact-card:hover {
+  background: #fbfcf6;
+}
+
+.impact-card--0 {
+  grid-column: 1;
+  grid-row: 1 / span 2;
+  justify-content: flex-end;
+  background: linear-gradient(165deg, #06331c 0%, #094a25 100%);
+  color: #ffffff;
+  padding: clamp(1.6rem, 3vw, 2.5rem);
+}
+
+.impact-card--0:hover {
+  background: linear-gradient(165deg, #04240f 0%, #094a25 100%);
+}
+
+.impact-card--3 {
+  grid-column: 2 / span 2;
+}
+
+.impact-index {
+  font-family: var(--font-heading);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: var(--color-text-subtle);
+}
+
+.impact-card--0 .impact-index {
+  color: var(--accent-lime);
+}
+
+.impact-title {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: clamp(1.08rem, 1.6vw, 1.3rem);
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: var(--rite-green-900);
+}
+
+.impact-card--0 .impact-title {
+  font-size: clamp(1.5rem, 2.6vw, 2rem);
+  color: #ffffff;
+}
+
+.impact-desc {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.65;
+  color: var(--color-text-muted);
+}
+
+.impact-card--0 .impact-desc {
+  font-size: 0.96rem;
+  color: rgba(232, 244, 236, 0.78);
+  max-width: 38ch;
+}
+
+.impact-rule {
+  display: block;
+  width: 34px;
+  height: 2px;
+  margin-top: auto;
+  padding-top: 0.9rem;
+  background: transparent;
+}
+
+.impact-card--0 .impact-rule {
+  background: var(--accent-lime);
+}
+
+.impact-rule::before {
+  content: "";
+}
+
+/* --------------------------------------------------------------------------
+   Spotlight
+   -------------------------------------------------------------------------- */
+.spot-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 40px;
+  padding: 0.4rem 0.95rem;
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-pill);
+  background: #ffffff;
+  font-family: var(--font-heading);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--rite-green-800);
+  cursor: pointer;
+  transition: border-color var(--transition-fast), background-color var(--transition-fast);
+}
+
+.spot-toggle:hover {
+  border-color: var(--rite-green-700);
+  background: #fbfcf6;
+}
+
+.spot-toggle-icon {
+  font-size: 0.6rem;
+  letter-spacing: 0.05em;
+}
+
+.spotlight {
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.55fr);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  background: #ffffff;
+}
+
+.spot-rail {
+  display: flex;
+  flex-direction: column;
+  border-right: 1px solid var(--rule);
+  background: #ffffff;
+  min-width: 0;
+}
+
+.spot-btn {
+  position: relative;
   display: flex;
   align-items: center;
-  gap: 1rem;
-  padding: 1rem 1.25rem;
-  border-radius: 12px;
+  gap: 0.85rem;
+  width: 100%;
+  min-height: 58px;
+  padding: 0.9rem clamp(1rem, 2vw, 1.5rem);
   border: none;
+  border-bottom: 1px solid var(--rule);
   background: transparent;
-  cursor: pointer;
+  font-family: var(--font-heading);
+  font-size: 0.92rem;
+  font-weight: 600;
   text-align: left;
-  transition: all 0.2s ease;
+  color: var(--color-text-muted);
+  cursor: pointer;
+  transition: background-color var(--transition-fast), color var(--transition-fast);
 }
 
-.tab-btn:hover {
-  background: #f8fafc;
+.spot-btn:last-child {
+  border-bottom: none;
 }
 
-.tab-accent {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  flex-shrink: 0;
+.spot-btn:hover {
+  background: #fbfcf6;
+  color: var(--rite-green-900);
 }
 
-.tab-label {
-  font-size: 1rem;
+.spot-btn.is-active {
+  background: var(--color-bg);
+  color: var(--rite-green-900);
   font-weight: 700;
-  color: #475569;
 }
 
-.active-tab {
-  background: #f1f5f9 !important;
+.spot-num {
+  flex: none;
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--color-text-subtle);
 }
 
-.active-tab .tab-label {
-  color: #053018;
+.spot-btn.is-active .spot-num {
+  color: var(--rite-green-600);
 }
 
-.spotlight-content-card {
-  background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
-  border-radius: 24px;
-  padding: 3rem;
-  border: 1px solid rgba(9, 74, 37, 0.08);
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.02);
-  min-height: 280px;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
+.spot-name {
+  flex: 1;
+  min-width: 0;
+  line-height: 1.3;
 }
 
-.spotlight-detail-panel {
+.spot-bar {
+  flex: none;
+  width: 2px;
+  align-self: stretch;
+  margin-block: -0.9rem;
+  background: transparent;
+  transition: background-color var(--transition-fast);
+}
+
+.spot-btn.is-active .spot-bar {
+  background: var(--rite-green-700);
+}
+
+.spot-body {
+  min-width: 0;
+  padding: clamp(1.5rem, 3.2vw, 2.75rem);
+  background: #ffffff;
+}
+
+.spot-panel {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 1.5rem;
+  gap: 0.9rem;
+  min-height: 240px;
 }
 
-.panel-badge {
-  font-family: 'Outfit', sans-serif;
-  color: white;
-  padding: 0.4rem 1rem;
-  border-radius: 999px;
+.spot-kicker {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  color: var(--color-text-subtle);
+}
+
+.spot-kicker span {
+  color: var(--color-border-strong);
+  margin-inline: 0.2rem;
+}
+
+.spot-title {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: clamp(1.5rem, 2.4vw, 2rem);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  color: var(--rite-green-900);
+}
+
+.spot-desc {
+  margin: 0;
+  max-width: 62ch;
+  font-size: 0.95rem;
+  line-height: 1.75;
+  color: var(--color-text-muted);
+}
+
+.spot-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  list-style: none;
+  margin: 0.35rem 0 0;
+  padding: 0;
+}
+
+.spot-tag {
+  padding: 0.35rem 0.75rem;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-pill);
+  font-family: var(--font-heading);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--color-text-muted);
+  background: var(--color-bg);
+}
+
+.spot-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin-top: 0.65rem;
+  min-height: 44px;
+  font-family: var(--font-heading);
   font-size: 0.85rem;
   font-weight: 700;
-  letter-spacing: 0.5px;
-}
-
-.panel-description {
-  font-size: 1.05rem;
-  line-height: 1.8;
-  color: #334155;
-  margin: 0;
-}
-
-.tags-container {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-  margin-top: 0.25rem;
-}
-
-.tag-pill {
-  font-size: 0.78rem;
-  font-weight: 600;
-  color: #475569;
-  background: #e2e8f0;
-  padding: 0.3rem 0.8rem;
-  border-radius: 20px;
-}
-
-.panel-action-link {
-  font-family: 'Outfit', sans-serif;
-  font-size: 1rem;
-  font-weight: 700;
+  color: var(--rite-green-700);
   text-decoration: none;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  transition: transform 0.2s ease;
-  margin-top: 0.5rem;
+  transition: color var(--transition-fast), gap var(--transition-fast);
 }
 
-.panel-action-link:hover {
-  transform: translateX(4px);
+.spot-link:hover {
+  color: var(--rite-green-900);
+  gap: 0.7rem;
 }
 
-/* News Section */
-.news-section {
-  padding: 6rem 1.5rem;
-  max-width: 1200px;
-  margin: 0 auto;
+.spot-fade-enter-active,
+.spot-fade-leave-active {
+  transition: opacity var(--transition-base), transform var(--transition-base);
 }
 
-.section-header-row {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-end;
-  margin-bottom: 3.5rem;
-  gap: 2rem;
-  flex-wrap: wrap;
+.spot-fade-enter-from,
+.spot-fade-leave-to {
+  opacity: 0;
+  transform: translateY(6px);
 }
 
-.section-header-left {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 0.4rem;
-}
-
-.section-header-left h2 {
-  font-size: 2.25rem;
-  font-weight: 800;
-  color: #053018;
-  margin: 0;
-}
-
-.link-more-facebook {
-  font-family: 'Outfit', sans-serif;
-  font-size: 1rem;
-  font-weight: 700;
-  color: #094A25;
-  text-decoration: none;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  transition: transform 0.2s ease, color 0.2s ease;
-}
-
-.link-more-facebook:hover {
-  color: #10b981;
-  transform: translateX(2px);
-}
-
+/* --------------------------------------------------------------------------
+   News
+   -------------------------------------------------------------------------- */
 .news-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 2.25rem;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1rem, 2vw, 1.65rem);
 }
 
 .news-card {
+  min-width: 0;
   background: #ffffff;
-  border-radius: 20px;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-sm);
   overflow: hidden;
-  border: 1px solid rgba(0, 0, 0, 0.04);
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
-  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-  height: 100%;
+  transition: transform var(--transition-base), border-color var(--transition-base),
+    box-shadow var(--transition-base);
 }
 
 .news-card:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 20px 35px rgba(0, 0, 0, 0.07);
-  border-color: rgba(9, 74, 37, 0.08);
+  transform: translateY(-3px);
+  border-color: var(--color-border-strong);
+  box-shadow: var(--shadow-md);
 }
 
-.news-card-link {
+.news-card--lead {
+  grid-column: 1 / -1;
+}
+
+.news-link {
   display: flex;
   flex-direction: column;
   height: 100%;
-  text-decoration: none;
   color: inherit;
+  text-decoration: none;
 }
 
-.news-image-wrapper {
+.news-card--lead .news-link {
+  flex-direction: row;
+  align-items: stretch;
+}
+
+.news-media {
   position: relative;
-  width: 100%;
   aspect-ratio: 16 / 10;
-  background-color: #f1f5f9;
   overflow: hidden;
+  background: var(--color-surface-muted);
+  flex: none;
+}
+
+.news-card--lead .news-media {
+  aspect-ratio: auto;
+  width: 52%;
+  min-height: 300px;
 }
 
 .news-img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 0.3s ease;
+  display: block;
+  transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .news-card:hover .news-img {
-  transform: scale(1.04);
+  transform: scale(1.035);
 }
 
-.news-category-badge {
-  font-family: 'Outfit', sans-serif;
+.news-img-fallback {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  min-height: 180px;
+  background: linear-gradient(150deg, #0b3d22, #0d5e32);
+}
+
+.news-img-mark {
+  font-family: var(--font-heading);
+  font-size: 1.05rem;
+  font-weight: 900;
+  letter-spacing: 0.22em;
+  color: rgba(255, 255, 255, 0.55);
+}
+
+.news-badge {
   position: absolute;
-  top: 1rem;
-  left: 1rem;
-  background: #094A25;
-  color: white;
-  font-size: 0.75rem;
+  top: 0.8rem;
+  left: 0.8rem;
+  padding: 0.3rem 0.65rem;
+  border-radius: var(--radius-pill);
+  background: rgba(4, 36, 15, 0.82);
+  backdrop-filter: blur(6px);
+  color: #ffffff;
+  font-family: var(--font-heading);
+  font-size: 0.6rem;
   font-weight: 700;
-  padding: 0.25rem 0.75rem;
-  border-radius: 6px;
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
 }
 
-.news-content {
-  padding: 1.75rem;
+.news-body {
   display: flex;
   flex-direction: column;
-  gap: 0.6rem;
+  gap: 0.5rem;
+  padding: clamp(1.1rem, 2vw, 1.5rem);
   flex: 1;
+  min-width: 0;
+}
+
+.news-card--lead .news-body {
+  justify-content: center;
+  padding: clamp(1.5rem, 3vw, 2.5rem);
 }
 
 .news-date {
-  font-size: 0.82rem;
+  margin: 0;
+  font-size: 0.72rem;
   font-weight: 600;
-  color: #64748b;
+  letter-spacing: 0.05em;
+  color: var(--color-text-subtle);
 }
 
 .news-title {
-  font-size: 1.15rem;
-  font-weight: 750;
-  line-height: 1.4;
-  color: #053018;
   margin: 0;
+  font-family: var(--font-heading);
+  font-size: 1.02rem;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+  color: var(--rite-green-900);
+}
+
+.news-title--lead {
+  font-size: clamp(1.35rem, 2.4vw, 1.95rem);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
 }
 
 .news-desc {
-  font-size: 0.9rem;
-  line-height: 1.6;
-  color: #475569;
   margin: 0;
+  font-size: 0.86rem;
+  line-height: 1.65;
+  color: var(--color-text-muted);
   display: -webkit-box;
   -webkit-line-clamp: 3;
+  line-clamp: 3;
   -webkit-box-orient: vertical;
   overflow: hidden;
 }
 
-/* Animations */
-.fade-slide-enter-active,
-.fade-slide-leave-active {
-  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
-}
-.fade-slide-enter-from {
-  opacity: 0;
-  transform: translateX(10px);
-}
-.fade-slide-leave-to {
-  opacity: 0;
-  transform: translateX(-10px);
+.news-card--lead .news-desc {
+  font-size: 0.95rem;
+  -webkit-line-clamp: 4;
+  line-clamp: 4;
 }
 
-/* Responsive Media Queries */
-@media (max-width: 1024px) {
+.news-more {
+  margin-top: auto;
+  padding-top: 0.35rem;
+  font-family: var(--font-heading);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--rite-green-600);
+}
+
+.news-empty {
+  border: 1px dashed var(--color-border-strong);
+  border-radius: var(--radius-sm);
+  padding: clamp(2rem, 4vw, 3rem);
+  text-align: center;
+  background: #ffffff;
+}
+
+.news-empty-kicker {
+  margin: 0 0 0.5rem;
+  font-family: var(--font-heading);
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-text-subtle);
+}
+
+.news-empty-title {
+  margin: 0 0 0.4rem;
+  font-family: var(--font-heading);
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--rite-green-900);
+}
+
+.news-empty-text {
+  margin: 0 auto 1rem;
+  max-width: 46ch;
+  font-size: 0.9rem;
+  line-height: 1.65;
+  color: var(--color-text-muted);
+}
+
+.news-empty-link {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  font-family: var(--font-heading);
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--rite-green-700);
+  text-decoration: none;
+}
+
+/* --------------------------------------------------------------------------
+   CTA band
+   -------------------------------------------------------------------------- */
+.cta-band {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(150deg, #04240f 0%, #06331c 60%, #0a4423 100%);
+  color: #ffffff;
+  padding-block: clamp(2.5rem, 6vw, 4.5rem);
+}
+
+.cta-band::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(circle at 88% 120%, rgba(215, 245, 127, 0.16), transparent 55%);
+  pointer-events: none;
+}
+
+.cta-inner {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.75rem 3rem;
+  flex-wrap: wrap;
+}
+
+.cta-copy {
+  min-width: 0;
+}
+
+.cta-kicker {
+  margin: 0 0 0.7rem;
+  font-family: var(--font-heading);
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--accent-lime);
+}
+
+.cta-title {
+  margin: 0;
+  max-width: 26ch;
+  font-family: var(--font-heading);
+  font-size: clamp(1.55rem, 3.1vw, 2.4rem);
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+  color: #ffffff;
+}
+
+.cta-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+}
+
+.cta-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 48px;
+  padding: 0.75rem 1.45rem;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-heading);
+  font-size: 0.86rem;
+  font-weight: 700;
+  text-decoration: none;
+  border: 1px solid transparent;
+  transition: background-color var(--transition-base), border-color var(--transition-base),
+    transform var(--transition-base);
+}
+
+.cta-btn--solid {
+  background: var(--accent-lime);
+  color: #04240f;
+}
+
+.cta-btn--solid:hover {
+  background: #e6ffa6;
+  transform: translateY(-1px);
+}
+
+.cta-btn--line {
+  background: transparent;
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.32);
+}
+
+.cta-btn--line:hover {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.6);
+}
+
+/* --------------------------------------------------------------------------
+   Responsive
+   -------------------------------------------------------------------------- */
+@media (max-width: 1120px) {
   .hero-grid {
-    grid-template-columns: 1fr;
-    gap: 2.5rem;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2.25rem;
   }
-  .hero-left {
-    align-items: center;
-    text-align: center;
+
+  .hero-copy {
+    padding-top: 0;
   }
-  .hero-description {
-    max-width: 100%;
+
+  .hero-title {
+    max-width: 22ch;
   }
-  .hero-actions {
-    justify-content: center;
-  }
-  .hero-widget-layout {
-    grid-template-columns: 1fr;
-  }
-  .hero-image-showcase {
-    max-height: none;
-  }
-  .rite-pulse-charts {
-    grid-template-columns: 1fr 1fr;
-  }
-  .pulse-chart-wide {
-    grid-column: 1 / -1;
-  }
-  .rite-pulse-stats {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-  .spotlight-dashboard {
-    grid-template-columns: 1fr;
-    gap: 2rem;
-  }
-  .spotlight-tabs {
-    flex-direction: row;
-    flex-wrap: wrap;
-    justify-content: center;
-  }
-  .tab-btn {
-    padding: 0.6rem 1rem;
-  }
-  .floating-badge-box {
-    left: 1rem;
-    bottom: 1.5rem;
+
+  .hero-panel {
+    width: 100%;
   }
 }
 
-@media (max-width: 640px) {
-  .hero-section {
-    padding: 2.5rem 1rem 2rem;
-  }
-  .rite-pulse-stats {
+@media (max-width: 1023px) {
+  .impact-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  .rite-pulse-charts {
-    grid-template-columns: 1fr;
+
+  .impact-card--0 {
+    grid-column: 1 / -1;
+    grid-row: auto;
   }
-  .pulse-donut-layout {
+
+  .impact-card--3 {
+    grid-column: 1 / -1;
+  }
+
+  .spotlight {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .spot-rail {
     flex-direction: row;
+    overflow-x: auto;
+    border-right: none;
+    border-bottom: 1px solid var(--rule);
+    scrollbar-width: none;
+  }
+
+  .spot-rail::-webkit-scrollbar {
+    display: none;
+  }
+
+  .spot-btn {
+    flex: 0 0 auto;
+    width: auto;
+    min-width: 190px;
+    border-bottom: none;
+    border-right: 1px solid var(--rule);
+  }
+
+  .spot-bar {
+    width: auto;
+    height: 2px;
+    align-self: auto;
+    margin: 0;
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+  }
+
+  .news-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .news-card--lead .news-link {
+    flex-direction: column;
+  }
+
+  .news-card--lead .news-media {
+    width: 100%;
+    min-height: 0;
+    aspect-ratio: 16 / 9;
+  }
+}
+
+@media (max-width: 767px) {
+  .hero-stats {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    max-width: none;
+  }
+
+  .hero-stat {
+    padding-right: 0.85rem;
+  }
+
+  .hero-stat + .hero-stat {
+    padding-left: 0.85rem;
+  }
+
+  .hero-stat dt {
+    font-size: 0.55rem;
+    letter-spacing: 0.1em;
+  }
+
+  .impact-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .impact-card--3 {
+    grid-column: auto;
+  }
+
+  .news-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .section-head {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .cta-inner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .cta-actions {
+    width: 100%;
+  }
+
+  .cta-btn {
+    flex: 1 1 auto;
+    justify-content: center;
   }
 }
 
 @media (max-width: 480px) {
   .hero-actions {
+    width: 100%;
     flex-direction: column;
+    align-items: stretch;
+  }
+
+  .hero-btn {
     width: 100%;
   }
-  .btn {
-    width: 100%;
-    text-align: center;
+
+  .hero-eyebrow {
+    letter-spacing: 0.13em;
+    font-size: 0.62rem;
   }
-  .showcase-controls {
-    top: auto;
-    bottom: 1.5rem;
+
+  .spot-body {
+    padding: 1.35rem;
   }
-  .rite-pulse-stats {
-    grid-template-columns: 1fr 1fr;
-  }
-  .pulse-stat-value {
-    font-size: 1.1rem;
+
+  .spot-panel {
+    min-height: 0;
   }
 }
 </style>

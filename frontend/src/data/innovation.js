@@ -110,8 +110,8 @@ export const ttpuFunctions = [
   },
   {
     title: "Promote IP Utilization",
-    gradient: "linear-gradient(135deg, #FFC107 0%, #FFB300 100%)",
-    color: "#333",
+    gradient: "linear-gradient(135deg, #0f7a40 0%, #0c6b37 100%)",
+    color: "white",
     bullets: [
       "Organize IP exhibitions, showcases, and fairs.",
       "Develop digital catalogs and platforms for IP publicity.",
@@ -123,7 +123,7 @@ export const ttpuFunctions = [
   },
   {
     title: "Support Technology Transfer",
-    gradient: "linear-gradient(135deg, #EB442C 0%, #D93A1F 100%)",
+    gradient: "linear-gradient(135deg, #12924d 0%, #0f7a40 100%)",
     color: "white",
     bullets: [
       "Identifying industry partners and commercialization opportunities.",

@@ -1,114 +1,145 @@
 <template>
-  <main class="news-portal">
-    <div class="portal-nav">
-      <div class="nav-inner">
-        <router-link to="/" class="back-btn">← Back</router-link>
-        <div class="nav-brand">
-          <span class="brand-accent">MinSU RITE</span>
-          <span class="brand-divider">|</span>
-          <span class="brand-section">News &amp; Updates</span>
-        </div>
-        <div class="nav-actions">
-          <select v-model="selectedCategory" class="filter-select" @change="activeTab = 'latest'">
-            <option value="">All categories</option>
-            <option v-for="cat in categories" :key="cat" :value="cat">{{ cat }}</option>
-          </select>
-          <input
-            v-model="tagQuery"
-            type="search"
-            class="filter-select"
-            placeholder="Filter by tag…"
-          />
+  <main class="ed-main">
+    <PageHero
+      index="06"
+      eyebrow="Newsroom"
+      title="News &"
+      accent="updates"
+      lede="Announcements, research results and institute milestones, filed as they are published."
+    />
+
+    <div class="filter-bar">
+      <div class="ed-wrap filter-bar__inner">
+        <p class="filter-bar__count">
+          {{ filteredItems.length }} {{ filteredItems.length === 1 ? 'story' : 'stories' }} filed
+        </p>
+
+        <div class="filter-bar__controls">
+          <label class="field">
+            <span class="sr-only">Category</span>
+            <select v-model="selectedCategory" class="field__control" @change="activeTab = 'latest'">
+              <option value="">All categories</option>
+              <option v-for="cat in categories" :key="cat" :value="cat">{{ cat }}</option>
+            </select>
+          </label>
+
+          <label class="field">
+            <span class="sr-only">Filter by tag</span>
+            <input
+              v-model="tagQuery"
+              type="search"
+              class="field__control"
+              placeholder="Filter by tag"
+            />
+          </label>
         </div>
       </div>
     </div>
 
-    <div v-if="loading" class="loading-state">Loading news…</div>
+    <section class="ed-band">
+      <div class="ed-wrap">
+        <div v-if="loading" class="state">Loading news…</div>
 
-    <div v-else-if="!filteredItems.length" class="empty-state">
-      <h2>No news found</h2>
-      <p>Try clearing filters or check back later.</p>
-    </div>
+        <div v-else-if="!filteredItems.length" class="state">
+          <p class="ed-kicker">Nothing filed</p>
+          <h2>No news found</h2>
+          <p>Try clearing the filters or check back later.</p>
+        </div>
 
-    <div v-else class="portal-content">
-      <section v-if="heroNews" class="hero-section">
-        <article class="hero-main" @click="viewNews(heroNews)">
-          <div class="hero-image">
-            <img v-if="heroNews.image" :src="img(heroNews.image)" :alt="heroNews.title" />
-            <div v-else class="hero-placeholder">No image</div>
-            <div class="hero-overlay"></div>
-            <div class="hero-content">
-              <span class="hero-category">{{ heroNews.category || 'News' }}</span>
-              <h1 class="hero-title">{{ heroNews.title }}</h1>
-              <p class="hero-excerpt">{{ excerpt(heroNews.description) }}</p>
-              <div class="hero-meta">
-                <span>{{ heroNews.date || '—' }}</span>
+        <template v-else>
+          <div v-if="heroNews" class="lead">
+            <article
+              class="lead__story"
+              role="link"
+              tabindex="0"
+              @click="viewNews(heroNews)"
+              @keydown.enter="viewNews(heroNews)"
+            >
+              <div class="lead__media">
+                <img v-if="heroNews.image" :src="img(heroNews.image)" :alt="heroNews.title" />
+                <div v-else class="placeholder">No image</div>
               </div>
-            </div>
+
+              <div class="lead__body">
+                <span class="ed-tag">{{ heroNews.category || 'News' }}</span>
+                <h2 class="lead__title">{{ heroNews.title }}</h2>
+                <p class="lead__excerpt">{{ excerpt(heroNews.description) }}</p>
+                <div class="ed-meta">
+                  <span>{{ heroNews.date || '—' }}</span>
+                  <span>Lead story</span>
+                </div>
+              </div>
+            </article>
+
+            <aside class="rail">
+              <p class="ed-kicker">Also filed</p>
+
+              <article
+                v-for="(item, i) in sidebarItems"
+                :key="item.id"
+                class="rail__item"
+                role="link"
+                tabindex="0"
+                @click="viewNews(item)"
+                @keydown.enter="viewNews(item)"
+              >
+                <span class="rail__num">{{ String(i + 2).padStart(2, '0') }}</span>
+
+                <div class="rail__body">
+                  <span class="ed-tag ed-tag--quiet">{{ item.category || 'News' }}</span>
+                  <h3 class="rail__title">{{ item.title }}</h3>
+                  <span class="ed-meta">{{ item.date || '—' }}</span>
+                </div>
+
+                <div class="rail__thumb">
+                  <img v-if="item.image" :src="img(item.image)" :alt="item.title" loading="lazy" />
+                </div>
+              </article>
+            </aside>
           </div>
-        </article>
 
-        <aside class="hero-sidebar">
-          <article
-            v-for="item in sidebarItems"
-            :key="item.id"
-            class="sidebar-item"
-            @click="viewNews(item)"
-          >
-            <div class="sidebar-thumb">
-              <img v-if="item.image" :src="img(item.image)" :alt="item.title" />
-              <div v-else class="thumb-placeholder">News</div>
-            </div>
-            <div class="sidebar-info">
-              <span class="sidebar-category">{{ item.category || 'News' }}</span>
-              <h3 class="sidebar-title">{{ item.title }}</h3>
-              <span class="sidebar-date">{{ item.date || '—' }}</span>
-            </div>
-          </article>
-        </aside>
-      </section>
-
-      <div class="tabs-section">
-        <div class="section-bar">
-          <div class="tabs-wrapper">
+          <div class="tabs">
             <button
               v-for="tab in tabs"
               :key="tab.value"
               type="button"
-              :class="['tab-item', { active: activeTab === tab.value }]"
+              class="tab"
+              :class="{ 'tab--active': activeTab === tab.value }"
               @click="activeTab = tab.value"
             >
               {{ tab.label }}
             </button>
+            <span class="tabs__title">{{ sectionTitle }}</span>
           </div>
-        </div>
-      </div>
 
-      <section class="news-section">
-        <div class="section-header">
-          <h2>{{ sectionTitle }}</h2>
-        </div>
-        <div class="news-grid">
-          <article
-            v-for="item in gridItems"
-            :key="item.id"
-            class="news-card"
-            @click="viewNews(item)"
-          >
-            <div class="card-image">
-              <img v-if="item.image" :src="img(item.image)" :alt="item.title" loading="lazy" />
-              <div v-else class="card-placeholder">No image</div>
-              <span class="card-badge">{{ item.category || 'News' }}</span>
-            </div>
-            <div class="card-body">
-              <span class="card-date">{{ item.date || '—' }}</span>
-              <h3>{{ item.title }}</h3>
-              <p>{{ excerpt(item.description) }}</p>
-            </div>
-          </article>
-        </div>
-      </section>
-    </div>
+          <div v-if="gridItems.length" class="news-grid">
+            <article
+              v-for="item in gridItems"
+              :key="item.id"
+              class="news-card"
+              role="link"
+              tabindex="0"
+              @click="viewNews(item)"
+              @keydown.enter="viewNews(item)"
+            >
+              <div class="news-card__media">
+                <img v-if="item.image" :src="img(item.image)" :alt="item.title" loading="lazy" />
+                <div v-else class="placeholder">No image</div>
+              </div>
+
+              <div class="news-card__body">
+                <span class="ed-tag ed-tag--quiet">{{ item.category || 'News' }}</span>
+                <h3 class="news-card__title">{{ item.title }}</h3>
+                <p class="news-card__text">{{ excerpt(item.description) }}</p>
+                <span class="ed-meta">{{ item.date || '—' }}</span>
+              </div>
+            </article>
+          </div>
+
+          <p v-else class="end-note">No further stories in this view.</p>
+        </template>
+      </div>
+    </section>
   </main>
 </template>
 
@@ -117,6 +148,7 @@ import { computed, onMounted, ref } from 'vue';
 import { useRouter } from 'vue-router';
 import { newsService } from '@/services/newsService';
 import { resolveStorageUrl } from '@/services/mediaService';
+import PageHero from '@/components/PageHero.vue';
 
 const router = useRouter();
 const loading = ref(true);
@@ -177,7 +209,7 @@ const sidebarItems = computed(() => filteredItems.value.slice(1, 5));
 const gridItems = computed(() => filteredItems.value.slice(5));
 
 const sectionTitle = computed(() =>
-  activeTab.value === 'oldest' ? 'Archives' : 'Latest News'
+  activeTab.value === 'oldest' ? 'Archive' : 'Latest news'
 );
 
 const viewNews = (item) => {
@@ -197,320 +229,344 @@ onMounted(async () => {
 </script>
 
 <style scoped>
-.news-portal {
-  min-height: 100vh;
-  background: #f8fafc;
-  font-family: 'Plus Jakarta Sans', sans-serif;
+.filter-bar {
+  border-bottom: 1px solid var(--rule);
+  background: var(--color-surface);
 }
 
-.portal-nav {
-  background: #fff;
-  border-bottom: 1px solid #e2e8f0;
-  position: sticky;
-  top: 0;
-  z-index: 20;
-}
-
-.nav-inner {
-  max-width: 1180px;
-  margin: 0 auto;
-  padding: 0.85rem 1.25rem;
+.filter-bar__inner {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
+  justify-content: space-between;
   gap: 1rem;
-  flex-wrap: wrap;
+  padding-block: 0.85rem;
 }
 
-.back-btn {
-  color: #094A25;
-  font-weight: 700;
-  text-decoration: none;
+.filter-bar__count {
+  margin: 0;
+  font-family: var(--font-editorial);
+  font-style: italic;
+  font-size: 1rem;
+  color: var(--color-text-muted);
 }
 
-.nav-brand {
+.filter-bar__controls {
   display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  font-weight: 700;
-  flex: 1;
-}
-
-.brand-accent { color: #094A25; }
-.brand-divider { color: #cbd5e1; }
-.brand-section { color: #334155; }
-
-.nav-actions {
-  display: flex;
-  gap: 0.5rem;
   flex-wrap: wrap;
+  gap: 0.75rem;
 }
 
-.filter-select {
-  border: 1px solid #cbd5e1;
-  border-radius: 8px;
-  padding: 0.45rem 0.65rem;
-  font-size: 0.85rem;
-  background: #fff;
-  min-width: 140px;
+.field__control {
+  min-height: 38px;
+  padding: 0.4rem 0.75rem;
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  font-size: var(--text-sm);
+  color: var(--color-text);
 }
 
-.portal-content {
-  max-width: 1180px;
-  margin: 0 auto;
-  padding: 1.5rem 1.25rem 3rem;
+.field__control:focus {
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.14);
+  outline: none;
 }
 
-.loading-state,
-.empty-state {
-  max-width: 720px;
-  margin: 4rem auto;
-  text-align: center;
-  color: #64748b;
+.state {
+  padding: clamp(2.5rem, 6vw, 4rem) 0;
+  max-width: 48ch;
 }
 
-.hero-section {
+.state h2 {
+  margin: 0 0 0.5rem;
+  font-size: var(--text-xl);
+}
+
+.state p {
+  margin: 0;
+  color: var(--color-text-muted);
+}
+
+/* -------------------------------- Lead ---------------------------------- */
+.lead {
   display: grid;
-  grid-template-columns: 1.7fr 1fr;
-  gap: 1rem;
-  margin-bottom: 1.5rem;
+  grid-template-columns: minmax(0, 1.45fr) minmax(0, 0.75fr);
+  gap: clamp(1.75rem, 4vw, 3.5rem);
+  padding-bottom: clamp(1.75rem, 4vw, 3rem);
+  border-bottom: 1px solid var(--rule);
 }
 
-.hero-main {
+.lead__story {
   cursor: pointer;
-  border-radius: 16px;
-  overflow: hidden;
-  min-height: 360px;
-  background: #0f172a;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
 }
 
-.hero-image {
+.lead__media {
   position: relative;
-  height: 100%;
-  min-height: 360px;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: var(--radius-md);
+  background: var(--color-surface-muted);
 }
 
-.hero-image img {
+.lead__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.lead__story:hover .lead__media img {
+  transform: scale(1.03);
+}
+
+.lead__body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  max-width: 62ch;
+}
+
+.lead__title {
+  margin: 0;
+  font-size: clamp(1.55rem, 3.2vw, 2.4rem);
+  letter-spacing: -0.035em;
+  line-height: 1.08;
+  color: var(--color-heading);
+}
+
+.lead__story:hover .lead__title {
+  color: var(--rite-green-600);
+}
+
+.lead__excerpt {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: var(--text-base);
+  line-height: 1.7;
+}
+
+/* -------------------------------- Rail ---------------------------------- */
+.rail {
+  border-top: 1px solid var(--rule);
+  padding-top: 1rem;
+}
+
+.rail__item {
+  display: grid;
+  grid-template-columns: 1.75rem minmax(0, 1fr) 64px;
+  align-items: start;
+  gap: 0.85rem;
+  padding-block: 1rem;
+  border-bottom: 1px solid var(--rule);
+  cursor: pointer;
+}
+
+.rail__num {
+  font-family: var(--font-editorial);
+  font-style: italic;
+  font-size: 0.9rem;
+  color: var(--rite-green-600);
+}
+
+.rail__body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  min-width: 0;
+}
+
+.rail__title {
+  margin: 0;
+  font-size: 0.98rem;
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: -0.015em;
+  color: var(--color-heading);
+  transition: color var(--transition-base);
+}
+
+.rail__item:hover .rail__title {
+  color: var(--rite-green-600);
+}
+
+.rail__thumb {
+  width: 64px;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: var(--radius-xs);
+  background: var(--color-surface-muted);
+}
+
+.rail__thumb img {
   width: 100%;
   height: 100%;
   object-fit: cover;
   display: block;
 }
 
-.hero-placeholder,
-.card-placeholder,
-.thumb-placeholder {
+/* -------------------------------- Tabs ---------------------------------- */
+.tabs {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  margin-top: clamp(1.75rem, 4vw, 2.75rem);
+  margin-bottom: 1.5rem;
+  padding-bottom: 0.6rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+.tab {
+  border: 0;
+  background: none;
+  padding: 0;
+  cursor: pointer;
+  font-family: var(--font-heading);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  color: var(--color-text-subtle);
+  border-bottom: 2px solid transparent;
+  padding-bottom: 0.5rem;
+  margin-bottom: -0.65rem;
+}
+
+.tab--active {
+  color: var(--color-primary);
+  border-bottom-color: var(--color-primary);
+}
+
+.tabs__title {
+  margin-left: auto;
+  font-family: var(--font-heading);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-text-subtle);
+}
+
+/* -------------------------------- Grid ---------------------------------- */
+.news-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1px;
+  background: var(--rule);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+.news-card {
+  background: var(--color-surface);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+}
+
+.news-card__media {
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: var(--color-surface-muted);
+}
+
+.news-card__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.news-card:hover .news-card__media img {
+  transform: scale(1.04);
+}
+
+.news-card__body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  padding: 1.25rem 1.25rem 1.5rem;
+  flex: 1;
+}
+
+.news-card__title {
+  margin: 0;
+  font-size: 1.05rem;
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+  color: var(--color-heading);
+}
+
+.news-card__text {
+  margin: 0 0 0.5rem;
+  font-size: var(--text-sm);
+  line-height: 1.6;
+  color: var(--color-text-muted);
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.news-card__body .ed-meta {
+  margin-top: auto;
+}
+
+.placeholder {
   width: 100%;
   height: 100%;
   min-height: 120px;
   display: flex;
   align-items: center;
   justify-content: center;
-  background: #e2e8f0;
-  color: #94a3b8;
-  font-weight: 700;
-}
-
-.hero-overlay {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(180deg, transparent 20%, rgba(15, 23, 42, 0.88) 100%);
-}
-
-.hero-content {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  padding: 1.5rem;
-  color: #fff;
-}
-
-.hero-category,
-.card-badge,
-.sidebar-category {
-  display: inline-block;
-  background: #094A25;
-  color: #fff;
-  font-size: 0.7rem;
-  font-weight: 800;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  padding: 0.25rem 0.55rem;
-  border-radius: 999px;
-  margin-bottom: 0.55rem;
-}
-
-.hero-title {
-  margin: 0 0 0.5rem;
-  font-family: 'Outfit', sans-serif;
-  font-size: clamp(1.35rem, 3vw, 1.9rem);
-  line-height: 1.2;
-}
-
-.hero-excerpt {
-  margin: 0 0 0.65rem;
-  color: rgba(255, 255, 255, 0.85);
-  font-size: 0.95rem;
-}
-
-.hero-meta {
-  font-size: 0.8rem;
-  opacity: 0.85;
-}
-
-.hero-sidebar {
-  display: flex;
-  flex-direction: column;
-  gap: 0.65rem;
-}
-
-.sidebar-item {
-  display: grid;
-  grid-template-columns: 88px 1fr;
-  gap: 0.75rem;
-  background: #fff;
-  border: 1px solid #e2e8f0;
-  border-radius: 12px;
-  padding: 0.55rem;
-  cursor: pointer;
-  transition: border-color 0.15s, box-shadow 0.15s;
-}
-
-.sidebar-item:hover {
-  border-color: rgba(9, 74, 37, 0.35);
-  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.06);
-}
-
-.sidebar-thumb {
-  border-radius: 8px;
-  overflow: hidden;
-  height: 72px;
-  background: #e2e8f0;
-}
-
-.sidebar-thumb img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.sidebar-title {
-  margin: 0 0 0.35rem;
-  font-size: 0.88rem;
-  line-height: 1.3;
-  color: #0f172a;
-}
-
-.sidebar-date {
-  font-size: 0.75rem;
-  color: #94a3b8;
-}
-
-.tabs-section {
-  margin-bottom: 1.25rem;
-}
-
-.section-bar {
-  border-bottom: 1px solid #e2e8f0;
-}
-
-.tabs-wrapper {
-  display: flex;
-  gap: 1.25rem;
-}
-
-.tab-item {
-  background: none;
-  border: none;
-  border-bottom: 2px solid transparent;
-  padding: 0.75rem 0;
-  font-weight: 800;
-  color: #64748b;
-  cursor: pointer;
-}
-
-.tab-item.active {
-  color: #094A25;
-  border-bottom-color: #094A25;
-}
-
-.section-header h2 {
-  margin: 0 0 1rem;
-  font-family: 'Outfit', sans-serif;
-  color: #0f172a;
-  font-size: 1.15rem;
-  letter-spacing: 0.04em;
+  background: var(--color-surface-muted);
+  color: var(--color-text-subtle);
+  font-size: var(--text-xs);
+  letter-spacing: 0.12em;
   text-transform: uppercase;
 }
 
-.news-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1rem;
+.end-note {
+  margin: 1.5rem 0 0;
+  font-family: var(--font-editorial);
+  font-style: italic;
+  color: var(--color-text-subtle);
 }
 
-.news-card {
-  background: #fff;
-  border: 1px solid #e2e8f0;
-  border-radius: 14px;
-  overflow: hidden;
-  cursor: pointer;
-  transition: transform 0.15s, box-shadow 0.15s;
+@media (max-width: 980px) {
+  .lead {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .news-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
-.news-card:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.08);
-}
+@media (max-width: 620px) {
+  .news-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
 
-.card-image {
-  position: relative;
-  height: 170px;
-  background: #e2e8f0;
-}
+  .rail__thumb {
+    width: 56px;
+  }
 
-.card-image img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
+  .filter-bar__controls {
+    width: 100%;
+  }
 
-.card-badge {
-  position: absolute;
-  top: 0.65rem;
-  left: 0.65rem;
-}
+  .field__control {
+    width: 100%;
+    min-width: 0;
+  }
 
-.card-body {
-  padding: 0.9rem 1rem 1.1rem;
-}
-
-.card-date {
-  font-size: 0.75rem;
-  color: #94a3b8;
-  font-weight: 600;
-}
-
-.card-body h3 {
-  margin: 0.35rem 0;
-  font-size: 1rem;
-  color: #0f172a;
-  line-height: 1.35;
-}
-
-.card-body p {
-  margin: 0;
-  font-size: 0.85rem;
-  color: #64748b;
-  line-height: 1.5;
-}
-
-@media (max-width: 960px) {
-  .hero-section { grid-template-columns: 1fr; }
-  .news-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
-
-@media (max-width: 640px) {
-  .news-grid { grid-template-columns: 1fr; }
+  .filter-bar__controls .field {
+    flex: 1 1 140px;
+  }
 }
 </style>

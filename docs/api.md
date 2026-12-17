@@ -21,6 +21,7 @@ Registration (`POST /register`) is **not** available.
 
 - `/news`, `/news/{id}`
 - `/carousel`, `/carousel/{id}`
+- `/announcements/active` — most-recent publishable announcement, whitelisted fields (`200`, object or `null`)
 - `/centers`, `/centers/{id|slug}`
 - `/org-members`, `/org-members/{id}`
 - `/ecosystem`, `/ecosystem/{id}`
@@ -35,6 +36,7 @@ Registration (`POST /register`) is **not** available.
 ## Admin (auth required)
 
 - News / carousel / centers / org-members / ecosystem: `POST`, `PUT|PATCH`, `DELETE`
+- Announcements: `GET /announcements` (list ALL, incl. expired/inactive), `GET /announcements/{id}`, `POST`, `PUT|PATCH`, `DELETE`
 - Contact: `GET`, `PUT|PATCH`, `DELETE` (list/manage inbox)
 - Settings: full resource except update (uses store upsert)
 - Submissions: `GET` list, `DELETE`, `PATCH /submissions/{id}/status`, `GET /submissions/attachment/preview`

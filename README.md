@@ -135,6 +135,14 @@ For local development only:
 - [docs/local-docker.md](docs/local-docker.md)
 - Root [docker-compose.yml](docker-compose.yml)
 
+## AgentMail inbox
+
+`agentmail/` is a small Node service that gives the RITE agent its own email
+inbox: it sends mail from the inbox, receives replies through a signature-verified
+AgentMail webhook, and answers them. It reads `AGENTMAIL_API_KEY` and
+`AGENTMAIL_WEBHOOK_SECRET` from `agentmail/.env`. See
+[agentmail/README.md](agentmail/README.md).
+
 ## Docs
 
 | Doc | Purpose |
@@ -180,6 +188,7 @@ CI runs these gates via [.github/workflows/ci.yml](.github/workflows/ci.yml).
 RITE-Website/
 ├── frontend/          Vue SPA
 ├── backend/           Laravel API
+├── agentmail/         AgentMail inbox for the agent
 ├── docs/              Guides
 ├── docker-compose.yml Local Docker only
 └── .github/workflows  CI

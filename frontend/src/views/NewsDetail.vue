@@ -1,65 +1,77 @@
 <template>
-  <main class="news-detail-portal">
-    <div class="detail-nav">
-      <div class="nav-inner">
-        <button type="button" class="back-btn" @click="goBack">← Back</button>
-        <div class="nav-breadcrumb">
+  <main class="ed-main">
+    <div class="crumbs">
+      <div class="crumbs__inner">
+        <button type="button" class="crumbs__back" @click="goBack">← Back</button>
+        <nav class="crumbs__trail" aria-label="Breadcrumb">
           <router-link to="/">Home</router-link>
-          <span>/</span>
+          <span aria-hidden="true">/</span>
           <router-link to="/news">News</router-link>
-          <span>/</span>
-          <span class="current">{{ truncate(news?.title, 40) }}</span>
-        </div>
+          <span aria-hidden="true">/</span>
+          <span class="crumbs__current">{{ truncate(news?.title, 46) }}</span>
+        </nav>
       </div>
     </div>
 
     <div v-if="loading" class="state-box">Loading article…</div>
+
     <div v-else-if="error" class="state-box">
-      <h2>Article not found</h2>
+      <p class="ed-kicker">Not found</p>
+      <h1>Article not found</h1>
       <p>{{ error }}</p>
-      <router-link to="/news" class="btn-primary">Browse all news</router-link>
+      <router-link to="/news" class="rite-btn rite-btn-secondary">Browse all news</router-link>
     </div>
 
-    <div v-else-if="news" class="article-layout">
-      <article class="main-article">
-        <header class="article-header">
-          <div class="header-meta">
-            <span class="category-badge">{{ news.category || 'News' }}</span>
-            <span class="publish-date">{{ news.date || '—' }}</span>
+    <div v-else-if="news" class="ed-wrap article-layout">
+      <article class="article">
+        <header class="article__header">
+          <div class="ed-meta">
+            <span class="ed-tag">{{ news.category || 'News' }}</span>
+            <span>{{ news.date || '—' }}</span>
           </div>
-          <h1 class="article-title">{{ news.title }}</h1>
-          <div v-if="tagList.length" class="tags-row">
-            <span v-for="tag in tagList" :key="tag" class="tag-chip">{{ tag }}</span>
-          </div>
+
+          <h1 class="article__title">{{ news.title }}</h1>
+
+          <ul v-if="tagList.length" class="article__tags">
+            <li v-for="tag in tagList" :key="tag">{{ tag }}</li>
+          </ul>
         </header>
 
-        <div v-if="news.image" class="featured-image">
-          <img :src="img(news.image)" :alt="news.title" />
+        <figure v-if="news.image && !imgFailed" class="article__figure">
+          <img :src="img(news.image)" :alt="news.title" @error="imgFailed = true" />
+        </figure>
+        <div v-else-if="news.image && imgFailed" class="article__figure article__figure--fallback" aria-hidden="true">
+          <span>RITE</span>
         </div>
 
-        <div class="article-body" v-html="news.description"></div>
+        <div class="article__body" v-html="news.description"></div>
 
-        <div v-if="news.link" class="external-link">
-          <a :href="news.link" target="_blank" rel="noopener noreferrer">Open external link →</a>
-        </div>
+        <p v-if="news.link" class="article__external">
+          <a :href="news.link" target="_blank" rel="noopener noreferrer">Open external source →</a>
+        </p>
       </article>
 
-      <aside class="related-sidebar">
-        <h3>More stories</h3>
+      <aside class="related">
+        <p class="ed-kicker">More stories</p>
+
         <article
           v-for="item in related"
           :key="item.id"
-          class="related-item"
+          class="related__item"
+          role="link"
+          tabindex="0"
           @click="$router.push(`/news/${item.id}`)"
+          @keydown.enter="$router.push(`/news/${item.id}`)"
         >
-          <div class="related-thumb">
-            <img v-if="item.image" :src="img(item.image)" :alt="item.title" />
-            <div v-else class="thumb-ph">News</div>
+          <div class="related__thumb">
+            <img v-if="item.image" :src="img(item.image)" :alt="item.title" loading="lazy" />
+            <div v-else class="related__ph">News</div>
           </div>
-          <div>
-            <span class="related-cat">{{ item.category || 'News' }}</span>
-            <h4>{{ item.title }}</h4>
-            <span class="related-date">{{ item.date || '—' }}</span>
+
+          <div class="related__body">
+            <span class="ed-tag ed-tag--quiet">{{ item.category || 'News' }}</span>
+            <h3 class="related__title">{{ item.title }}</h3>
+            <span class="ed-meta">{{ item.date || '—' }}</span>
           </div>
         </article>
       </aside>
@@ -80,6 +92,7 @@ const loading = ref(true);
 const error = ref('');
 const news = ref(null);
 const allNews = ref([]);
+const imgFailed = ref(false);
 
 const img = (path) => resolveStorageUrl(path);
 const truncate = (text, n) => {
@@ -107,6 +120,7 @@ const load = async () => {
   loading.value = true;
   error.value = '';
   news.value = null;
+  imgFailed.value = false;
   try {
     const id = route.params.id;
     const [item, list] = await Promise.all([
@@ -127,280 +141,300 @@ watch(() => route.params.id, load);
 </script>
 
 <style scoped>
-.news-detail-portal {
-  min-height: 100vh;
-  background: #f8fafc;
-  font-family: 'Plus Jakarta Sans', sans-serif;
+.crumbs {
+  border-bottom: 1px solid var(--rule);
+  background: var(--color-surface);
 }
 
-.detail-nav {
-  background: #fff;
-  border-bottom: 1px solid #e2e8f0;
-  position: sticky;
-  top: 0;
-  z-index: 20;
-}
-
-.nav-inner {
-  max-width: 1100px;
-  margin: 0 auto;
-  padding: 0.85rem 1.25rem;
+.crumbs__inner {
+  max-width: var(--content-max);
+  margin-inline: auto;
+  padding: 0.8rem var(--page-pad-x);
   display: flex;
   align-items: center;
-  gap: 1rem;
+  gap: 1.25rem;
   flex-wrap: wrap;
 }
 
-.back-btn {
-  border: none;
-  background: transparent;
-  color: #094A25;
-  font-weight: 700;
-  cursor: pointer;
+.crumbs__back {
+  border: 0;
+  background: none;
   padding: 0;
+  cursor: pointer;
+  font-family: var(--font-heading);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-primary);
 }
 
-.nav-breadcrumb {
+.crumbs__trail {
   display: flex;
-  gap: 0.4rem;
   align-items: center;
-  color: #94a3b8;
-  font-size: 0.85rem;
+  gap: 0.45rem;
   flex-wrap: wrap;
+  font-size: var(--text-xs);
+  color: var(--color-text-subtle);
 }
 
-.nav-breadcrumb a {
-  color: #094A25;
+.crumbs__trail a {
+  color: var(--color-text-subtle);
   text-decoration: none;
-  font-weight: 600;
 }
 
-.current { color: #334155; }
+.crumbs__trail a:hover {
+  color: var(--color-primary);
+  text-decoration: underline;
+}
+
+.crumbs__current {
+  color: var(--color-text);
+}
 
 .state-box {
-  max-width: 640px;
-  margin: 4rem auto;
-  text-align: center;
-  color: #64748b;
+  max-width: 52ch;
+  margin: clamp(3rem, 8vw, 6rem) auto;
+  padding-inline: var(--page-pad-x);
+  text-align: left;
 }
 
-.btn-primary {
-  display: inline-block;
-  margin-top: 1rem;
-  background: #094A25;
-  color: #fff;
-  text-decoration: none;
-  padding: 0.65rem 1.1rem;
-  border-radius: 8px;
-  font-weight: 700;
+.state-box h1 {
+  margin: 0 0 0.5rem;
+  font-size: var(--text-2xl);
+}
+
+.state-box p {
+  margin: 0 0 1.5rem;
+  color: var(--color-text-muted);
 }
 
 .article-layout {
-  max-width: 1100px;
-  margin: 0 auto;
-  padding: 1.5rem 1.25rem 3rem;
   display: grid;
-  grid-template-columns: 1.7fr 0.9fr;
-  gap: 1.5rem;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  gap: clamp(2rem, 5vw, 4rem);
   align-items: start;
+  padding-block: clamp(2rem, 5vw, 3.5rem);
 }
 
-.main-article {
-  background: #fff;
-  border: 1px solid #e2e8f0;
-  border-radius: 16px;
-  padding: 1.5rem 1.6rem 2rem;
-}
-
-.header-meta {
+.article__header {
   display: flex;
-  gap: 0.75rem;
-  align-items: center;
-  margin-bottom: 0.75rem;
-  flex-wrap: wrap;
+  flex-direction: column;
+  gap: 1rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid var(--rule);
 }
 
-.category-badge {
-  background: #094A25;
-  color: #fff;
-  font-size: 0.7rem;
-  font-weight: 800;
+.article__title {
+  margin: 0;
+  font-size: clamp(1.85rem, 4vw, 3rem);
+  line-height: 1.06;
+  letter-spacing: -0.04em;
+  color: var(--color-heading);
+  text-wrap: balance;
+}
+
+.article__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.article__tags li {
+  font-family: var(--font-heading);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
-  letter-spacing: 0.04em;
-  padding: 0.25rem 0.55rem;
-  border-radius: 999px;
+  color: var(--color-text-subtle);
 }
 
-.publish-date {
-  color: #94a3b8;
-  font-size: 0.85rem;
-  font-weight: 600;
-}
-
-.article-title {
-  margin: 0 0 0.85rem;
-  font-family: 'Outfit', sans-serif;
-  font-size: clamp(1.6rem, 3vw, 2.2rem);
-  line-height: 1.2;
-  color: #0f172a;
-}
-
-.tags-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.4rem;
-  margin-bottom: 1rem;
-}
-
-.tag-chip {
-  border: 1px solid #cbd5e1;
-  border-radius: 999px;
-  padding: 0.2rem 0.55rem;
-  font-size: 0.75rem;
-  color: #475569;
-  font-weight: 600;
-}
-
-.featured-image {
-  margin: 0 0 1.25rem;
-  border-radius: 12px;
+.article__figure {
+  margin: 1.75rem 0;
+  border-radius: var(--radius-md);
   overflow: hidden;
+  background: var(--color-surface-muted);
 }
 
-.featured-image img {
+.article__figure img {
   width: 100%;
   display: block;
-  max-height: 420px;
+  max-height: 440px;
   object-fit: cover;
 }
 
-.article-body {
-  color: #334155;
-  line-height: 1.75;
-  font-size: 1.02rem;
+.article__figure--fallback {
+  aspect-ratio: 16 / 9;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, var(--rite-green-950) 0%, var(--rite-green-700) 100%);
 }
 
-.article-body :deep(img) {
+.article__figure--fallback span {
+  font-family: var(--font-heading);
+  font-size: 2rem;
+  font-weight: 800;
+  letter-spacing: 0.25em;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.article__body {
+  color: var(--color-text);
+  line-height: 1.8;
+  font-size: clamp(1rem, 1.1vw, 1.08rem);
+  max-width: 72ch;
+}
+
+.article__body :deep(h2),
+.article__body :deep(h3) {
+  margin: 2rem 0 0.75rem;
+  letter-spacing: -0.02em;
+  color: var(--color-heading);
+}
+
+.article__body :deep(p) {
+  margin: 0 0 1.15em;
+}
+
+.article__body :deep(blockquote) {
+  margin: 1.75rem 0;
+  padding-left: 1.25rem;
+  border-left: 3px solid var(--rite-green-600);
+  font-family: var(--font-editorial);
+  font-style: italic;
+  font-size: 1.25rem;
+  line-height: 1.5;
+  color: var(--color-heading);
+}
+
+.article__body :deep(img) {
   max-width: 100%;
   height: auto;
-  border-radius: 8px;
+  border-radius: var(--radius-sm);
 }
 
-.article-body :deep(.news-figure) {
-  margin: 1.25rem 0;
+.article__body :deep(.news-figure) {
+  margin: 1.5rem 0;
 }
 
-.article-body :deep(.news-figure--left) {
+.article__body :deep(.news-figure--left) {
   float: left;
   width: 46%;
   margin: 0.35rem 1.25rem 0.85rem 0;
 }
 
-.article-body :deep(.news-figure--right) {
+.article__body :deep(.news-figure--right) {
   float: right;
   width: 46%;
   margin: 0.35rem 0 0.85rem 1.25rem;
 }
 
-.article-body :deep(.news-gallery) {
+.article__body :deep(.news-gallery) {
   display: grid;
   gap: 0.65rem;
-  margin: 1.25rem 0;
+  margin: 1.5rem 0;
   clear: both;
 }
 
-.article-body :deep(.news-gallery--cols-2) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.article-body :deep(.news-gallery--cols-3) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.article-body :deep(.news-gallery--cols-4) { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.article__body :deep(.news-gallery--cols-2) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.article__body :deep(.news-gallery--cols-3) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.article__body :deep(.news-gallery--cols-4) { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 
-.article-body :deep(.news-gallery img) {
+.article__body :deep(.news-gallery img) {
   width: 100%;
-  height: 160px;
+  height: 170px;
   object-fit: cover;
-  border-radius: 8px;
+  border-radius: var(--radius-xs);
 }
 
-.external-link {
-  margin-top: 1.5rem;
+.article__external {
+  margin-top: 2rem;
   padding-top: 1rem;
-  border-top: 1px solid #e2e8f0;
+  border-top: 1px solid var(--rule);
 }
 
-.external-link a {
-  color: #094A25;
+.article__external a {
+  font-family: var(--font-heading);
   font-weight: 700;
+  color: var(--color-primary);
 }
 
-.related-sidebar {
-  background: #fff;
-  border: 1px solid #e2e8f0;
-  border-radius: 16px;
-  padding: 1.1rem;
+/* ------------------------------ Related rail ----------------------------- */
+.related {
+  position: sticky;
+  top: 96px;
+  border-top: 1px solid var(--rule);
+  padding-top: 1rem;
 }
 
-.related-sidebar h3 {
-  margin: 0 0 0.85rem;
-  font-family: 'Outfit', sans-serif;
-  color: #0f172a;
-}
-
-.related-item {
+.related__item {
   display: grid;
-  grid-template-columns: 72px 1fr;
-  gap: 0.7rem;
-  padding: 0.65rem 0;
-  border-bottom: 1px solid #f1f5f9;
+  grid-template-columns: 72px minmax(0, 1fr);
+  gap: 0.75rem;
+  padding-block: 1rem;
+  border-bottom: 1px solid var(--rule);
   cursor: pointer;
 }
 
-.related-item:last-child { border-bottom: none; }
-
-.related-thumb {
+.related__thumb {
   width: 72px;
-  height: 60px;
-  border-radius: 8px;
+  aspect-ratio: 1;
   overflow: hidden;
-  background: #e2e8f0;
+  border-radius: var(--radius-xs);
+  background: var(--color-surface-muted);
 }
 
-.related-thumb img,
-.thumb-ph {
+.related__thumb img {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  display: block;
 }
 
-.thumb-ph {
+.related__ph {
+  width: 100%;
+  height: 100%;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 0.7rem;
-  color: #94a3b8;
-  font-weight: 700;
-}
-
-.related-cat {
-  display: block;
-  font-size: 0.68rem;
-  font-weight: 800;
-  color: #094A25;
+  font-size: 0.65rem;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
-  margin-bottom: 0.2rem;
+  color: var(--color-text-subtle);
 }
 
-.related-item h4 {
-  margin: 0 0 0.25rem;
-  font-size: 0.88rem;
-  line-height: 1.3;
-  color: #0f172a;
+.related__body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  min-width: 0;
 }
 
-.related-date {
-  font-size: 0.72rem;
-  color: #94a3b8;
+.related__title {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+  color: var(--color-heading);
+  transition: color var(--transition-base);
 }
 
-@media (max-width: 900px) {
-  .article-layout { grid-template-columns: 1fr; }
+.related__item:hover .related__title {
+  color: var(--rite-green-600);
+}
+
+@media (max-width: 940px) {
+  .article-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .related {
+    position: static;
+    margin-top: 2rem;
+  }
 }
 </style>

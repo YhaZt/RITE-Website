@@ -2,52 +2,82 @@
   <main class="research-unit-page">
     <!-- Hero Banner -->
     <section class="page-hero">
-      <div class="glow-orb orb-1"></div>
-      <div class="glow-orb orb-2"></div>
-      <div class="hero-content">
-        <span class="hero-tag">RITE Services</span>
-        <h1 class="hero-title" style="color:#ffffff !important;">Research Unit</h1>
-        <p class="hero-desc" style="color:#f1f5f9 !important;">
-          The Research Unit drives scientific inquiry, builds institutional research capability, and manages funding portfolios to address key local, regional, and national development agendas.
-        </p>
-        <button @click="showModal = true" class="btn-hero-action">
-          <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none" style="margin-right:8px; vertical-align:middle;"><path d="M10 2v7.31L4.75 20.25A2 2 0 0 0 6.46 23h11.08a2 2 0 0 0 1.71-2.75L14 9.31V2"></path></svg> Submit Proposal &amp; Request Grant Assistance
-        </button>
+      <div class="hero-grid">
+        <div class="hero-content">
+          <span class="hero-tag">RITE Services</span>
+          <h1 class="hero-title">Research Unit</h1>
+          <p class="hero-desc">
+            The Research Unit drives scientific inquiry, builds institutional research capability, and manages funding portfolios to address key local, regional, and national development agendas.
+          </p>
+          <button @click="showModal = true" class="btn-hero-action">
+            <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none" aria-hidden="true"><path d="M10 2v7.31L4.75 20.25A2 2 0 0 0 6.46 23h11.08a2 2 0 0 0 1.71-2.75L14 9.31V2"></path></svg>
+            Submit Proposal &amp; Request Grant Assistance
+          </button>
+        </div>
+        <aside class="hero-panel" aria-label="How the unit supports researchers">
+          <h2 class="hero-panel-title">How we support you</h2>
+          <ul class="hero-panel-list">
+            <li>Proposal review &amp; refinement</li>
+            <li>Grant &amp; funding assistance</li>
+            <li>Ethics &amp; pre-review consultation</li>
+            <li>Data analysis &amp; statistics</li>
+            <li>Capability-building workshops</li>
+          </ul>
+        </aside>
       </div>
     </section>
 
-    <!-- Content Card -->
+    <!-- Focus areas -->
     <section class="details-section">
-      <div class="details-container">
-        <div class="card-glow-line"></div>
-        <div class="details-content">
-          <div class="details-icon-header">
-            <svg viewBox="0 0 24 24" width="28" height="28" stroke="#094A25" stroke-width="2" fill="none" class="badge-svg"><path d="M10 2v7.31L4.75 20.25A2 2 0 0 0 6.46 23h11.08a2 2 0 0 0 1.71-2.75L14 9.31V2"></path><path d="M8.5 2h7"></path><path d="M7 16h10"></path></svg>
-            <h2>Scientific Development &amp; Focus</h2>
-          </div>
-          <p class="details-desc">
-            We specialize in orchestrating faculty and student research projects, organizing academic capability training, and seeking external financing and partnerships to elevate MinSU's academic prestige.
+      <header class="section-head">
+        <svg viewBox="0 0 24 24" width="24" height="24" stroke="#094A25" stroke-width="2" fill="none" aria-hidden="true"><path d="M10 2v7.31L4.75 20.25A2 2 0 0 0 6.46 23h11.08a2 2 0 0 0 1.71-2.75L14 9.31V2"></path><path d="M8.5 2h7"></path><path d="M7 16h10"></path></svg>
+        <div>
+          <h2>Scientific Development &amp; Focus</h2>
+          <p class="section-sub">
+            We orchestrate faculty and student research, organize capability training, and secure external financing and partnerships to elevate MinSU's academic standing.
           </p>
-
-          <div class="key-objectives">
-            <div class="objective-card">
-              <span class="obj-num">01</span>
-              <h4>Applied Inquiry</h4>
-              <p>Promoting practical solutions in agriculture, engineering, social sciences, and marine biology.</p>
-            </div>
-            <div class="objective-card">
-              <span class="obj-num">02</span>
-              <h4>Capability Building</h4>
-              <p>Workshops on data science, citation indexes, prior art research, and technical writing.</p>
-            </div>
-            <div class="objective-card">
-              <span class="obj-num">03</span>
-              <h4>Strategic Grants</h4>
-              <p>Coordinating national and international funding opportunities (DOST, CHED, DA-BAR).</p>
-            </div>
-          </div>
         </div>
+      </header>
+
+      <div class="key-objectives">
+        <article class="objective-card">
+          <span class="obj-num">01</span>
+          <h3>Applied Inquiry</h3>
+          <p>Promoting practical solutions in agriculture, engineering, social sciences, and marine biology.</p>
+        </article>
+        <article class="objective-card">
+          <span class="obj-num">02</span>
+          <h3>Capability Building</h3>
+          <p>Workshops on data science, citation indexes, prior art research, and technical writing.</p>
+        </article>
+        <article class="objective-card">
+          <span class="obj-num">03</span>
+          <h3>Strategic Grants</h3>
+          <p>Coordinating national and international funding opportunities (DOST, CHED, DA-BAR).</p>
+        </article>
       </div>
+    </section>
+
+    <!-- How it works -->
+    <section class="process-section" aria-label="How to submit a proposal">
+      <h2 class="process-title">From proposal to funded project</h2>
+      <ol class="process-steps">
+        <li>
+          <span class="step-num">1</span>
+          <h3>Submit your proposal</h3>
+          <p>Share your abstract, methodology, and the funding agency you are targeting through the form.</p>
+        </li>
+        <li>
+          <span class="step-num">2</span>
+          <h3>Review &amp; consultation</h3>
+          <p>The unit reviews the proposal, advises on ethics clearance, and refines the research design.</p>
+        </li>
+        <li>
+          <span class="step-num">3</span>
+          <h3>Grant coordination</h3>
+          <p>We help package and endorse the proposal to DOST, CHED, DA-BAR, or partner funders.</p>
+        </li>
+      </ol>
     </section>
 
     <!-- POPUP MODAL / SLIDE-OVER FORM -->
@@ -173,49 +203,39 @@ const handleSubmission = async () => {
 
 <style scoped>
 .research-unit-page {
-  padding: 3rem 1.5rem;
-  max-width: 1200px;
-  margin: 0 auto;
+  padding: 1rem 1rem 1rem;
   font-family: 'Plus Jakarta Sans', sans-serif;
 }
 
+/* ---- Hero ---- */
 .page-hero {
-  position: relative;
-  background: linear-gradient(135deg, #053018 0%, #0d5e32 50%, #10b981 100%);
+  background: linear-gradient(135deg, #053018 0%, #0d5e32 60%, #0f7a40 100%);
   color: white;
-  padding: 4.5rem 3.5rem;
-  border-radius: 28px;
+  padding: 3rem 3rem;
   margin-bottom: 2.5rem;
-  overflow: hidden;
-  box-shadow: 0 20px 45px -15px rgba(5, 48, 24, 0.18);
+  box-shadow: 0 18px 40px -20px rgba(5, 48, 24, 0.45);
 }
 
-.glow-orb {
-  position: absolute;
-  border-radius: 50%;
-  filter: blur(40px);
-  pointer-events: none;
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.4fr 0.85fr;
+  gap: 2.5rem;
+  align-items: center;
 }
-
-.orb-1 { top: -40px; right: -30px; width: 220px; height: 220px; background: rgba(16, 185, 129, 0.18); }
-.orb-2 { bottom: -50px; left: -20px; width: 180px; height: 180px; background: rgba(52, 211, 153, 0.15); }
 
 .hero-content {
-  position: relative;
-  z-index: 2;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 1rem;
+  gap: 1.1rem;
 }
 
 .hero-tag {
-  background: rgba(255, 255, 255, 0.15);
-  backdrop-filter: blur(8px);
+  background: rgba(255, 255, 255, 0.12);
   color: #a7f3d0;
-  font-size: 0.8rem;
+  font-size: 0.75rem;
   font-weight: 800;
-  padding: 0.4rem 1.1rem;
+  padding: 0.4rem 1rem;
   border-radius: 999px;
   text-transform: uppercase;
   letter-spacing: 1.5px;
@@ -223,67 +243,125 @@ const handleSubmission = async () => {
 
 .hero-title {
   font-family: 'Outfit', sans-serif;
-  font-size: 3rem;
+  font-size: clamp(2.1rem, 4.5vw, 3rem);
   font-weight: 900;
   margin: 0;
-  line-height: 1.15;
+  line-height: 1.12;
+  max-inline-size: 15ch;
+  text-wrap: balance;
   color: #ffffff !important;
-  text-shadow: 0 2px 10px rgba(0,0,0,0.3);
 }
 
 .hero-desc {
-  font-size: 1.05rem;
-  line-height: 1.6;
-  color: #f1f5f9 !important;
+  font-size: 1.02rem;
+  line-height: 1.65;
+  color: #e6f4ec !important;
   margin: 0;
-  max-width: 800px;
+  max-width: 54ch;
 }
 
 .btn-hero-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
   background: #ffffff;
   color: #053018;
   border: none;
-  padding: 0.9rem 2.2rem;
-  border-radius: 999px;
+  padding: 0.85rem 1.8rem;
+  border-radius: 12px;
   font-family: 'Outfit', sans-serif;
   font-weight: 800;
-  font-size: 1rem;
+  font-size: 0.98rem;
   cursor: pointer;
-  transition: all 0.25s ease;
-  margin-top: 0.5rem;
-  box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  margin-top: 0.4rem;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.18);
 }
 
 .btn-hero-action:hover {
-  transform: translateY(-3px);
-  background: #f8fafc;
-  box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 26px rgba(0,0,0,0.24);
 }
 
-.details-container {
+.hero-panel {
+  background: rgba(255,255,255,0.07);
+  border: 1px solid rgba(255,255,255,0.14);
+  border-radius: 16px;
+  padding: 1.6rem 1.75rem;
+}
+
+.hero-panel-title {
+  font-family: 'Outfit', sans-serif;
+  font-size: 0.78rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 1.4px;
+  color: #a7f3d0 !important;
+  margin: 0 0 1rem 0;
+}
+
+.hero-panel-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.hero-panel-list li {
   position: relative;
-  background: #ffffff;
-  border-radius: 28px;
-  padding: 3.5rem;
-  border: 1px solid rgba(0,0,0,0.05);
-  box-shadow: 0 10px 30px rgba(0,0,0,0.02);
-  overflow: hidden;
+  padding-left: 1.5rem;
+  font-size: 0.95rem;
+  color: #f1f5f9;
+  line-height: 1.4;
 }
 
-.card-glow-line {
+.hero-panel-list li::before {
+  content: "";
   position: absolute;
-  top: 0; left: 0; width: 100%; height: 4px; background: linear-gradient(90deg, #094A25 0%, #10b981 100%);
+  left: 0;
+  top: 0.45em;
+  width: 7px;
+  height: 7px;
+  border-radius: 2px;
+  background: #34d399;
 }
 
-.details-icon-header { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1rem; }
-.details-icon-header h2 { font-family: 'Outfit', sans-serif; font-size: 1.85rem; font-weight: 800; color: #053018; margin: 0; }
-.details-desc { font-size: 1.05rem; line-height: 1.6; color: #475569; margin-bottom: 2.5rem; }
+/* ---- Focus areas ---- */
+.details-section { margin-bottom: 3rem; }
 
-.key-objectives { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.75rem; }
-.objective-card { background: #f8fafc; padding: 1.5rem; border-radius: 20px; border: 1px solid rgba(0,0,0,0.03); display: flex; flex-direction: column; gap: 0.5rem; }
-.obj-num { font-family: 'Outfit', sans-serif; font-size: 1.25rem; font-weight: 900; color: #059669; }
-.objective-card h4 { margin: 0; font-size: 1.05rem; color: #0f172a; font-weight: 800; }
+.section-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.9rem;
+  margin-bottom: 1.75rem;
+  padding-bottom: 1.25rem;
+  border-bottom: 1px solid #e2e8f0;
+}
+.section-head > svg { flex-shrink: 0; margin-top: 0.2rem; }
+.section-head h2 { font-family: 'Outfit', sans-serif; font-size: 1.7rem; font-weight: 800; color: #053018; margin: 0 0 0.4rem 0; }
+.section-sub { font-size: 1rem; line-height: 1.6; color: #475569; margin: 0; max-width: 70ch; }
+
+.key-objectives { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.25rem; }
+.objective-card { background: #ffffff; padding: 1.5rem; border-radius: 14px; border: 1px solid #e8efe9; box-shadow: 0 1px 3px rgba(5,48,24,0.04); display: flex; flex-direction: column; gap: 0.4rem; border-top: 3px solid #0f7a40; }
+.obj-num { font-family: 'Outfit', sans-serif; font-size: 1.1rem; font-weight: 900; color: #0f7a40; }
+.objective-card h3 { margin: 0; font-size: 1.02rem; color: #0f172a; font-weight: 800; }
 .objective-card p { margin: 0; font-size: 0.9rem; color: #64748b; line-height: 1.5; }
+
+/* ---- Process ---- */
+.process-section {
+  background: #ffffff;
+  border: 1px solid #e8efe9;
+  border-radius: 18px;
+  padding: 2.25rem 2.5rem;
+}
+.process-title { font-family: 'Outfit', sans-serif; font-size: 1.4rem; font-weight: 800; color: #053018; margin: 0 0 1.75rem 0; }
+.process-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.75rem; }
+.process-steps li { position: relative; }
+.step-num { display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; border-radius: 10px; background: #053018; color: #fff; font-family: 'Outfit', sans-serif; font-weight: 800; margin-bottom: 0.75rem; }
+.process-steps h3 { font-size: 1.02rem; font-weight: 800; color: #0f172a; margin: 0 0 0.4rem 0; }
+.process-steps p { font-size: 0.9rem; color: #64748b; line-height: 1.55; margin: 0; }
 
 /* MODAL POPUP STYLING */
 .modal-overlay {
@@ -320,9 +398,16 @@ const handleSubmission = async () => {
 .btn-cancel { background: #f1f5f9; color: #475569; border: none; padding: 0.8rem 1.5rem; border-radius: 999px; font-weight: 700; cursor: pointer; }
 .btn-submit { background: #094A25; color: white; border: none; padding: 0.8rem 1.8rem; border-radius: 999px; font-family: 'Outfit', sans-serif; font-weight: 800; cursor: pointer; }
 
+@media (max-width: 900px) {
+  .hero-grid { grid-template-columns: 1fr; gap: 1.75rem; }
+  .hero-panel { order: 2; }
+}
+
 @media (max-width: 768px) {
-  .page-hero { padding: 3rem 1.75rem; }
-  .details-container { padding: 2rem 1.5rem; }
+  .research-unit-page { padding: 2rem 1.1rem 3rem; }
+  .page-hero { padding: 2.25rem 1.5rem; }
+  .btn-hero-action { width: 100%; justify-content: center; }
+  .process-section { padding: 1.75rem 1.4rem; }
   .form-row-2 { grid-template-columns: 1fr; }
 }
 </style>

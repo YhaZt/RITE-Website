@@ -1,0 +1,7 @@
+node_modules
+*.log
+
+# Environment (keep .env.example tracked)
+.env
+.env.*
+!.env.example

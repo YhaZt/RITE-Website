@@ -248,7 +248,7 @@ onUnmounted(() => {
 /* ===== HERO ===== */
 .bukid-hero {
   position: relative;
-  background: linear-gradient(135deg, #1f2d0d 0%, #365314 30%, #5f3f15 70%, #0d5a2c 100%);
+  background: linear-gradient(135deg, #053018 0%, #0d5e32 55%, #0f7a40 100%);
   color: white;
   padding: 5rem 3rem;
   overflow: hidden;
@@ -453,7 +453,7 @@ onUnmounted(() => {
 /* Objectives Card */
 .objectives-card {
   position: relative;
-  background: linear-gradient(135deg, #2b1f13, #5a3c1c);
+  background: linear-gradient(135deg, #053018, #0c6b37);
   border-radius: 24px;
   padding: 3rem 2.5rem;
   color: white;
@@ -554,40 +554,31 @@ onUnmounted(() => {
 .focus-card {
   background: white;
   color: #1e293b;
-  border-radius: 24px;
-  padding: 2.5rem 2rem;
-  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.02);
-  border: 1px solid rgba(0,0,0,0.03);
+  border-radius: 16px;
+  padding: 2rem 1.75rem;
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease, border-color 0.3s ease;
+  box-shadow: 0 1px 3px rgba(5, 48, 24, 0.05);
+  border: 1px solid #e8efe9;
+  border-top: 3px solid #0f7a40;
   display: flex;
   flex-direction: column;
   position: relative;
-  overflow: hidden;
 }
 
 .card-deco-circle {
-  position: absolute;
-  bottom: -30px;
-  right: -30px;
-  width: 120px;
-  height: 120px;
-  border-radius: 50%;
-  background: rgba(22, 101, 52, 0.04);
-  transition: all 0.4s;
+  display: none;
 }
 
 .focus-icon {
-  font-size: 2.5rem;
-  margin-bottom: 1.25rem;
-  line-height: 1;
+  display: none;
 }
 
 .focus-card-title {
   font-family: 'Outfit', sans-serif;
-  font-size: 1.2rem;
+  font-size: 1.15rem;
   font-weight: 800;
-  margin: 0 0 0.8rem 0;
-  color: #6b3f1d;
+  margin: 0 0 0.6rem 0;
+  color: #053018;
   transition: color 0.3s;
 }
 
@@ -602,8 +593,8 @@ onUnmounted(() => {
 
 /* Hover Focused Style */
 .focus-card-hovered {
-  transform: translateY(-8px);
-  background: linear-gradient(135deg, #15803d, #365314);
+  transform: translateY(-6px);
+  background: linear-gradient(135deg, #0f7a40, #053018);
   color: white;
   border-color: transparent;
   box-shadow: 0 20px 40px rgba(21, 128, 61, 0.2);

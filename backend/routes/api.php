@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Api\AnnouncementController;
 use App\Http\Controllers\Api\AuthController;
 use App\Http\Controllers\Api\CarouselController;
 use App\Http\Controllers\Api\ContactController;
@@ -19,9 +20,9 @@ use Illuminate\Support\Facades\Route;
 | Public auth
 |--------------------------------------------------------------------------
 */
-Route::post('/login', [AuthController::class, 'login']);
-Route::post('/forgot-password', [AuthController::class, 'forgotPassword']);
-Route::post('/reset-password', [AuthController::class, 'resetPassword']);
+Route::post('/login', [AuthController::class, 'login'])->middleware('throttle:login');
+Route::post('/forgot-password', [AuthController::class, 'forgotPassword'])->middleware('throttle:password-reset');
+Route::post('/reset-password', [AuthController::class, 'resetPassword'])->middleware('throttle:password-reset');
 
 /*
 |--------------------------------------------------------------------------
@@ -38,14 +39,15 @@ Route::get('org-members', [OrgMemberController::class, 'index']);
 Route::get('org-members/{org_member}', [OrgMemberController::class, 'show']);
 Route::get('ecosystem', [EcosystemController::class, 'index']);
 Route::get('ecosystem/{ecosystem}', [EcosystemController::class, 'show']);
+Route::get('announcements/active', [AnnouncementController::class, 'active']);
 
 /*
 |--------------------------------------------------------------------------
 | Public write endpoints (forms)
 |--------------------------------------------------------------------------
 */
-Route::post('contact', [ContactController::class, 'store']);
-Route::post('submissions', [UnitSubmissionController::class, 'store']);
+Route::post('contact', [ContactController::class, 'store'])->middleware('throttle:public-writes');
+Route::post('submissions', [UnitSubmissionController::class, 'store'])->middleware('throttle:public-writes');
 
 Route::get('/public/metrics', [PublicMetricsController::class, 'index']);
 Route::get('/public/homepage-layout', [PublicHomepageLayoutController::class, 'index']);
@@ -92,6 +94,13 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::put('ecosystem/{ecosystem}', [EcosystemController::class, 'update']);
     Route::patch('ecosystem/{ecosystem}', [EcosystemController::class, 'update']);
     Route::delete('ecosystem/{ecosystem}', [EcosystemController::class, 'destroy']);
+
+    Route::get('announcements', [AnnouncementController::class, 'index']);
+    Route::get('announcements/{id}', [AnnouncementController::class, 'show']);
+    Route::post('announcements', [AnnouncementController::class, 'store']);
+    Route::put('announcements/{id}', [AnnouncementController::class, 'update']);
+    Route::patch('announcements/{id}', [AnnouncementController::class, 'update']);
+    Route::delete('announcements/{id}', [AnnouncementController::class, 'destroy']);
 
     Route::get('submissions', [UnitSubmissionController::class, 'index']);
     Route::delete('submissions/{id}', [UnitSubmissionController::class, 'destroy']);

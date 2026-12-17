@@ -77,6 +77,15 @@
           </tr>
         </thead>
         <tbody>
+          <tr v-if="!items || items.length === 0">
+            <td colspan="6" class="submissions-empty">
+              <svg viewBox="0 0 24 24" width="30" height="30" stroke="currentColor" stroke-width="1.6" fill="none" aria-hidden="true">
+                <path d="M22 12h-6l-2 3h-4l-2-3H2" /><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z" />
+              </svg>
+              <p class="submissions-empty-title">No submissions in this view</p>
+              <p class="submissions-empty-sub">Inquiries sent through the public unit submission forms will appear here.</p>
+            </td>
+          </tr>
           <tr v-for="sub in items" :key="sub.id">
             <td><span class="tag-badge green">{{ sub.target_unit }}</span></td>
             <td>
@@ -199,8 +208,8 @@ defineEmits([
 
 <style scoped>
 .content-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.25rem; }
-.table-card { background: #fff; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 10px rgba(0,0,0,0.03); }
-.data-table { width: 100%; border-collapse: collapse; text-align: left; }
+.table-card { background: #fff; border-radius: 12px; overflow-x: auto; box-shadow: 0 2px 10px rgba(0,0,0,0.03); }
+.data-table { width: 100%; border-collapse: collapse; text-align: left; min-width: 760px; }
 .data-table th, .data-table td { padding: 1rem 1.25rem; border-bottom: 1px solid #f1f5f9; }
 .data-table th { background: #f8fafc; color: #475569; font-size: 0.85rem; text-transform: uppercase; }
 .tag-badge { background: #e2e8f0; color: #334155; padding: 0.25rem 0.6rem; border-radius: 999px; font-size: 0.75rem; font-weight: 700; }
@@ -211,25 +220,46 @@ defineEmits([
 .tag-badge.gold { background: #fef3c7; color: #b45309; }
 .font-bold { font-weight: 700; }
 .html-snippet { max-width: 250px; max-height: 60px; overflow: hidden; font-size: 0.8rem; opacity: 0.8; }
-.btn-sm {
-  padding: 6px 0.7rem;
-  border-radius: 6px;
-  border: none;
-  font-weight: 700;
-  cursor: pointer;
-  margin-top: 5px;
-  margin-right: 0.4rem;
-  width: 110px;
+td.actions {
+  white-space: nowrap;
   display: flex;
   flex-wrap: wrap;
-  justify-content: flex-start;
-  align-items: flex-start;
-  text-align: left;
-  vertical-align: bottom;
-  white-space: nowrap;
+  gap: 0.4rem;
+  align-items: center;
 }
-.btn-sm.edit { background: #fef3c7; color: #92400e; }
-.btn-sm.delete { background: #fee2e2; color: #991b1b; }
+.submissions-empty {
+  text-align: center;
+  padding: 3rem 1.5rem;
+  color: #94a3b8;
+}
+.submissions-empty svg { color: #cbd5e1; margin-bottom: 0.5rem; }
+.submissions-empty-title { margin: 0 0 0.25rem; font-size: 0.95rem; font-weight: 800; color: #475569; }
+.submissions-empty-sub { margin: 0; font-size: 0.85rem; color: #94a3b8; }
+.btn-sm {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.3rem;
+  min-height: 34px;
+  padding: 0.35rem 0.85rem;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+}
+.btn-sm.edit { background: #ffffff; color: #094A25; border-color: rgba(9, 74, 37, 0.25); }
+.btn-sm.edit:hover { background: rgba(9, 74, 37, 0.06); border-color: #094A25; }
+.btn-sm.delete { background: #ffffff; color: #b91c1c; border-color: rgba(185, 28, 28, 0.3); }
+.btn-sm.delete:hover { background: #fef2f2; border-color: #b91c1c; }
+.btn-sm.page-btn { background: #ffffff; color: #334155; border-color: #cbd5e1; }
+.btn-sm.page-btn:hover:not(:disabled) { background: #f1f5f9; }
+.btn-sm:focus-visible { outline: 2px solid #0b7f47; outline-offset: 2px; }
+.btn-sm:disabled { opacity: 0.5; cursor: not-allowed; }
 .admin-pagination {
   display: flex;
   align-items: center;

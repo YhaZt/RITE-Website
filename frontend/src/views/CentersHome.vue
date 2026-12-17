@@ -1,67 +1,66 @@
 <template>
-  <main class="centers-page-container">
-    <!-- Premium Banner Header -->
-    <section class="centers-hero">
-      <div class="hero-content">
-        <span class="hero-tag">RITE Departments</span>
-        <h1 class="hero-title">Highly Specialized Research Centers</h1>
-        <p class="hero-desc">
-          Advancing regional development and scientific discovery through specialized academic and applied research investigations.
-        </p>
-      </div>
-    </section>
+  <main class="ed-main">
+    <PageHero
+      index="02"
+      eyebrow="Centres of inquiry"
+      title="Nine specialised"
+      accent="research centres"
+      lede="Advancing regional development and scientific discovery through specialised academic and applied research investigations."
+    />
 
-    <!-- Center Cards Grid Directory -->
-    <section class="directory-section">
-      <div class="centers-grid">
-        <article
-          v-for="(center, idx) in centers"
-          :key="idx"
-          class="center-card-wrapper"
-          @mouseenter="hoveredIndex = idx"
-          @mouseleave="hoveredIndex = null"
-        >
-          <router-link :to="center.link" class="center-card-link">
-            <div class="card-image-box">
-              <img :src="center.img" :alt="center.title" class="center-bg-img" loading="lazy" />
-              <div class="image-gradient-overlay"></div>
-              
-              <!-- Floating Icon/Badge -->
-              <span class="center-icon-badge">{{ center.icon }}</span>
-            </div>
+    <section class="ed-band">
+      <div class="ed-wrap">
+        <div class="ed-head">
+          <div>
+            <p class="ed-kicker">Directory</p>
+            <h2 class="ed-head__title">Research centres</h2>
+          </div>
+          <p class="ed-head__note">
+            Each centre convenes faculty, staff and partners around one regional problem.
+          </p>
+        </div>
 
-            <div class="card-content-box">
-              <h3 class="center-card-title">{{ center.title }}</h3>
-              <p class="center-card-desc">{{ center.desc }}</p>
-              
-              <div class="card-action-row">
-                <span class="explore-btn-text">Explore Center</span>
-                <span class="arrow-symbol">→</span>
-              </div>
-            </div>
+        <div class="center-list">
+          <router-link
+            v-for="(center, idx) in centers"
+            :key="idx"
+            :to="center.link"
+            class="center-row"
+          >
+            <span class="center-row__num">{{ String(idx + 1).padStart(2, '0') }}</span>
+
+            <span class="center-row__thumb">
+              <img :src="center.img" :alt="center.title" loading="lazy" />
+            </span>
+
+            <span class="center-row__body">
+              <span class="center-row__title">{{ center.title }}</span>
+              <span class="center-row__desc">{{ center.desc }}</span>
+            </span>
+
+            <span class="center-row__arrow" aria-hidden="true">→</span>
           </router-link>
-        </article>
+        </div>
       </div>
     </section>
   </main>
 </template>
 
 <script setup>
-import { ref, onMounted } from "vue";
-import { centerService } from "@/services/centerService";
-
-const hoveredIndex = ref(null);
+import { ref, onMounted } from 'vue';
+import { centerService } from '@/services/centerService';
+import PageHero from '@/components/PageHero.vue';
 
 const staticCenters = [
-  { title: "Mindoro Development and Studies Center", desc: "Researching socio-economic, environmental, and cultural developments in the Mindoro region.", img: "/development.png", link: "/centers/mindoro-development", icon: "•" },
-  { title: "Center for Digital Innovation, Cybersecurity & Emerging Technologies", desc: "Advancing digital transformation, cryptography, and emerging computing networks.", img: "/digital.png", link: "/centers/digital-innovation", icon: "•" },
-  { title: "Center for Environmental Studies", desc: "Dedicated to local biodiversity conservation, sustainability, and ecosystem protection.", img: "/environmental.png", link: "/centers/environmental-studies", icon: "•" },
-  { title: "Fisheries Research and Development Center", desc: "Advancing marine science, aquaculture, and sustainable coastal fishing technologies.", img: "/fisheries.png", link: "/centers/fisheries-research", icon: "•" },
-  { title: "MIMAROPA Food Innovation Center", desc: "Focusing on regional nutrition, food safety, and post-harvest agricultural innovations.", img: "/food.png", link: "/centers/mimaropa-food", icon: "•" },
-  { title: "Center for Island Education and Sustainability", desc: "Specialized educational research regarding unique island geographies and ecologies.", img: "/island.png", link: "/centers/island-education", icon: "•" },
-  { title: "Center for Peace, Criminology, and Law Enforcement Studies", desc: "Socio-political research into regional conflict resolution, security, and crime reduction models.", img: "/peace.png", link: "/centers/peace-criminology", icon: "•" },
-  { title: "Center for Smart Agriculture and Biosystems Innovation", desc: "Integrating smart IoT sensors, automation, and AI robotics into farming systems.", img: "/smart.png", link: "/centers/smart-agriculture", icon: "•" },
-  { title: "Natural Textile Fiber Innovation Center", desc: "Pioneering natural fiber extraction, textile processing, and sustainable garment engineering.", img: "/textile.png", link: "/centers/textile-fiber", icon: "•" },
+  { title: 'Mindoro Development and Studies Center', desc: 'Researching socio-economic, environmental, and cultural developments in the Mindoro region.', img: '/development.png', link: '/centers/mindoro-development', icon: '•' },
+  { title: 'Center for Digital Innovation, Cybersecurity & Emerging Technologies', desc: 'Advancing digital transformation, cryptography, and emerging computing networks.', img: '/digital.png', link: '/centers/digital-innovation', icon: '•' },
+  { title: 'Center for Environmental Studies', desc: 'Dedicated to local biodiversity conservation, sustainability, and ecosystem protection.', img: '/environmental.png', link: '/centers/environmental-studies', icon: '•' },
+  { title: 'Fisheries Research and Development Center', desc: 'Advancing marine science, aquaculture, and sustainable coastal fishing technologies.', img: '/fisheries.png', link: '/centers/fisheries-research', icon: '•' },
+  { title: 'MIMAROPA Food Innovation Center', desc: 'Focusing on regional nutrition, food safety, and post-harvest agricultural innovations.', img: '/food.png', link: '/centers/mimaropa-food', icon: '•' },
+  { title: 'Center for Island Education and Sustainability', desc: 'Specialized educational research regarding unique island geographies and ecologies.', img: '/island.png', link: '/centers/island-education', icon: '•' },
+  { title: 'Center for Peace, Criminology, and Law Enforcement Studies', desc: 'Socio-political research into regional conflict resolution, security, and crime reduction models.', img: '/peace.png', link: '/centers/peace-criminology', icon: '•' },
+  { title: 'Center for Smart Agriculture and Biosystems Innovation', desc: 'Integrating smart IoT sensors, automation, and AI robotics into farming systems.', img: '/smart.png', link: '/centers/smart-agriculture', icon: '•' },
+  { title: 'Natural Textile Fiber Innovation Center', desc: 'Pioneering natural fiber extraction, textile processing, and sustainable garment engineering.', img: '/textile.png', link: '/centers/textile-fiber', icon: '•' },
 ];
 
 const centers = ref(staticCenters);
@@ -70,223 +69,139 @@ onMounted(async () => {
   try {
     const apiCenters = await centerService.getAll();
     if (apiCenters && apiCenters.length > 0) {
-      centers.value = apiCenters.map(c => {
-        const match = staticCenters.find(s => s.link.includes(c.slug));
+      centers.value = apiCenters.map((c) => {
+        const match = staticCenters.find((s) => s.link.includes(c.slug));
         return {
           title: c.name,
           desc: c.description || '',
           img: c.image || (match ? match.img : '/development.png'),
           link: `/centers/${c.slug}`,
-          icon: '•'
+          icon: '•',
         };
       });
     }
   } catch (e) {
-    console.warn("Using static centers fallback", e);
+    console.warn('Using static centers fallback', e);
   }
 });
 </script>
 
 <style scoped>
-.centers-page-container {
-  background-color: #f8fafc;
-  font-family: 'Plus Jakarta Sans', sans-serif;
+.center-list {
+  border-top: 1px solid var(--rule);
 }
 
-/* Hero Header */
-.centers-hero {
-  width: 80%;
-  margin: 0 auto;
-  background: linear-gradient(135deg, #053018 0%, #0c3e21 100%);
-  color: white;
-  padding: 5.5rem 1.5rem;
-  text-align: center;
-  position: relative;
-  overflow: hidden;
-  border-radius: 28px;
-  margin-bottom: 4rem;
-  overflow: hidden;
-  box-shadow: 0 20px 45px -15px rgba(5, 48, 24, 0.18);
-}
-
-.hero-content {
-  position: relative;
-  z-index: 2;
-  max-width: 800px;
-  margin: 0 auto;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 1rem;
-}
-
-.hero-tag {
-  font-family: 'Outfit', sans-serif;
-  font-size: 0.8rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 1.5px;
-  color: #10b981;
-}
-
-.hero-title {
-  font-family: 'Outfit', sans-serif;
-  font-size: clamp(2rem, 5vw, 2.75rem);
-  font-weight: 800;
-  color: #ffffff;
-  margin: 0;
-  line-height: 1.2;
-}
-
-.hero-desc {
-  font-size: clamp(0.95rem, 2vw, 1.1rem);
-  line-height: 1.6;
-  opacity: 0.9;
-  margin: 0;
-  max-width: 600px;
-}
-
-/* Directory Grid */
-.directory-section {
-  padding: 5rem 1.5rem;
-  max-width: 1200px;
-  margin: 0 auto;
-}
-
-.centers-grid {
+.center-row {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-  gap: 2.5rem;
-}
-
-.center-card-wrapper {
-  background: #ffffff;
-  border-radius: 24px;
-  overflow: hidden;
-  border: 1px solid rgba(0, 0, 0, 0.05);
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
-  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-  display: flex;
-  flex-direction: column;
-  height: 100%;
-}
-
-.center-card-wrapper:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 20px 35px rgba(9, 74, 37, 0.07);
-  border-color: rgba(9, 74, 37, 0.1);
-}
-
-.center-card-link {
+  grid-template-columns: 2.75rem 148px minmax(0, 1fr) 2rem;
+  align-items: center;
+  gap: clamp(1rem, 2.5vw, 2rem);
+  padding-block: 1.35rem;
+  border-bottom: 1px solid var(--rule);
   text-decoration: none;
   color: inherit;
-  display: flex;
-  flex-direction: column;
-  height: 100%;
+  transition: background-color var(--transition-base);
 }
 
-.card-image-box {
-  position: relative;
-  width: 100%;
+.center-row:hover {
+  background: var(--color-surface);
+}
+
+.center-row__num {
+  font-family: var(--font-editorial);
+  font-style: italic;
+  font-size: 1rem;
+  color: var(--rite-green-600);
+}
+
+.center-row__thumb {
+  display: block;
+  width: 148px;
   aspect-ratio: 16 / 10;
   overflow: hidden;
-  background-color: #f1f5f9;
+  border-radius: var(--radius-xs);
+  background: var(--color-surface-muted);
 }
 
-.center-bg-img {
+.center-row__thumb img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 0.4s ease;
+  display: block;
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.center-card-wrapper:hover .center-bg-img {
-  transform: scale(1.05);
+.center-row:hover .center-row__thumb img {
+  transform: scale(1.06);
 }
 
-.image-gradient-overlay {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(to top, rgba(5, 48, 24, 0.4) 0%, transparent 100%);
-}
-
-.center-icon-badge {
-  position: absolute;
-  bottom: -1.25rem;
-  right: 1.5rem;
-  width: 48px;
-  height: 48px;
-  background: #ffffff;
-  border-radius: 12px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 1.5rem;
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
-  border: 1px solid rgba(9, 74, 37, 0.05);
-  z-index: 2;
-}
-
-.card-content-box {
-  padding: 2.25rem 1.75rem 1.75rem 1.75rem;
+.center-row__body {
   display: flex;
   flex-direction: column;
-  gap: 0.75rem;
-  flex: 1;
-}
-
-.center-card-title {
-  font-family: 'Outfit', sans-serif;
-  font-size: 1.2rem;
-  font-weight: 800;
-  color: #053018;
-  margin: 0;
-  line-height: 1.35;
-}
-
-.center-card-desc {
-  font-size: 0.92rem;
-  line-height: 1.6;
-  color: #475569;
-  margin: 0;
-  flex: 1;
-}
-
-.card-action-row {
-  display: flex;
-  align-items: center;
   gap: 0.4rem;
-  margin-top: 1rem;
+  min-width: 0;
 }
 
-.explore-btn-text {
-  font-family: 'Outfit', sans-serif;
-  font-size: 0.95rem;
+.center-row__title {
+  font-family: var(--font-heading);
+  font-size: clamp(1.02rem, 1.6vw, 1.22rem);
   font-weight: 700;
-  color: #10b981;
-  transition: color 0.2s ease;
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+  color: var(--color-heading);
+  transition: color var(--transition-base);
+  text-wrap: balance;
 }
 
-.center-card-wrapper:hover .explore-btn-text {
-  color: #094A25;
+.center-row:hover .center-row__title {
+  color: var(--rite-green-600);
 }
 
-.arrow-symbol {
-  color: #10b981;
-  transition: transform 0.2s ease;
+.center-row__desc {
+  font-size: var(--text-sm);
+  line-height: 1.6;
+  color: var(--color-text-muted);
+  max-width: 68ch;
 }
 
-.center-card-wrapper:hover .arrow-symbol {
-  transform: translateX(4px);
-  color: #094A25;
+.center-row__arrow {
+  justify-self: end;
+  font-size: 1.1rem;
+  color: var(--color-text-subtle);
+  transition: transform var(--transition-base), color var(--transition-base);
 }
 
-@media (max-width: 480px) {
-  .centers-hero {
-    padding: 4rem 1.5rem;
+.center-row:hover .center-row__arrow {
+  transform: translateX(5px);
+  color: var(--color-primary);
+}
+
+@media (max-width: 860px) {
+  .center-row {
+    grid-template-columns: 2.25rem 112px minmax(0, 1fr) 1.5rem;
+    gap: 0.9rem;
+    padding-block: 1.15rem;
   }
-  .card-content-box {
-    padding: 2rem 1.25rem 1.25rem 1.25rem;
+
+  .center-row__thumb {
+    width: 112px;
+  }
+}
+
+@media (max-width: 560px) {
+  .center-row {
+    grid-template-columns: 1.75rem minmax(0, 1fr) 1.25rem;
+  }
+
+  .center-row__thumb {
+    display: none;
+  }
+
+  .center-row__desc {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
   }
 }
 </style>

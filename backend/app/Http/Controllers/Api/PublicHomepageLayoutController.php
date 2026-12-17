@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Api;
 use App\Http\Controllers\Controller;
 use App\Models\SiteSetting;
 use Illuminate\Http\JsonResponse;
+use Illuminate\Support\Facades\Cache;
 
 class PublicHomepageLayoutController extends Controller
 {
@@ -37,28 +38,35 @@ class PublicHomepageLayoutController extends Controller
         ];
     }
 
+    /** Cache key invalidated by SiteSettingController whenever this setting changes. */
+    public const CACHE_KEY = 'public:homepage-layout';
+
     public function index(): JsonResponse
     {
-        $setting = SiteSetting::query()->where('key', self::SETTING_KEY)->first();
-        $layout = self::defaultLayout();
+        $payload = Cache::remember(self::CACHE_KEY, now()->addMinutes(5), function () {
+            $setting = SiteSetting::query()->where('key', self::SETTING_KEY)->first();
+            $layout = self::defaultLayout();
 
-        if ($setting && $setting->value) {
-            $decoded = json_decode($setting->value, true);
-            if (is_array($decoded)) {
-                $layout = $decoded;
+            if ($setting && $setting->value) {
+                $decoded = json_decode($setting->value, true);
+                if (is_array($decoded)) {
+                    $layout = $decoded;
+                }
             }
-        }
 
-        $filterPublic = function (array $widgets): array {
-            return array_values(array_filter($widgets, function ($w) {
-                return is_array($w) && ! empty($w['isPublic']);
-            }));
-        };
+            $filterPublic = function (array $widgets): array {
+                return array_values(array_filter($widgets, function ($w) {
+                    return is_array($w) && ! empty($w['isPublic']);
+                }));
+            };
 
-        return response()->json([
-            'kpi' => $filterPublic($layout['kpi'] ?? []),
-            'charts' => $filterPublic($layout['charts'] ?? []),
-            'panel' => $filterPublic($layout['panel'] ?? []),
-        ]);
+            return [
+                'kpi' => $filterPublic($layout['kpi'] ?? []),
+                'charts' => $filterPublic($layout['charts'] ?? []),
+                'panel' => $filterPublic($layout['panel'] ?? []),
+            ];
+        });
+
+        return response()->json($payload);
     }
 }

@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Api;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\StoreSiteSettingRequest;
 use App\Models\SiteSetting;
+use Illuminate\Support\Facades\Cache;
 
 class SiteSettingController extends Controller
 {
@@ -27,6 +28,10 @@ class SiteSettingController extends Controller
             ['value' => $value]
         );
 
+        if ($validated['key'] === PublicHomepageLayoutController::SETTING_KEY) {
+            Cache::forget(PublicHomepageLayoutController::CACHE_KEY);
+        }
+
         return response()->json(['message' => 'Setting saved successfully', 'data' => $setting]);
     }
 
@@ -42,6 +47,10 @@ class SiteSettingController extends Controller
         $row = SiteSetting::where('key', $setting)->first();
         if ($row) {
             $row->delete();
+        }
+
+        if ($setting === PublicHomepageLayoutController::SETTING_KEY) {
+            Cache::forget(PublicHomepageLayoutController::CACHE_KEY);
         }
 
         return response()->json(['message' => 'Setting removed successfully']);

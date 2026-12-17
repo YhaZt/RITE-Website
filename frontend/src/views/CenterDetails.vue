@@ -33,8 +33,10 @@
             '--area-bg': area.bg
           }"
         >
-          <div class="focus-icon-box">
-            {{ area.icon }}
+          <div class="focus-icon-box" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 3h6" /><path d="M10 3v6.5L5.2 18a2 2 0 0 0 1.8 3h10a2 2 0 0 0 1.8-3L14 9.5V3" /><path d="M7.5 15h9" />
+            </svg>
           </div>
           <h4 class="focus-card-title">{{ area.title }}</h4>
           <p class="focus-card-desc">{{ area.desc }}</p>
@@ -54,8 +56,10 @@
           class="program-card"
           :style="{ '--p-color': p.color }"
         >
-          <div class="program-icon-box">
-            {{ p.icon }}
+          <div class="program-icon-box" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 11l3 3 8-8" /><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h9" />
+            </svg>
           </div>
           <h4 class="program-card-title">{{ p.title }}</h4>
           <p class="program-card-desc">{{ p.desc }}</p>
@@ -465,7 +469,7 @@ const center = computed(() => {
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 1.4rem;
+  color: var(--area-color, #094A25);
   box-shadow: 0 4px 10px rgba(0, 0, 0, 0.04);
 }
 
@@ -516,7 +520,7 @@ const center = computed(() => {
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 1.4rem;
+  color: var(--p-color, #094A25);
   margin-bottom: 1rem;
   background: #f8fafc;
 }

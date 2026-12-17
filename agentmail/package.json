@@ -1,0 +1,18 @@
+{
+  "name": "rite-agentmail",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "AgentMail inbox for the RITE agent: sends mail and answers replies.",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "send": "node --env-file-if-exists=.env src/send.js",
+    "webhook": "node --env-file-if-exists=.env src/webhook.js"
+  },
+  "dependencies": {
+    "agentmail": "0.5.54",
+    "svix": "2.10.0"
+  }
+}

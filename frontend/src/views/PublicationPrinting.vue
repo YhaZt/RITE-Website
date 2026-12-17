@@ -2,58 +2,88 @@
   <main class="pub-printing-page">
     <!-- Hero Banner -->
     <section class="page-hero">
-      <div class="glow-orb orb-1"></div>
-      <div class="glow-orb orb-2"></div>
-      <div class="hero-content">
-        <span class="hero-tag">RITE Services</span>
-        <h1 class="hero-title">Publication &amp;<br />Printing Unit</h1>
-        <p class="hero-desc">
-          The Publication and Printing Unit supports the dissemination of scholarly work through high-quality publishing, layout, copyediting, and printing services that meet rigorous academic and institutional standards.
-        </p>
-        <button @click="showModal = true" class="btn-hero-action">
-          <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none" style="margin-right:8px; vertical-align:middle;"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg> Request Printing &amp; Submit Manuscript
-        </button>
+      <div class="hero-grid">
+        <div class="hero-content">
+          <span class="hero-tag">RITE Services</span>
+          <h1 class="hero-title">Publication &amp; Printing Unit</h1>
+          <p class="hero-desc">
+            The Publication and Printing Unit supports the dissemination of scholarly work through high-quality publishing, layout, copyediting, and printing services that meet rigorous academic and institutional standards.
+          </p>
+          <button @click="showModal = true" class="btn-hero-action">
+            <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg>
+            Request Printing &amp; Submit Manuscript
+          </button>
+        </div>
+        <aside class="hero-panel" aria-label="What this unit handles">
+          <h2 class="hero-panel-title">What we handle</h2>
+          <ul class="hero-panel-list">
+            <li>Journal &amp; manuscript publishing</li>
+            <li>Copyediting &amp; proofreading</li>
+            <li>Layout &amp; graphic design</li>
+            <li>Institutional printing</li>
+            <li>DOI &amp; open-access indexing</li>
+          </ul>
+        </aside>
       </div>
     </section>
 
-    <!-- Content Card -->
+    <!-- Services -->
     <section class="services-section">
-      <div class="services-container">
-        <div class="card-glow-line"></div>
-        <div class="services-content">
-          <div class="services-icon-header">
-            <svg viewBox="0 0 24 24" width="28" height="28" stroke="#094A25" stroke-width="2" fill="none" class="badge-svg"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
-            <h2>Dissemination &amp; Publishing Services</h2>
-          </div>
-          <p class="services-desc">
-            The unit provides peer-reviewed journal support, professional printing, aesthetic layout services, and open-access assistance to ensure your research achieves maximum visibility and reaches the widest possible audience.
+      <header class="section-head">
+        <svg viewBox="0 0 24 24" width="24" height="24" stroke="#094A25" stroke-width="2" fill="none" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
+        <div>
+          <h2>Dissemination &amp; Publishing Services</h2>
+          <p class="section-sub">
+            Peer-reviewed journal support, professional printing, aesthetic layout, and open-access assistance so your research reaches the widest possible audience.
           </p>
-          
-          <div class="key-deliverables">
-            <div class="deliverable-item">
-              <span class="bullet-check"><svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="3" fill="none"><polyline points="20 6 9 17 4 12"></polyline></svg></span>
-              <div>
-                <h4>Peer-Reviewed Journals</h4>
-                <p>Ensuring compliance with international citation standards and scholarly index formats.</p>
-              </div>
-            </div>
-            <div class="deliverable-item">
-              <span class="bullet-check"><svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="3" fill="none"><polyline points="20 6 9 17 4 12"></polyline></svg></span>
-              <div>
-                <h4>Layout &amp; Graphic Design</h4>
-                <p>Polishing research papers, brochures, newsletters, and reports for professional presentation.</p>
-              </div>
-            </div>
-            <div class="deliverable-item">
-              <span class="bullet-check"><svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="3" fill="none"><polyline points="20 6 9 17 4 12"></polyline></svg></span>
-              <div>
-                <h4>Open-Access Dissemination</h4>
-                <p>Support for digital indexing, DOI registration, and repository archiving.</p>
-              </div>
-            </div>
-          </div>
         </div>
+      </header>
+
+      <div class="key-deliverables">
+        <article class="deliverable-item">
+          <span class="bullet-check"><svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="3" fill="none" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span>
+          <div>
+            <h3>Peer-Reviewed Journals</h3>
+            <p>Ensuring compliance with international citation standards and scholarly index formats.</p>
+          </div>
+        </article>
+        <article class="deliverable-item">
+          <span class="bullet-check"><svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="3" fill="none" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span>
+          <div>
+            <h3>Layout &amp; Graphic Design</h3>
+            <p>Polishing research papers, brochures, newsletters, and reports for professional presentation.</p>
+          </div>
+        </article>
+        <article class="deliverable-item">
+          <span class="bullet-check"><svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="3" fill="none" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span>
+          <div>
+            <h3>Open-Access Dissemination</h3>
+            <p>Support for digital indexing, DOI registration, and repository archiving.</p>
+          </div>
+        </article>
       </div>
+    </section>
+
+    <!-- How it works -->
+    <section class="process-section" aria-label="How to submit">
+      <h2 class="process-title">How a submission works</h2>
+      <ol class="process-steps">
+        <li>
+          <span class="step-num">1</span>
+          <h3>Submit your request</h3>
+          <p>Send your manuscript or printing brief with the required specifications through the form.</p>
+        </li>
+        <li>
+          <span class="step-num">2</span>
+          <h3>Review &amp; coordination</h3>
+          <p>The unit assesses scope, confirms format requirements, and advises on timeline.</p>
+        </li>
+        <li>
+          <span class="step-num">3</span>
+          <h3>Production &amp; release</h3>
+          <p>Editing, layout, printing, or indexing is completed and the final output is delivered.</p>
+        </li>
+      </ol>
     </section>
 
     <!-- POPUP MODAL / SLIDE-OVER FORM -->
@@ -179,49 +209,39 @@ const handleSubmission = async () => {
 
 <style scoped>
 .pub-printing-page {
-  padding: 3rem 1.5rem;
-  max-width: 1200px;
-  margin: 0 auto;
+  padding: 1rem 1rem 1rem;
   font-family: 'Plus Jakarta Sans', sans-serif;
 }
 
+/* ---- Hero ---- */
 .page-hero {
-  position: relative;
-  background: linear-gradient(135deg, #053018 0%, #0d5e32 50%, #10b981 100%);
+  background: linear-gradient(135deg, #053018 0%, #0d5e32 60%, #0f7a40 100%);
   color: white;
-  padding: 4.5rem 3.5rem;
-  border-radius: 28px;
+  padding: 3rem 3rem;
   margin-bottom: 2.5rem;
-  overflow: hidden;
-  box-shadow: 0 20px 45px -15px rgba(5, 48, 24, 0.18);
+  box-shadow: 0 18px 40px -20px rgba(5, 48, 24, 0.45);
 }
 
-.glow-orb {
-  position: absolute;
-  border-radius: 50%;
-  filter: blur(40px);
-  pointer-events: none;
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.4fr 0.85fr;
+  gap: 2.5rem;
+  align-items: center;
 }
-
-.orb-1 { top: -40px; right: -30px; width: 220px; height: 220px; background: rgba(16, 185, 129, 0.18); }
-.orb-2 { bottom: -50px; left: -20px; width: 180px; height: 180px; background: rgba(52, 211, 153, 0.15); }
 
 .hero-content {
-  position: relative;
-  z-index: 2;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 1rem;
+  gap: 1.1rem;
 }
 
 .hero-tag {
-  background: rgba(255, 255, 255, 0.15);
-  backdrop-filter: blur(8px);
+  background: rgba(255, 255, 255, 0.12);
   color: #a7f3d0;
-  font-size: 0.8rem;
+  font-size: 0.75rem;
   font-weight: 800;
-  padding: 0.4rem 1.1rem;
+  padding: 0.4rem 1rem;
   border-radius: 999px;
   text-transform: uppercase;
   letter-spacing: 1.5px;
@@ -229,67 +249,125 @@ const handleSubmission = async () => {
 
 .hero-title {
   font-family: 'Outfit', sans-serif;
-  font-size: 3rem;
+  font-size: clamp(2.1rem, 4.5vw, 3rem);
   font-weight: 900;
   margin: 0;
-  line-height: 1.15;
+  line-height: 1.12;
+  max-inline-size: 15ch;
+  text-wrap: balance;
   color: #ffffff !important;
-  text-shadow: 0 2px 10px rgba(0,0,0,0.3);
 }
 
 .hero-desc {
-  font-size: 1.05rem;
-  line-height: 1.6;
-  color: #f1f5f9 !important;
+  font-size: 1.02rem;
+  line-height: 1.65;
+  color: #e6f4ec !important;
   margin: 0;
-  max-width: 800px;
+  max-width: 54ch;
 }
 
 .btn-hero-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
   background: #ffffff;
   color: #053018;
   border: none;
-  padding: 0.9rem 2.2rem;
-  border-radius: 999px;
+  padding: 0.85rem 1.8rem;
+  border-radius: 12px;
   font-family: 'Outfit', sans-serif;
   font-weight: 800;
-  font-size: 1rem;
+  font-size: 0.98rem;
   cursor: pointer;
-  transition: all 0.25s ease;
-  margin-top: 0.5rem;
-  box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  margin-top: 0.4rem;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.18);
 }
 
 .btn-hero-action:hover {
-  transform: translateY(-3px);
-  background: #f8fafc;
-  box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 26px rgba(0,0,0,0.24);
 }
 
-.services-container {
+.hero-panel {
+  background: rgba(255,255,255,0.07);
+  border: 1px solid rgba(255,255,255,0.14);
+  border-radius: 16px;
+  padding: 1.6rem 1.75rem;
+}
+
+.hero-panel-title {
+  font-family: 'Outfit', sans-serif;
+  font-size: 0.78rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 1.4px;
+  color: #a7f3d0 !important;
+  margin: 0 0 1rem 0;
+}
+
+.hero-panel-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.hero-panel-list li {
   position: relative;
-  background: #ffffff;
-  border-radius: 28px;
-  padding: 3.5rem;
-  border: 1px solid rgba(0,0,0,0.05);
-  box-shadow: 0 10px 30px rgba(0,0,0,0.02);
-  overflow: hidden;
+  padding-left: 1.5rem;
+  font-size: 0.95rem;
+  color: #f1f5f9;
+  line-height: 1.4;
 }
 
-.card-glow-line {
+.hero-panel-list li::before {
+  content: "";
   position: absolute;
-  top: 0; left: 0; width: 100%; height: 4px; background: linear-gradient(90deg, #094A25 0%, #10b981 100%);
+  left: 0;
+  top: 0.45em;
+  width: 7px;
+  height: 7px;
+  border-radius: 2px;
+  background: #34d399;
 }
 
-.services-icon-header { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1rem; }
-.services-icon-header h2 { font-family: 'Outfit', sans-serif; font-size: 1.85rem; font-weight: 800; color: #053018; margin: 0; }
-.services-desc { font-size: 1.05rem; line-height: 1.6; color: #475569; margin-bottom: 2.5rem; }
+/* ---- Services ---- */
+.services-section { margin-bottom: 3rem; }
 
-.key-deliverables { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.75rem; }
-.deliverable-item { display: flex; gap: 1.25rem; align-items: flex-start; background: #f8fafc; padding: 1.5rem; border-radius: 20px; border: 1px solid rgba(0,0,0,0.03); }
-.bullet-check { background: #dcfce7; color: #059669; width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; flex-shrink: 0; }
-.deliverable-item h4 { margin: 0 0 0.3rem 0; font-size: 1.05rem; color: #0f172a; font-weight: 800; }
+.section-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.9rem;
+  margin-bottom: 1.75rem;
+  padding-bottom: 1.25rem;
+  border-bottom: 1px solid #e2e8f0;
+}
+.section-head > svg { flex-shrink: 0; margin-top: 0.2rem; }
+.section-head h2 { font-family: 'Outfit', sans-serif; font-size: 1.7rem; font-weight: 800; color: #053018; margin: 0 0 0.4rem 0; }
+.section-sub { font-size: 1rem; line-height: 1.6; color: #475569; margin: 0; max-width: 70ch; }
+
+.key-deliverables { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.25rem; }
+.deliverable-item { display: flex; gap: 1rem; align-items: flex-start; background: #ffffff; padding: 1.5rem; border-radius: 14px; border: 1px solid #e8efe9; box-shadow: 0 1px 3px rgba(5,48,24,0.04); }
+.bullet-check { background: #dcfce7; color: #059669; width: 30px; height: 30px; border-radius: 9px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.deliverable-item h3 { margin: 0 0 0.35rem 0; font-size: 1.02rem; color: #0f172a; font-weight: 800; }
 .deliverable-item p { margin: 0; font-size: 0.9rem; color: #64748b; line-height: 1.5; }
+
+/* ---- Process ---- */
+.process-section {
+  background: #ffffff;
+  border: 1px solid #e8efe9;
+  border-radius: 18px;
+  padding: 2.25rem 2.5rem;
+}
+.process-title { font-family: 'Outfit', sans-serif; font-size: 1.4rem; font-weight: 800; color: #053018; margin: 0 0 1.75rem 0; }
+.process-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.75rem; counter-reset: step; }
+.process-steps li { position: relative; }
+.step-num { display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; border-radius: 10px; background: #053018; color: #fff; font-family: 'Outfit', sans-serif; font-weight: 800; margin-bottom: 0.75rem; }
+.process-steps h3 { font-size: 1.02rem; font-weight: 800; color: #0f172a; margin: 0 0 0.4rem 0; }
+.process-steps p { font-size: 0.9rem; color: #64748b; line-height: 1.55; margin: 0; }
 
 /* MODAL POPUP STYLING */
 .modal-overlay {
@@ -326,9 +404,16 @@ const handleSubmission = async () => {
 .btn-cancel { background: #f1f5f9; color: #475569; border: none; padding: 0.8rem 1.5rem; border-radius: 999px; font-weight: 700; cursor: pointer; }
 .btn-submit { background: #094A25; color: white; border: none; padding: 0.8rem 1.8rem; border-radius: 999px; font-family: 'Outfit', sans-serif; font-weight: 800; cursor: pointer; }
 
+@media (max-width: 900px) {
+  .hero-grid { grid-template-columns: 1fr; gap: 1.75rem; }
+  .hero-panel { order: 2; }
+}
+
 @media (max-width: 768px) {
-  .page-hero { padding: 3rem 1.75rem; }
-  .services-container { padding: 2rem 1.5rem; }
+  .pub-printing-page { padding: 2rem 1.1rem 3rem; }
+  .page-hero { padding: 2.25rem 1.5rem; }
+  .btn-hero-action { width: 100%; justify-content: center; }
+  .process-section { padding: 1.75rem 1.4rem; }
   .form-row-2 { grid-template-columns: 1fr; }
 }
 </style>

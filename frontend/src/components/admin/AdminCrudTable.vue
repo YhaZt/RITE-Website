@@ -49,9 +49,9 @@ defineEmits(['add', 'update:page']);
 </script>
 
 <style scoped>
-.content-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.25rem; }
-.table-card { background: #fff; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 10px rgba(0,0,0,0.03); }
-.data-table { width: 100%; border-collapse: collapse; text-align: left; }
+.content-header { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; margin-bottom: 1.25rem; }
+.table-card { background: #fff; border-radius: 12px; overflow-x: auto; box-shadow: 0 2px 10px rgba(0,0,0,0.03); }
+.data-table { width: 100%; border-collapse: collapse; text-align: left; min-width: 640px; }
 .data-table :deep(th), .data-table :deep(td) { padding: 1rem 1.25rem; border-bottom: 1px solid #f1f5f9; }
 .data-table :deep(th) { background: #f8fafc; color: #475569; font-size: 0.85rem; text-transform: uppercase; }
 :deep(.tag-badge) { background: #e2e8f0; color: #334155; padding: 0.25rem 0.6rem; border-radius: 999px; font-size: 0.75rem; font-weight: 700; }
@@ -65,43 +65,76 @@ defineEmits(['add', 'update:page']);
 :deep(.table-img) { width: 50px; height: 35px; object-fit: cover; border-radius: 4px; }
 :deep(.table-link) { color: #094A25; }
 :deep(.actions) { white-space: nowrap; }
-.btn-primary { background: #094A25; color: #fff; border: none; padding: 0.6rem 1.2rem; border-radius: 8px; font-weight: 700; cursor: pointer; }
-.btn-sm {
-  padding: 6px 0.7rem;
-  border-radius: 6px;
+.btn-primary {
+  background: #094A25;
+  color: #fff;
   border: none;
+  padding: 0.6rem 1.2rem;
+  border-radius: 8px;
   font-weight: 700;
   cursor: pointer;
-  margin-top: 5px;
-  margin-right: 0.4rem;
-  width: 110px;
+  transition: background-color 0.18s ease, transform 0.18s ease;
+}
+.btn-primary:hover { background: #063018; transform: translateY(-1px); }
+.btn-primary:focus-visible { outline: 2px solid #0b7f47; outline-offset: 2px; }
+
+/* Keep row actions on a single inline row with comfortable targets. */
+:deep(td.actions) {
+  white-space: nowrap;
   display: flex;
   flex-wrap: wrap;
-  justify-content: flex-start;
-  align-items: flex-start;
-  text-align: left;
-  vertical-align: bottom;
-  white-space: nowrap;
+  gap: 0.4rem;
+  align-items: center;
 }
+
+/* Consistent, institutional action buttons shared by every admin CRUD table. */
+.btn-sm,
 :deep(.btn-sm) {
-  padding: 6px 0.7rem;
-  border-radius: 6px;
-  border: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.3rem;
+  min-height: 34px;
+  padding: 0.35rem 0.85rem;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  font: inherit;
+  font-size: 0.82rem;
   font-weight: 700;
+  line-height: 1;
   cursor: pointer;
-  margin-top: 5px;
-  margin-right: 0.4rem;
-  width: 110px;
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: flex-start;
-  align-items: flex-start;
-  text-align: left;
-  vertical-align: bottom;
   white-space: nowrap;
+  transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
 }
-:deep(.btn-sm.edit) { background: #fef3c7; color: #92400e; }
-:deep(.btn-sm.delete) { background: #fee2e2; color: #991b1b; }
+:deep(.btn-sm.edit) {
+  background: #ffffff;
+  color: #094A25;
+  border-color: rgba(9, 74, 37, 0.25);
+}
+:deep(.btn-sm.edit:hover) {
+  background: rgba(9, 74, 37, 0.06);
+  border-color: #094A25;
+}
+:deep(.btn-sm.delete) {
+  background: #ffffff;
+  color: #b91c1c;
+  border-color: rgba(185, 28, 28, 0.3);
+}
+:deep(.btn-sm.delete:hover) {
+  background: #fef2f2;
+  border-color: #b91c1c;
+}
+:deep(.btn-sm:focus-visible) { outline: 2px solid #0b7f47; outline-offset: 2px; }
+:deep(.btn-sm:disabled) { opacity: 0.5; cursor: not-allowed; }
+
+/* Pagination buttons reuse .btn-sm as neutral controls. */
+.page-btn, :deep(.page-btn) {
+  background: #ffffff;
+  color: #334155;
+  border: 1px solid #cbd5e1;
+}
+.page-btn:hover:not(:disabled) { background: #f1f5f9; }
+.page-btn:disabled { opacity: 0.5; cursor: not-allowed; }
 
 .admin-pagination {
   display: flex;

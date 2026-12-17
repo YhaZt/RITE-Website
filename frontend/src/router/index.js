@@ -145,16 +145,18 @@ const router = createRouter({
   },
 });
 
-router.beforeEach((to, from, next) => {
+router.beforeEach((to) => {
   const { user } = useAuth();
 
   if (to.meta.requiresAuth && !user.value) {
-    next({ name: "Login" });
-  } else if (to.meta.requiresGuest && user.value) {
-    next({ name: "AdminDashboard" });
-  } else {
-    next();
+    return { name: "Login" };
   }
+
+  if (to.meta.requiresGuest && user.value) {
+    return { name: "AdminDashboard" };
+  }
+
+  return true;
 });
 
 export default router;

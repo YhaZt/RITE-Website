@@ -1,0 +1,554 @@
+{
+  "pbtResults": {
+    "6.2 Write `sanitizeHtml` Vitest test (Property 4)": {
+      "status": "passed",
+      "lastRunTimestamp": 1793073162654
+    }
+  },
+  "executionHistory": {
+    "1.1 Create the `announcements` migration": [
+      {
+        "executionId": "d9047f60-0b5b-4420-87aa-239c2496559e",
+        "chatSessionId": "sess_a91660b9-f427-4659-bf90-4ba356540600",
+        "timestamp": 1793064056362
+      },
+      {
+        "executionId": "d9047f60-0b5b-4420-87aa-239c2496559e",
+        "chatSessionId": "sess_a91660b9-f427-4659-bf90-4ba356540600",
+        "timestamp": 1793064339494
+      }
+    ],
+    "1.2 Create the `Announcement` Eloquent model": [
+      {
+        "executionId": "d9047f60-0b5b-4420-87aa-239c2496559e",
+        "chatSessionId": "sess_a91660b9-f427-4659-bf90-4ba356540600",
+        "timestamp": 1793064344230
+      },
+      {
+        "executionId": "d9047f60-0b5b-4420-87aa-239c2496559e",
+        "chatSessionId": "sess_a91660b9-f427-4659-bf90-4ba356540600",
+        "timestamp": 1793064668497
+      }
+    ],
+    "1.3 Create `AnnouncementFactory` with boundary states": [
+      {
+        "executionId": "d9047f60-0b5b-4420-87aa-239c2496559e",
+        "chatSessionId": "sess_a91660b9-f427-4659-bf90-4ba356540600",
+        "timestamp": 1793064673169
+      },
+      {
+        "executionId": "d9047f60-0b5b-4420-87aa-239c2496559e",
+        "chatSessionId": "sess_a91660b9-f427-4659-bf90-4ba356540600",
+        "timestamp": 1793065515698
+      }
+    ],
+    "1. Backend data layer: migration, model, factory": [
+      {
+        "executionId": "d9047f60-0b5b-4420-87aa-239c2496559e",
+        "chatSessionId": "sess_a91660b9-f427-4659-bf90-4ba356540600",
+        "timestamp": 1793065515870
+      }
+    ],
+    "6.1 Implement `sanitizeHtml.js`": [
+      {
+        "executionId": "559687dc-70b2-4bd7-8cbc-934e6e03108d",
+        "chatSessionId": "sess_a91660b9-f427-4659-bf90-4ba356540600",
+        "timestamp": 1793065690359
+      },
+      {
+        "executionId": "559687dc-70b2-4bd7-8cbc-934e6e03108d",
+        "chatSessionId": "sess_a91660b9-f427-4659-bf90-4ba356540600",
+        "timestamp": 1793065825023
+      }
+    ],
+    "6. Frontend sanitizer: `sanitizeHtml`": [
+      {
+        "executionId": "559687dc-70b2-4bd7-8cbc-934e6e03108d",
+        "chatSessionId": "sess_a91660b9-f427-4659-bf90-4ba356540600",
+        "timestamp": 1793065825300
+      }
+    ],
+    "2.1 Implement `StoreAnnouncementRequest`": [
+      {
+        "executionId": "559687dc-70b2-4bd7-8cbc-934e6e03108d",
+        "chatSessionId": "sess_a91660b9-f427-4659-bf90-4ba356540600",
+        "timestamp": 1793065830605
+      },
+      {
+        "executionId": "559687dc-70b2-4bd7-8cbc-934e6e03108d",
+        "chatSessionId": "sess_a91660b9-f427-4659-bf90-4ba356540600",
+        "timestamp": 1793066047712
+      }
+    ],
+    "2.2 Implement `UpdateAnnouncementRequest`": [
+      {
+        "executionId": "559687dc-70b2-4bd7-8cbc-934e6e03108d",
+        "chatSessionId": "sess_a91660b9-f427-4659-bf90-4ba356540600",
+        "timestamp": 1793065834672
+      },
+      {
+        "executionId": "559687dc-70b2-4bd7-8cbc-934e6e03108d",
+        "chatSessionId": "sess_a91660b9-f427-4659-bf90-4ba356540600",
+        "timestamp": 1793066051763
+      }
+    ],
+    "2. Backend validation: FormRequests": [
+      {
+        "executionId": "559687dc-70b2-4bd7-8cbc-934e6e03108d",
+        "chatSessionId": "sess_a91660b9-f427-4659-bf90-4ba356540600",
+        "timestamp": 1793066051946
+      }
+    ],
+    "3.1 Implement `Api/AnnouncementController`": [
+      {
+        "executionId": "559687dc-70b2-4bd7-8cbc-934e6e03108d",
+        "chatSessionId": "sess_a91660b9-f427-4659-bf90-4ba356540600",
+        "timestamp": 1793066065875
+      },
+      {
+        "executionId": "559687dc-70b2-4bd7-8cbc-934e6e03108d",
+        "chatSessionId": "sess_a91660b9-f427-4659-bf90-4ba356540600",
+        "timestamp": 1793066080050
+      },
+      {
+        "executionId": "ad6c9f67-7b00-40ae-bc29-4ccb1aca2fdb",
+        "chatSessionId": "sess_8fb3f7a6-febe-426a-aced-5e388e317b26",
+        "timestamp": 1793066323946
+      },
+      {
+        "executionId": "ad6c9f67-7b00-40ae-bc29-4ccb1aca2fdb",
+        "chatSessionId": "sess_8fb3f7a6-febe-426a-aced-5e388e317b26",
+        "timestamp": 1793066414712
+      }
+    ],
+    "3.2 Register routes with the correct public/auth split": [
+      {
+        "executionId": "559687dc-70b2-4bd7-8cbc-934e6e03108d",
+        "chatSessionId": "sess_a91660b9-f427-4659-bf90-4ba356540600",
+        "timestamp": 1793066066084
+      },
+      {
+        "executionId": "a39ab6f7-799d-4441-b787-da2c13dd8b6a",
+        "chatSessionId": "sess_4e42aa5f-fbab-4ed8-9567-a4c092cff363",
+        "timestamp": 1793066789969
+      },
+      {
+        "executionId": "a39ab6f7-799d-4441-b787-da2c13dd8b6a",
+        "chatSessionId": "sess_4e42aa5f-fbab-4ed8-9567-a4c092cff363",
+        "timestamp": 1793067005727
+      }
+    ],
+    "4.1 Add a PHP property-based testing dev dependency": [
+      {
+        "executionId": "559687dc-70b2-4bd7-8cbc-934e6e03108d",
+        "chatSessionId": "sess_a91660b9-f427-4659-bf90-4ba356540600",
+        "timestamp": 1793066066312
+      },
+      {
+        "executionId": "60155e83-223e-418c-82c4-bac1d11dd051",
+        "chatSessionId": "sess_c4501179-052c-46be-9c6b-709b8de41c4e",
+        "timestamp": 1793067039181
+      },
+      {
+        "executionId": "60155e83-223e-418c-82c4-bac1d11dd051",
+        "chatSessionId": "sess_c4501179-052c-46be-9c6b-709b8de41c4e",
+        "timestamp": 1793067061337
+      },
+      {
+        "executionId": "60155e83-223e-418c-82c4-bac1d11dd051",
+        "chatSessionId": "sess_c4501179-052c-46be-9c6b-709b8de41c4e",
+        "timestamp": 1793067751405
+      }
+    ],
+    "4.2 Write public `active` selection feature tests": [
+      {
+        "executionId": "559687dc-70b2-4bd7-8cbc-934e6e03108d",
+        "chatSessionId": "sess_a91660b9-f427-4659-bf90-4ba356540600",
+        "timestamp": 1793066066480
+      },
+      {
+        "executionId": "60155e83-223e-418c-82c4-bac1d11dd051",
+        "chatSessionId": "sess_c4501179-052c-46be-9c6b-709b8de41c4e",
+        "timestamp": 1793067039344
+      },
+      {
+        "executionId": "60155e83-223e-418c-82c4-bac1d11dd051",
+        "chatSessionId": "sess_c4501179-052c-46be-9c6b-709b8de41c4e",
+        "timestamp": 1793067764648
+      },
+      {
+        "executionId": "60155e83-223e-418c-82c4-bac1d11dd051",
+        "chatSessionId": "sess_c4501179-052c-46be-9c6b-709b8de41c4e",
+        "timestamp": 1793068615617
+      }
+    ],
+    "4.3 Write public field-whitelist feature test": [
+      {
+        "executionId": "559687dc-70b2-4bd7-8cbc-934e6e03108d",
+        "chatSessionId": "sess_a91660b9-f427-4659-bf90-4ba356540600",
+        "timestamp": 1793066066670
+      },
+      {
+        "executionId": "60155e83-223e-418c-82c4-bac1d11dd051",
+        "chatSessionId": "sess_c4501179-052c-46be-9c6b-709b8de41c4e",
+        "timestamp": 1793067039512
+      },
+      {
+        "executionId": "60155e83-223e-418c-82c4-bac1d11dd051",
+        "chatSessionId": "sess_c4501179-052c-46be-9c6b-709b8de41c4e",
+        "timestamp": 1793067765587
+      },
+      {
+        "executionId": "60155e83-223e-418c-82c4-bac1d11dd051",
+        "chatSessionId": "sess_c4501179-052c-46be-9c6b-709b8de41c4e",
+        "timestamp": 1793068616491
+      }
+    ],
+    "4.4 Write admin CRUD + authorization feature tests (REQUIRED security boundary)": [
+      {
+        "executionId": "559687dc-70b2-4bd7-8cbc-934e6e03108d",
+        "chatSessionId": "sess_a91660b9-f427-4659-bf90-4ba356540600",
+        "timestamp": 1793066066949
+      },
+      {
+        "executionId": "60155e83-223e-418c-82c4-bac1d11dd051",
+        "chatSessionId": "sess_c4501179-052c-46be-9c6b-709b8de41c4e",
+        "timestamp": 1793067039716
+      },
+      {
+        "executionId": "60155e83-223e-418c-82c4-bac1d11dd051",
+        "chatSessionId": "sess_c4501179-052c-46be-9c6b-709b8de41c4e",
+        "timestamp": 1793067766538
+      },
+      {
+        "executionId": "60155e83-223e-418c-82c4-bac1d11dd051",
+        "chatSessionId": "sess_c4501179-052c-46be-9c6b-709b8de41c4e",
+        "timestamp": 1793068617187
+      }
+    ],
+    "4.5 Write validation feature tests (REQUIRED)": [
+      {
+        "executionId": "559687dc-70b2-4bd7-8cbc-934e6e03108d",
+        "chatSessionId": "sess_a91660b9-f427-4659-bf90-4ba356540600",
+        "timestamp": 1793066067098
+      },
+      {
+        "executionId": "60155e83-223e-418c-82c4-bac1d11dd051",
+        "chatSessionId": "sess_c4501179-052c-46be-9c6b-709b8de41c4e",
+        "timestamp": 1793067039931
+      },
+      {
+        "executionId": "60155e83-223e-418c-82c4-bac1d11dd051",
+        "chatSessionId": "sess_c4501179-052c-46be-9c6b-709b8de41c4e",
+        "timestamp": 1793067767562
+      },
+      {
+        "executionId": "60155e83-223e-418c-82c4-bac1d11dd051",
+        "chatSessionId": "sess_c4501179-052c-46be-9c6b-709b8de41c4e",
+        "timestamp": 1793068618348
+      }
+    ],
+    "5.1 Implement `announcementService.js`": [
+      {
+        "executionId": "559687dc-70b2-4bd7-8cbc-934e6e03108d",
+        "chatSessionId": "sess_a91660b9-f427-4659-bf90-4ba356540600",
+        "timestamp": 1793066067282
+      },
+      {
+        "executionId": "60155e83-223e-418c-82c4-bac1d11dd051",
+        "chatSessionId": "sess_c4501179-052c-46be-9c6b-709b8de41c4e",
+        "timestamp": 1793067040173
+      },
+      {
+        "executionId": "5e565a3e-d224-4e22-afb5-64d3dcadef2f",
+        "chatSessionId": "sess_5bc1bf02-ee34-4dfc-96e6-beb4d954a588",
+        "timestamp": 1793071125444
+      }
+    ],
+    "5.2 Write `announcementService` Vitest test (REQUIRED)": [
+      {
+        "executionId": "559687dc-70b2-4bd7-8cbc-934e6e03108d",
+        "chatSessionId": "sess_a91660b9-f427-4659-bf90-4ba356540600",
+        "timestamp": 1793066067472
+      },
+      {
+        "executionId": "60155e83-223e-418c-82c4-bac1d11dd051",
+        "chatSessionId": "sess_c4501179-052c-46be-9c6b-709b8de41c4e",
+        "timestamp": 1793067040351
+      },
+      {
+        "executionId": "5e565a3e-d224-4e22-afb5-64d3dcadef2f",
+        "chatSessionId": "sess_5bc1bf02-ee34-4dfc-96e6-beb4d954a588",
+        "timestamp": 1793071126200
+      }
+    ],
+    "7.1 Add the Announcements admin table block": [
+      {
+        "executionId": "559687dc-70b2-4bd7-8cbc-934e6e03108d",
+        "chatSessionId": "sess_a91660b9-f427-4659-bf90-4ba356540600",
+        "timestamp": 1793066067643
+      },
+      {
+        "executionId": "60155e83-223e-418c-82c4-bac1d11dd051",
+        "chatSessionId": "sess_c4501179-052c-46be-9c6b-709b8de41c4e",
+        "timestamp": 1793067040528
+      },
+      {
+        "executionId": "3d70492e-f518-4d7e-8c1f-aeb5333c1801",
+        "chatSessionId": "sess_7ea1265c-50f9-46b7-baba-948ee9ca2889",
+        "timestamp": 1793071245756
+      },
+      {
+        "executionId": "3d70492e-f518-4d7e-8c1f-aeb5333c1801",
+        "chatSessionId": "sess_7ea1265c-50f9-46b7-baba-948ee9ca2889",
+        "timestamp": 1793071643824
+      }
+    ],
+    "7.2 Add the `announcement` branch to `AdminEntityModal`": [
+      {
+        "executionId": "559687dc-70b2-4bd7-8cbc-934e6e03108d",
+        "chatSessionId": "sess_a91660b9-f427-4659-bf90-4ba356540600",
+        "timestamp": 1793066067826
+      },
+      {
+        "executionId": "60155e83-223e-418c-82c4-bac1d11dd051",
+        "chatSessionId": "sess_c4501179-052c-46be-9c6b-709b8de41c4e",
+        "timestamp": 1793067040705
+      },
+      {
+        "executionId": "3d70492e-f518-4d7e-8c1f-aeb5333c1801",
+        "chatSessionId": "sess_7ea1265c-50f9-46b7-baba-948ee9ca2889",
+        "timestamp": 1793071246572
+      },
+      {
+        "executionId": "3d70492e-f518-4d7e-8c1f-aeb5333c1801",
+        "chatSessionId": "sess_7ea1265c-50f9-46b7-baba-948ee9ca2889",
+        "timestamp": 1793071642753
+      }
+    ],
+    "8.1 Implement `AnnouncementCard.vue`": [
+      {
+        "executionId": "559687dc-70b2-4bd7-8cbc-934e6e03108d",
+        "chatSessionId": "sess_a91660b9-f427-4659-bf90-4ba356540600",
+        "timestamp": 1793066068049
+      },
+      {
+        "executionId": "60155e83-223e-418c-82c4-bac1d11dd051",
+        "chatSessionId": "sess_c4501179-052c-46be-9c6b-709b8de41c4e",
+        "timestamp": 1793067040883
+      },
+      {
+        "executionId": "bdabefe8-9c54-4a2a-8c57-3b2b6ca2dfd0",
+        "chatSessionId": "sess_6a1fd9a5-42ec-4477-8909-4d785f17cdf7",
+        "timestamp": 1793071839521
+      },
+      {
+        "executionId": "bdabefe8-9c54-4a2a-8c57-3b2b6ca2dfd0",
+        "chatSessionId": "sess_6a1fd9a5-42ec-4477-8909-4d785f17cdf7",
+        "timestamp": 1793072141427
+      }
+    ],
+    "8.2 Integrate `AnnouncementCard` into `Home.vue`": [
+      {
+        "executionId": "559687dc-70b2-4bd7-8cbc-934e6e03108d",
+        "chatSessionId": "sess_a91660b9-f427-4659-bf90-4ba356540600",
+        "timestamp": 1793066068285
+      },
+      {
+        "executionId": "60155e83-223e-418c-82c4-bac1d11dd051",
+        "chatSessionId": "sess_c4501179-052c-46be-9c6b-709b8de41c4e",
+        "timestamp": 1793067041059
+      },
+      {
+        "executionId": "bdabefe8-9c54-4a2a-8c57-3b2b6ca2dfd0",
+        "chatSessionId": "sess_6a1fd9a5-42ec-4477-8909-4d785f17cdf7",
+        "timestamp": 1793072145485
+      },
+      {
+        "executionId": "bdabefe8-9c54-4a2a-8c57-3b2b6ca2dfd0",
+        "chatSessionId": "sess_6a1fd9a5-42ec-4477-8909-4d785f17cdf7",
+        "timestamp": 1793072294085
+      }
+    ],
+    "9.1 Run backend checks": [
+      {
+        "executionId": "559687dc-70b2-4bd7-8cbc-934e6e03108d",
+        "chatSessionId": "sess_a91660b9-f427-4659-bf90-4ba356540600",
+        "timestamp": 1793066068573
+      },
+      {
+        "executionId": "60155e83-223e-418c-82c4-bac1d11dd051",
+        "chatSessionId": "sess_c4501179-052c-46be-9c6b-709b8de41c4e",
+        "timestamp": 1793067041210
+      },
+      {
+        "executionId": "fba9ac10-00b2-487b-b19b-e73146782185",
+        "chatSessionId": "sess_092279aa-d37f-4685-a10f-97a6bde18c48",
+        "timestamp": 1793073683053
+      },
+      {
+        "executionId": "fba9ac10-00b2-487b-b19b-e73146782185",
+        "chatSessionId": "sess_092279aa-d37f-4685-a10f-97a6bde18c48",
+        "timestamp": 1793076491767
+      }
+    ],
+    "9.2 Run frontend checks": [
+      {
+        "executionId": "559687dc-70b2-4bd7-8cbc-934e6e03108d",
+        "chatSessionId": "sess_a91660b9-f427-4659-bf90-4ba356540600",
+        "timestamp": 1793066068758
+      },
+      {
+        "executionId": "60155e83-223e-418c-82c4-bac1d11dd051",
+        "chatSessionId": "sess_c4501179-052c-46be-9c6b-709b8de41c4e",
+        "timestamp": 1793067041377
+      },
+      {
+        "executionId": "fba9ac10-00b2-487b-b19b-e73146782185",
+        "chatSessionId": "sess_092279aa-d37f-4685-a10f-97a6bde18c48",
+        "timestamp": 1793073687043
+      },
+      {
+        "executionId": "fba9ac10-00b2-487b-b19b-e73146782185",
+        "chatSessionId": "sess_092279aa-d37f-4685-a10f-97a6bde18c48",
+        "timestamp": 1793076495725
+      }
+    ],
+    "10.1 Update `docs/api.md` with the announcement endpoints": [
+      {
+        "executionId": "559687dc-70b2-4bd7-8cbc-934e6e03108d",
+        "chatSessionId": "sess_a91660b9-f427-4659-bf90-4ba356540600",
+        "timestamp": 1793066068984
+      },
+      {
+        "executionId": "60155e83-223e-418c-82c4-bac1d11dd051",
+        "chatSessionId": "sess_c4501179-052c-46be-9c6b-709b8de41c4e",
+        "timestamp": 1793067041546
+      },
+      {
+        "executionId": "cb7c02f2-e5c6-4491-8ff9-d55fa0f737c4",
+        "chatSessionId": "sess_a1853887-20f2-46cc-9013-6a30e141625b",
+        "timestamp": 1793077192568
+      },
+      {
+        "executionId": "cb7c02f2-e5c6-4491-8ff9-d55fa0f737c4",
+        "chatSessionId": "sess_a1853887-20f2-46cc-9013-6a30e141625b",
+        "timestamp": 1793077250605
+      }
+    ],
+    "3. Backend controller and routes": [
+      {
+        "executionId": "a39ab6f7-799d-4441-b787-da2c13dd8b6a",
+        "chatSessionId": "sess_4e42aa5f-fbab-4ed8-9567-a4c092cff363",
+        "timestamp": 1793067005944
+      }
+    ],
+    "4. Backend tests: feature + property-based": [
+      {
+        "executionId": "60155e83-223e-418c-82c4-bac1d11dd051",
+        "chatSessionId": "sess_c4501179-052c-46be-9c6b-709b8de41c4e",
+        "timestamp": 1793068618517
+      }
+    ],
+    "4.6 Write Property 1 (publishable selection) property-based test": [
+      {
+        "executionId": "e8fdc858-a1ce-455a-95bc-94954a0a734c",
+        "chatSessionId": "sess_9670ed98-95a4-4476-8e8c-076100419a9a",
+        "timestamp": 1793068707767
+      },
+      {
+        "executionId": "e8fdc858-a1ce-455a-95bc-94954a0a734c",
+        "chatSessionId": "sess_9670ed98-95a4-4476-8e8c-076100419a9a",
+        "timestamp": 1793070301340
+      }
+    ],
+    "5. Frontend service: `announcementService`": [
+      {
+        "executionId": "b681cb2e-f0fa-4a34-8dd9-36823f2ec576",
+        "chatSessionId": "sess_5bc1bf02-ee34-4dfc-96e6-beb4d954a588",
+        "timestamp": 1793070360235
+      },
+      {
+        "executionId": "b681cb2e-f0fa-4a34-8dd9-36823f2ec576",
+        "chatSessionId": "sess_5bc1bf02-ee34-4dfc-96e6-beb4d954a588",
+        "timestamp": 1793070532196
+      }
+    ],
+    "7. Frontend admin integration (AdminDashboard + AdminEntityModal)": [
+      {
+        "executionId": "3d70492e-f518-4d7e-8c1f-aeb5333c1801",
+        "chatSessionId": "sess_7ea1265c-50f9-46b7-baba-948ee9ca2889",
+        "timestamp": 1793071644155
+      }
+    ],
+    "8. Frontend public card (AnnouncementCard + Home integration)": [
+      {
+        "executionId": "bdabefe8-9c54-4a2a-8c57-3b2b6ca2dfd0",
+        "chatSessionId": "sess_6a1fd9a5-42ec-4477-8909-4d785f17cdf7",
+        "timestamp": 1793072294298
+      }
+    ],
+    "4.7 Write Property 2 (whitelist) property-based test": [
+      {
+        "executionId": "fba9ac10-00b2-487b-b19b-e73146782185",
+        "chatSessionId": "sess_092279aa-d37f-4685-a10f-97a6bde18c48",
+        "timestamp": 1793072507357
+      },
+      {
+        "executionId": "fba9ac10-00b2-487b-b19b-e73146782185",
+        "chatSessionId": "sess_092279aa-d37f-4685-a10f-97a6bde18c48",
+        "timestamp": 1793073026382
+      }
+    ],
+    "4.8 Write Property 3 (invalid writes rejected) property-based test": [
+      {
+        "executionId": "fba9ac10-00b2-487b-b19b-e73146782185",
+        "chatSessionId": "sess_092279aa-d37f-4685-a10f-97a6bde18c48",
+        "timestamp": 1793072512125
+      },
+      {
+        "executionId": "fba9ac10-00b2-487b-b19b-e73146782185",
+        "chatSessionId": "sess_092279aa-d37f-4685-a10f-97a6bde18c48",
+        "timestamp": 1793073030355
+      }
+    ],
+    "6.2 Write `sanitizeHtml` Vitest test (Property 4)": [
+      {
+        "executionId": "fba9ac10-00b2-487b-b19b-e73146782185",
+        "chatSessionId": "sess_092279aa-d37f-4685-a10f-97a6bde18c48",
+        "timestamp": 1793073067032
+      },
+      {
+        "executionId": "fba9ac10-00b2-487b-b19b-e73146782185",
+        "chatSessionId": "sess_092279aa-d37f-4685-a10f-97a6bde18c48",
+        "timestamp": 1793073661889
+      }
+    ],
+    "8.3 Write `AnnouncementCard` Vitest tests": [
+      {
+        "executionId": "fba9ac10-00b2-487b-b19b-e73146782185",
+        "chatSessionId": "sess_092279aa-d37f-4685-a10f-97a6bde18c48",
+        "timestamp": 1793073070675
+      },
+      {
+        "executionId": "fba9ac10-00b2-487b-b19b-e73146782185",
+        "chatSessionId": "sess_092279aa-d37f-4685-a10f-97a6bde18c48",
+        "timestamp": 1793073678317
+      }
+    ],
+    "9. Integration verification and regression checks": [
+      {
+        "executionId": "fba9ac10-00b2-487b-b19b-e73146782185",
+        "chatSessionId": "sess_092279aa-d37f-4685-a10f-97a6bde18c48",
+        "timestamp": 1793076495903
+      }
+    ],
+    "10. Documentation": [
+      {
+        "executionId": "cb7c02f2-e5c6-4491-8ff9-d55fa0f737c4",
+        "chatSessionId": "sess_a1853887-20f2-46cc-9013-6a30e141625b",
+        "timestamp": 1793077250876
+      }
+    ]
+  }
+}
