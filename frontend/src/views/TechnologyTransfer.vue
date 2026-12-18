@@ -1,5 +1,5 @@
 <template>
-  <main class="tt-page">
+  <main id="main-content" tabindex="-1" class="tt-page">
     <!-- Header Banner -->
     <section class="tt-hero">
       <div class="hero-grid">

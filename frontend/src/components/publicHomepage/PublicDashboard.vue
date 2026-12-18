@@ -1,6 +1,10 @@
 <template>
-  <div class="public-dashboard" aria-live="polite">
-    <div class="pd-topbar">
+  <div
+    class="public-dashboard"
+    :class="`public-dashboard--${variant}`"
+    :aria-live="variant === 'charts' ? null : 'polite'"
+  >
+    <div v-if="variant !== 'kpis'" class="pd-topbar">
       <div class="pd-topbar-left">
         <h1 class="pd-title">OVERVIEW</h1>
 
@@ -32,7 +36,10 @@
 
     <!-- KPI grid -->
 
-    <div v-if="kpiWidgets.length" class="pd-metric-grid">
+    <div
+      v-if="variant !== 'charts' && kpiWidgets.length"
+      class="pd-metric-grid"
+    >
       <div v-for="item in kpiWidgets" :key="item.id" class="pd-metric-card">
         <div class="pd-metric-head">
           <div class="pd-metric-icon" :class="item.def.tone">
@@ -50,7 +57,10 @@
 
     <!-- Charts row -->
 
-    <div v-if="chartWidgets.length" class="pd-charts-row">
+    <div
+      v-if="variant !== 'kpis' && chartWidgets.length"
+      class="pd-charts-row"
+    >
       <template v-for="item in chartWidgets" :key="item.id">
         <div v-if="item.widgetKey === 'submission_status'" class="pd-chart-card">
           <h3 class="pd-chart-title">Submission Status</h3>
@@ -119,7 +129,7 @@
 
     <!-- Centers panel -->
 
-    <template v-if="showCentersPanel">
+    <template v-if="showCentersPanel && variant !== 'kpis'">
       <div v-for="item in panelWidgets" :key="item.id" class="pd-centers-panel">
         <div class="pd-centers-head">
           <h3>{{ centerCount }} Research Centers — Inquiry Breakdown</h3>
@@ -143,6 +153,17 @@ import { computed } from "vue";
 import { getWidgetDef, STATUS_COLORS } from "@/publicHomepage/widgetRegistry";
 
 const props = defineProps({
+  /**
+   * 'full'   — topbar + KPIs + charts + centers panel (standalone use)
+   * 'kpis'   — KPI ledger only (homepage hero, bottom-left)
+   * 'charts' — topbar + charts only (homepage hero, right column)
+   */
+  variant: {
+    type: String,
+    default: "full",
+    validator: (v) => ["full", "kpis", "charts"].includes(v),
+  },
+
   layout: {
     type: Object,
 
@@ -681,7 +702,7 @@ const centerCount = computed(() => centerBreakdown.value.length || 9);
 
   line-height: 1.5;
 
-  color: #94a3b8;
+  color: #64748b;
 
   max-width: 24ch;
 }
@@ -733,7 +754,7 @@ const centerCount = computed(() => centerBreakdown.value.length || 9);
 .pd-donut-hole span {
   font-size: 0.7rem;
 
-  color: #94a3b8;
+  color: #64748b;
 
   font-weight: 600;
 }
@@ -1049,5 +1070,53 @@ const centerCount = computed(() => centerBreakdown.value.length || 9);
     gap: 0.65rem;
     margin-top: 0.65rem;
   }
+}
+
+/* --------------------------------------------------------------------------
+   'kpis' variant — the homepage hero pins this ledger to the bottom-left of
+   the introduction, so eight cards stay in two 4-up rows instead of stacking
+   into four rows beside the charts. Higher specificity beats the generic
+   container/viewport rules above.
+   -------------------------------------------------------------------------- */
+.public-dashboard--kpis .pd-metric-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin-bottom: 0;
+}
+
+@container (max-width: 639px) {
+  .public-dashboard--kpis .pd-metric-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@container (max-width: 419px) {
+  .public-dashboard--kpis .pd-metric-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.public-dashboard--kpis .pd-metric-card {
+  padding: 0.75rem 0.8rem;
+}
+
+.public-dashboard--kpis .pd-metric-head {
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-bottom: 0.5rem;
+}
+
+.public-dashboard--kpis .pd-metric-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-xs, 3px);
+}
+
+.public-dashboard--kpis .pd-metric-value {
+  font-size: 1.5rem;
+  margin-bottom: 0.25rem;
+}
+
+.public-dashboard--kpis .pd-metric-sub {
+  font-size: 0.72rem;
 }
 </style>

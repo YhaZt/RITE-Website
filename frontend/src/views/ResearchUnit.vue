@@ -1,5 +1,5 @@
 <template>
-  <main class="research-unit-page">
+  <main id="main-content" tabindex="-1" class="research-unit-page">
     <!-- Hero Banner -->
     <section class="page-hero">
       <div class="hero-grid">

@@ -1,5 +1,5 @@
 <template>
-  <main class="ed-main not-found">
+  <main id="main-content" tabindex="-1" class="ed-main not-found">
     <div class="ed-wrap not-found__inner">
       <p class="ed-kicker">Error 404</p>
 

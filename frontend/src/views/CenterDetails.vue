@@ -1,5 +1,19 @@
 <template>
-  <main v-if="center" class="center-details-page" :style="{ '--theme-color': center.themeColor, '--theme-gradient': center.gradient }">
+  <main
+    id="main-content"
+    tabindex="-1"
+    v-if="loading"
+    class="center-not-found-page"
+    aria-busy="true"
+  >
+    <div class="not-found-card">
+      <span class="center-spinner" aria-hidden="true"></span>
+      <h2>Loading center…</h2>
+      <p>Fetching the research center profile.</p>
+    </div>
+  </main>
+
+  <main id="main-content" tabindex="-1" v-else-if="center" class="center-details-page" :style="{ '--theme-color': center.themeColor, '--theme-gradient': center.gradient }">
     <!-- Hero Banner -->
     <section class="hero-section">
       <div class="hero-glow-1"></div>
@@ -187,7 +201,7 @@
     </div>
   </main>
 
-  <main v-else class="center-not-found-page">
+  <main id="main-content" tabindex="-1" v-else class="center-not-found-page">
     <div class="not-found-card">
       <svg viewBox="0 0 24 24" width="48" height="48" stroke="#094A25" stroke-width="2" fill="none"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
       <h2>Center Not Found</h2>
@@ -200,7 +214,7 @@
 </template>
 
 <script setup>
-import { ref, computed, onMounted } from "vue";
+import { ref, computed, onMounted, watch } from "vue";
 import { useRoute } from "vue-router";
 import { researchCenters } from "@/data/siteData";
 import { centerService } from "@/services/centerService";
@@ -259,17 +273,32 @@ const handleSubmission = async () => {
   }
 };
 
-onMounted(async () => {
+// Static slugs render instantly; API-backed slugs show a loading state instead
+// of flashing the "not found" card while the request is in flight.
+const loading = ref(!researchCenters[route.params.id]);
+
+const loadCenter = async () => {
+  const slug = route.params.id;
+  loading.value = !researchCenters[slug];
+  apiCenterData.value = null;
   try {
-    const slug = route.params.id;
     const res = await centerService.get(slug);
     if (res) {
       apiCenterData.value = res;
     }
   } catch (e) {
     console.warn("Using static center detail fallback", e);
+  } finally {
+    loading.value = false;
+    const title = researchCenters[slug]?.title || apiCenterData.value?.name;
+    if (title) {
+      document.title = `${title} | RITE — Mindoro State University`;
+    }
   }
-});
+};
+
+onMounted(loadCenter);
+watch(() => route.params.id, loadCenter);
 
 const center = computed(() => {
   const id = route.params.id;
@@ -783,6 +812,21 @@ const center = computed(() => {
 
 .not-found-icon {
   font-size: 3rem;
+}
+
+.center-spinner {
+  width: 30px;
+  height: 30px;
+  border: 3px solid rgba(9, 74, 37, 0.2);
+  border-top-color: var(--color-primary, #094a25);
+  border-radius: 50%;
+  animation: center-spin 0.8s linear infinite;
+}
+
+@keyframes center-spin {
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 .not-found-card h2 {

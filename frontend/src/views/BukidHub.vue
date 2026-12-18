@@ -1,5 +1,5 @@
 <template>
-  <main class="bukid-page">
+  <main id="main-content" tabindex="-1" class="bukid-page">
     <!-- ===== HERO ===== -->
     <section class="bukid-hero">
       <div class="hero-glow-1"></div>
@@ -119,9 +119,9 @@
         </div>
 
         <!-- Prev Button -->
-        <button @click="prevImage" class="nav-arrow prev-arrow">‹</button>
+        <button type="button" @click="prevImage" class="nav-arrow prev-arrow" aria-label="Previous image">‹</button>
         <!-- Next Button -->
-        <button @click="nextImage" class="nav-arrow next-arrow">›</button>
+        <button type="button" @click="nextImage" class="nav-arrow next-arrow" aria-label="Next image">›</button>
 
         <!-- Bottom Info -->
         <div class="carousel-caption">
@@ -131,24 +131,30 @@
             <button
               v-for="(_, index) in bukidHubData.carouselImages"
               :key="index"
+              type="button"
               @click="currentImageIndex = index"
               class="dot-btn"
               :class="{ 'dot-active': currentImageIndex === index }"
+              :aria-label="`Show slide ${index + 1}`"
+              :aria-current="currentImageIndex === index ? 'true' : null"
             ></button>
           </div>
         </div>
 
         <!-- Thumbnail Strip -->
         <div class="thumbnail-strip">
-          <div
+          <button
             v-for="(img, index) in bukidHubData.carouselImages"
             :key="index"
+            type="button"
             @click="currentImageIndex = index"
             class="thumb-item"
             :class="{ 'thumb-active': currentImageIndex === index }"
+            :aria-label="`Show ${img.title}`"
+            :aria-current="currentImageIndex === index ? 'true' : null"
           >
             <img :src="img.placeholder" :alt="img.title" />
-          </div>
+          </button>
         </div>
       </div>
     </section>
@@ -748,6 +754,9 @@ onUnmounted(() => {
 .thumb-item {
   width: 80px;
   height: 55px;
+  padding: 0;
+  background: transparent;
+  display: block;
   border-radius: 8px;
   overflow: hidden;
   cursor: pointer;

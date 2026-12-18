@@ -1,5 +1,5 @@
 <template>
-  <main class="home">
+  <main id="main-content" tabindex="-1" class="home">
     <!-- ==================================================================
          Hero — editorial split: statement on the left, live panel right
          ================================================================== -->
@@ -35,24 +35,22 @@
             </router-link>
           </div>
 
-          <dl class="hero-stats" aria-label="Institutional highlights">
-            <div class="hero-stat">
-              <dt>Research centers</dt>
-              <dd>{{ String(centerCount).padStart(2, "0") }}</dd>
-            </div>
-            <div class="hero-stat">
-              <dt>Ecosystem partners</dt>
-              <dd>120<span class="hero-stat-suffix">+</span></dd>
-            </div>
-            <div class="hero-stat">
-              <dt>Focus areas</dt>
-              <dd>04</dd>
-            </div>
-          </dl>
+          <!-- Bottom-left: live KPI ledger fills the column so both hero
+               columns end at the same height instead of over-scrolling right. -->
+          <div v-if="hasPublicKpis" class="hero-kpis">
+            <PublicDashboard
+              variant="kpis"
+              :layout="homepageLayout"
+              :metrics="publicMetrics"
+              :updated-at="publicMetricsUpdatedAt"
+              :show-centers-panel="false"
+            />
+          </div>
         </div>
 
         <div class="hero-panel">
           <PublicDashboard
+            variant="charts"
             :layout="homepageLayout"
             :metrics="publicMetrics"
             :updated-at="publicMetricsUpdatedAt"
@@ -289,7 +287,7 @@ import { publicMetricsService } from "@/services/publicMetricsService";
 import { homepageLayoutService } from "@/services/homepageLayoutService";
 import { announcementService } from "@/services/announcementService";
 import { resolveStorageUrl } from "@/services/mediaService";
-import { defaultLayout } from "@/publicHomepage/widgetRegistry";
+import { defaultLayout, getWidgetDef } from "@/publicHomepage/widgetRegistry";
 
 import PublicDashboard from "@/components/publicHomepage/PublicDashboard.vue";
 import AnnouncementCard from "@/components/AnnouncementCard.vue";
@@ -307,24 +305,13 @@ const publicMetrics = ref(null);
 const publicMetricsUpdatedAt = ref(null);
 const homepageLayout = ref(defaultLayout());
 
-const DEFAULT_CENTERS = [
-  { slug: "mindoro-development", title: "Mindoro Development", count: 0 },
-  { slug: "digital-innovation", title: "Digital Innovation & Cybersecurity", count: 0 },
-  { slug: "environmental-studies", title: "Environmental Studies", count: 0 },
-  { slug: "fisheries-research", title: "Fisheries R&D", count: 0 },
-  { slug: "mimaropa-food", title: "MIMAROPA Food Innovation", count: 0 },
-  { slug: "island-education", title: "Island Education", count: 0 },
-  { slug: "peace-criminology", title: "Peace, Criminology & Law", count: 0 },
-  { slug: "smart-agriculture", title: "Smart Agriculture & Biosystems", count: 0 },
-  { slug: "textile-fiber", title: "Natural Textile Fiber", count: 0 },
-];
-
-const centerBreakdown = computed(() => {
-  const rows = publicMetrics.value?.breakdowns?.centers_inquiry;
-  return Array.isArray(rows) && rows.length ? rows : DEFAULT_CENTERS;
-});
-
-const centerCount = computed(() => centerBreakdown.value.length || 9);
+// The hero only pins the KPI ledger to the bottom-left when the admin layout
+// actually exposes public KPI widgets.
+const hasPublicKpis = computed(() =>
+  (homepageLayout.value?.kpi || []).some(
+    (w) => getWidgetDef(w.widgetKey)?.allowPublic
+  )
+);
 
 const activeAnnouncement = ref(null);
 const announcementLoading = ref(true);
@@ -483,7 +470,7 @@ onUnmounted(() => {
   display: grid;
   grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr);
   gap: clamp(1.75rem, 4vw, 3.5rem);
-  align-items: start;
+  align-items: stretch;
 }
 
 .hero-copy {
@@ -517,7 +504,7 @@ onUnmounted(() => {
 }
 
 .hero-eyebrow-sep {
-  color: rgba(255, 255, 255, 0.3);
+  color: rgba(255, 255, 255, 0.5);
 }
 
 .hero-title {
@@ -604,57 +591,27 @@ onUnmounted(() => {
   border-color: rgba(255, 255, 255, 0.6);
 }
 
-.hero-stats {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, auto));
-  gap: 0;
+/* Bottom-left KPI ledger — pinned so both hero columns end together. */
+.hero-kpis {
   width: 100%;
-  max-width: 460px;
-  margin: 2.25rem 0 0;
-  padding-top: 1.5rem;
-  border-top: 1px solid rgba(255, 255, 255, 0.16);
+  margin-top: auto;
+  padding-top: clamp(1.75rem, 3.5vw, 2.75rem);
 }
 
-.hero-stat {
-  padding-right: 1.5rem;
-}
-
-.hero-stat + .hero-stat {
-  padding-left: 1.5rem;
-  border-left: 1px solid rgba(255, 255, 255, 0.14);
-}
-
-.hero-stat dt {
-  margin-bottom: 0.35rem;
-  font-family: var(--font-heading);
-  font-size: 0.62rem;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: rgba(232, 244, 236, 0.6);
-}
-
-.hero-stat dd {
-  margin: 0;
-  font-family: var(--font-heading);
-  font-size: clamp(1.6rem, 2.4vw, 2.15rem);
-  font-weight: 800;
-  line-height: 1;
-  letter-spacing: -0.03em;
-  color: #ffffff;
-}
-
-.hero-stat-suffix {
-  font-size: 0.6em;
-  vertical-align: super;
-  color: var(--accent-lime);
-  margin-left: 1px;
+.hero-kpis .public-dashboard {
+  height: 100%;
 }
 
 /* Live panel */
 .hero-panel {
   min-width: 0;
   width: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.hero-panel .public-dashboard {
+  flex: 1;
 }
 
 /* Focus ticker */
@@ -1026,7 +983,7 @@ a.focus-item:hover {
 }
 
 .spot-kicker span {
-  color: var(--color-border-strong);
+  color: var(--color-text-subtle);
   margin-inline: 0.2rem;
 }
 
@@ -1497,24 +1454,6 @@ a.focus-item:hover {
 }
 
 @media (max-width: 767px) {
-  .hero-stats {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    max-width: none;
-  }
-
-  .hero-stat {
-    padding-right: 0.85rem;
-  }
-
-  .hero-stat + .hero-stat {
-    padding-left: 0.85rem;
-  }
-
-  .hero-stat dt {
-    font-size: 0.55rem;
-    letter-spacing: 0.1em;
-  }
-
   .impact-grid {
     grid-template-columns: minmax(0, 1fr);
   }

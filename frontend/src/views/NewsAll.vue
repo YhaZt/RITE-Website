@@ -1,5 +1,5 @@
 <template>
-  <main class="ed-main">
+  <main id="main-content" tabindex="-1" class="ed-main">
     <PageHero
       index="06"
       eyebrow="Newsroom"
