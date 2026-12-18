@@ -1,5 +1,5 @@
 <template>
-  <main class="page auth-page">
+  <main id="main-content" tabindex="-1" class="page auth-page">
     <div class="auth-container">
       <div class="auth-card">
         <h2 class="auth-title">Reset Password</h2>

@@ -32,7 +32,7 @@
   --color-surface-dark: #05261a;
   --color-text: #16281f;
   --color-text-muted: #43584c;
-  --color-text-subtle: #647568;
+  --color-text-subtle: #5c6d60;
   --color-border: #e3e7db;
   --color-border-strong: #cbd3c1;
 
@@ -185,6 +185,37 @@ button, input, select, textarea {
 :focus-visible {
   outline: 2px solid var(--color-ring);
   outline-offset: 3px;
+}
+
+/* Skip link — first focusable element on every page; visually hidden until
+   focused, then pinned to the top-left of the viewport. */
+.skip-link {
+  position: fixed;
+  top: -120px;
+  left: 1rem;
+  z-index: 3000;
+  padding: 0.75rem 1.25rem;
+  background: var(--rite-green-950);
+  color: #ffffff;
+  border: 1px solid var(--accent-lime);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-heading);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  text-decoration: none;
+  transition: top var(--transition-fast);
+}
+
+.skip-link:focus {
+  top: 0.75rem;
+  outline: 2px solid var(--accent-lime);
+  outline-offset: 2px;
+}
+
+/* Programmatic focus target for the skip link and route changes — the content
+   region is not interactive, so it does not need a visible focus ring. */
+#main-content:focus {
+  outline: none;
 }
 
 .sr-only {
@@ -1238,7 +1269,7 @@ body .app-container :is(.bukid-hero-stats, .mauya-hero-stats) .stat-label {
 body .app-container :is(.bukid-hero-stats, .mauya-hero-stats) .stat-sub {
   margin: 0.15rem 0 0;
   font-size: 0.8rem;
-  color: rgba(255, 255, 255, 0.45);
+  color: rgba(255, 255, 255, 0.62);
 }
 
 /* About / objectives split ------------------------------------------------ */
@@ -2063,6 +2094,17 @@ body .app-container .tt-page .function-card {
 body .app-container .tt-page .function-card-content h3,
 body .app-container .tt-page .function-title {
   color: var(--color-heading) !important;
+}
+
+/* The lattice conversion above forces white cards, but the bullet list keeps
+   the per-card theme colour (white on dark gradients) — retarget it so the
+   text and its marker stay readable on the light card. */
+body .app-container .tt-page .bullet-item {
+  color: var(--color-text);
+}
+
+body .app-container .tt-page .bullet-dot {
+  color: var(--color-primary);
 }
 
 /* Submission forms inside service pages ----------------------------------- */
@@ -2927,8 +2969,11 @@ body .app-container .ann-spinner {
 }
 
 /* Public dashboard (homepage overview) ------------------------------------ */
-body .app-container :is(.public-dashboard, .pd-topbar) {
-  background: none;
+/* The dashboard floats inside the dark hero, so it must keep a light paper
+   surface: the .pd-* text (title, tagline, empty states) is dark ink and
+   loses contrast directly on the green background. Never set this to none. */
+body .app-container .public-dashboard {
+  background: var(--color-surface-muted);
 }
 
 body .app-container .pd-title {
@@ -2941,7 +2986,7 @@ body .app-container .pd-title {
 
 body .app-container .pd-tagline {
   font-size: var(--text-sm);
-  color: var(--color-text-subtle);
+  color: var(--color-text-muted);
 }
 
 body .app-container :is(.pd-date, .pd-updated) {

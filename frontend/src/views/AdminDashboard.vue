@@ -8,7 +8,7 @@
       @logout="handleLogout"
     />
 
-    <div class="admin-main">
+    <div id="main-content" tabindex="-1" class="admin-main">
       <header v-if="activeTab !== 'overview'" class="main-header">
         <button class="sidebar-toggle" type="button" @click="sidebarOpen = true" aria-label="Open navigation">
           <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none">
@@ -147,7 +147,7 @@
           <td class="font-bold">{{ slide.title }}</td>
           <td>{{ slide.description }}</td>
           <td>
-            <img v-if="slide.image" :src="slide.image" class="table-img" />
+            <img v-if="slide.image" :src="slide.image" alt="" class="table-img" />
           </td>
           <td class="actions">
             <button class="btn-sm edit" @click="openCarouselModal(slide)">Edit</button>

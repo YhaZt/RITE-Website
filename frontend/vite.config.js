@@ -17,6 +17,8 @@ export default defineConfig({
         changeOrigin: true,
       },
     },
+    // Arena preview runs on an *.e2b.app host; Vite 8 blocks unknown hosts.
+    allowedHosts: ['.e2b.app'],
   },
   test: {
     environment: 'jsdom',

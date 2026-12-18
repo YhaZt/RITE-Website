@@ -449,7 +449,7 @@ onUnmounted(() => {
 }
 
 .utility-sep {
-  color: rgba(255, 255, 255, 0.32);
+  color: rgba(255, 255, 255, 0.5);
 }
 
 .utility-muted {

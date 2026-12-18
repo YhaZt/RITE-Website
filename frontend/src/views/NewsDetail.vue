@@ -1,5 +1,5 @@
 <template>
-  <main class="ed-main">
+  <main id="main-content" tabindex="-1" class="ed-main">
     <div class="crumbs">
       <div class="crumbs__inner">
         <button type="button" class="crumbs__back" @click="goBack">← Back</button>
@@ -129,6 +129,9 @@ const load = async () => {
     ]);
     news.value = item;
     allNews.value = list;
+    if (item?.title) {
+      document.title = `${item.title} | RITE — Mindoro State University`;
+    }
   } catch {
     error.value = 'This news article could not be loaded.';
   } finally {

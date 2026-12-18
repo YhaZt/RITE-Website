@@ -1,5 +1,5 @@
 <template>
-  <main class="mauya-page">
+  <main id="main-content" tabindex="-1" class="mauya-page">
     <!-- ===== HERO ===== -->
     <section class="mauya-hero">
       <div class="hero-glow-1"></div>
@@ -112,9 +112,9 @@
         </div>
 
         <!-- Prev Button -->
-        <button @click="prevImage" class="nav-arrow prev-arrow">‹</button>
+        <button type="button" @click="prevImage" class="nav-arrow prev-arrow" aria-label="Previous image">‹</button>
         <!-- Next Button -->
-        <button @click="nextImage" class="nav-arrow next-arrow">›</button>
+        <button type="button" @click="nextImage" class="nav-arrow next-arrow" aria-label="Next image">›</button>
 
         <!-- Bottom Info -->
         <div class="carousel-caption">
@@ -124,9 +124,12 @@
             <button
               v-for="(_, idx) in projectMauyaData.carouselImages"
               :key="idx"
+              type="button"
               @click="currentImageIndex = idx"
               class="dot-btn"
               :class="{ 'dot-active': currentImageIndex === idx }"
+              :aria-label="`Show slide ${idx + 1}`"
+              :aria-current="currentImageIndex === idx ? 'true' : null"
             ></button>
           </div>
         </div>

@@ -1,5 +1,5 @@
 <template>
-  <main class="pub-printing-page">
+  <main id="main-content" tabindex="-1" class="pub-printing-page">
     <!-- Hero Banner -->
     <section class="page-hero">
       <div class="hero-grid">
