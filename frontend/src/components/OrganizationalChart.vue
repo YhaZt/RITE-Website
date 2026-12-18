@@ -358,7 +358,7 @@ const getInitials = (name) => {
   grid-template-columns: repeat(3, 1fr);
   gap: 2rem;
   width: 100%;
-  max-width: 1200px;
+  max-width: var(--content-max);
   align-items: stretch;
 }
 

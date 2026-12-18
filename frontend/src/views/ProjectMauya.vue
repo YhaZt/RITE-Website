@@ -271,7 +271,7 @@ onUnmounted(() => {
   grid-template-columns: 1.1fr 0.9fr;
   gap: 4rem;
   align-items: center;
-  max-width: 1200px;
+  max-width: var(--content-max);
   margin: 0 auto;
 }
 
@@ -373,7 +373,7 @@ onUnmounted(() => {
 /* ===== ABOUT / OBJECTIVES ===== */
 .about-section {
   padding: 6rem 3rem;
-  max-width: 1200px;
+  max-width: var(--content-max);
   margin: 0 auto;
 }
 
@@ -527,7 +527,7 @@ onUnmounted(() => {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 2rem;
-  max-width: 1200px;
+  max-width: var(--content-max);
   margin: 0 auto;
 }
 
@@ -749,7 +749,7 @@ onUnmounted(() => {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 1.5rem;
-  max-width: 1200px;
+  max-width: var(--content-max);
   margin: 0 auto;
 }
 
@@ -811,7 +811,7 @@ onUnmounted(() => {
 /* ===== POTENTIAL IMPACT ===== */
 .impact-section {
   padding: 6rem 3rem;
-  max-width: 1200px;
+  max-width: var(--content-max);
   margin: 0 auto;
 }
 
