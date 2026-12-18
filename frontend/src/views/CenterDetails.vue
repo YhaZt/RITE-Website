@@ -375,7 +375,7 @@ const center = computed(() => {
 .hero-content {
   position: relative;
   z-index: 2;
-  max-width: 1200px;
+  max-width: var(--content-max);
   margin: 0 auto;
   display: flex;
   flex-direction: column;
@@ -448,7 +448,7 @@ const center = computed(() => {
 .highlights-section,
 .mission-section {
   padding: 1.5rem 1.5rem;
-  max-width: 1200px;
+  max-width: var(--content-max);
   margin: 0 auto;
   width: 100%;
 }

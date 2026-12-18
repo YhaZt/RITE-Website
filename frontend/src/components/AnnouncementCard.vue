@@ -174,7 +174,7 @@ const formattedDate = computed(() => {
 
 <style scoped>
 .announcement-region {
-  max-width: 1200px;
+  max-width: var(--content-max);
   margin: 0 auto;
   padding: 2rem 1.5rem;
   font-family: "Plus Jakarta Sans", sans-serif;

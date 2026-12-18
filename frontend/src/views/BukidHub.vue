@@ -290,7 +290,7 @@ onUnmounted(() => {
   grid-template-columns: 1.1fr 0.9fr;
   gap: 4rem;
   align-items: center;
-  max-width: 1200px;
+  max-width: var(--content-max);
   margin: 0 auto;
 }
 
@@ -399,7 +399,7 @@ onUnmounted(() => {
 /* ===== ABOUT / OBJECTIVES ===== */
 .about-section {
   padding: 6rem 3rem;
-  max-width: 1200px;
+  max-width: var(--content-max);
   margin: 0 auto;
 }
 
@@ -553,7 +553,7 @@ onUnmounted(() => {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 2rem;
-  max-width: 1200px;
+  max-width: var(--content-max);
   margin: 0 auto;
 }
 
@@ -780,7 +780,7 @@ onUnmounted(() => {
 /* ===== TWO FUNCTIONAL ZONES ===== */
 .zones-section {
   padding: 6rem 3rem;
-  max-width: 1200px;
+  max-width: var(--content-max);
   margin: 0 auto;
 }
 
@@ -929,7 +929,7 @@ onUnmounted(() => {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 2rem;
-  max-width: 1200px;
+  max-width: var(--content-max);
   margin: 0 auto 3rem auto;
 }
 
@@ -984,7 +984,7 @@ onUnmounted(() => {
   padding: 1.5rem 2.5rem;
   text-align: center;
   border: 1px solid rgba(255, 255, 255, 0.15);
-  max-width: 1200px;
+  max-width: var(--content-max);
   margin: 0 auto;
 }
 

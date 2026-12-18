@@ -612,6 +612,36 @@ onUnmounted(() => {
 
 .hero-panel .public-dashboard {
   flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+/* The charts absorb the panel's leftover height so the stretched hero column
+   never ends in an empty light area beneath them. */
+.hero-panel :deep(.pd-charts-row) {
+  flex: 1;
+  min-height: 0;
+  grid-auto-rows: minmax(0, 1fr);
+}
+
+.hero-panel :deep(.pd-chart-card) {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.hero-panel :deep(.pd-donut-layout) {
+  flex: 1;
+}
+
+.hero-panel :deep(.pd-chart-empty) {
+  flex: 1;
+}
+
+.hero-panel :deep(.pd-bar-chart) {
+  flex: 1;
+  height: auto;
+  min-height: 160px;
 }
 
 /* Focus ticker */
